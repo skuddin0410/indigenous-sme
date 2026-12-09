@@ -1,0 +1,82 @@
+---
+layout: layouts/base.njk
+title: Advertise With Us
+permalink: /advertise-with-us/
+description: Advertise with Indigenous-SME Business Magazine. Full-page magazine ads, web banners, eBlasts, sponsored articles and sponsored podcasts for marketing managers, marketing directors and CEOs.
+---
+{% set ic = {
+  page: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>',
+  banner: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 13h6"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  article: '<path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'
+} %}
+{% set products = [
+  ["page", "Full-page magazine ads", "A full page in the digital edition of Indigenous-SME Business Magazine. Readers keep and share each edition, so your message stays in front of them long after it is published.", "Brand awareness and major announcements"],
+  ["banner", "Web banners", "Banner ads on indigenous-sme.ca, on the homepage and beside our articles. Choose the placement and the dates, and send readers straight to your website.", "Steady visibility and website traffic"],
+  ["mail", "eBlasts", "A dedicated email to our newsletter subscribers that carries only your message, your images and your call to action.", "Launches, events, programs and time-sensitive offers"],
+  ["article", "Sponsored articles", "A story about your organization, program or expertise, written in our magazine's style, published on the website and shared on our social channels.", "Explaining what you do and building trust"],
+  ["mic", "Sponsored podcasts", "A conversation on the Indigenous SME Podcast featuring your leaders or a partner you champion, with promotion on the episode page.", "Thought leadership and storytelling"]
+] %}
+<section class="adv-hero"><div class="wrap">
+  <div>
+    <span class="kicker">Advertise with Indigenous-SME</span>
+    <h1>Reach Indigenous entrepreneurs and the leaders who partner with them</h1>
+    <p>Indigenous-SME Business Magazine is where First Nations, Métis and Inuit business owners read about their peers, find resources and discover partners. Put your brand in that conversation.</p>
+    <div class="adv-ctas"><a class="btn btn-gold" href="{{ site.mediaKit }}">Get the media kit</a><a class="btn btn-white" href="/contact-us/">Talk to our team</a></div>
+  </div>
+  <ul class="adv-chips" aria-label="Advertising options">{% for p in products %}<li><svg aria-hidden="true" viewBox="0 0 24 24">{{ ic[p[0]] | safe }}</svg>{{ p[1] }}</li>{% endfor %}</ul>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="sec-head"><h2>Five ways to advertise</h2></div>
+  <div class="adv-grid">
+  {% for p in products %}
+    <article class="adv-card">
+      <span class="adv-icon"><svg aria-hidden="true" viewBox="0 0 24 24">{{ ic[p[0]] | safe }}</svg></span>
+      <h3>{{ p[1] }}</h3>
+      <p>{{ p[2] }}</p>
+      <p class="adv-best"><b>Best for:</b> {{ p[3] }}</p>
+    </article>
+  {% endfor %}
+    <article class="adv-card adv-card-dark">
+      <h3>Combine them</h3>
+      <p>Most partners mix channels: a magazine page plus web banners, or a sponsored article promoted by eBlast. One plan, one contact.</p>
+      <a class="btn btn-gold" href="/contact-us/">Plan a campaign</a>
+    </article>
+  </div>
+</div></section>
+
+<section class="band band-soft"><div class="wrap">
+  <div class="sec-head"><h2>Built for marketing leaders</h2></div>
+  <div class="adv-roles">
+    <div><h3>Marketing managers</h3><p>Ready-to-run formats, clear specs and deadlines, and a team that helps write and place your content.</p></div>
+    <div><h3>Marketing directors</h3><p>Reach a focused audience of Indigenous business owners and community leaders across Canada, in a trusted editorial setting.</p></div>
+    <div><h3>CEOs</h3><p>Show your organization's commitment to Indigenous economic growth, procurement and reconciliation to the people it is meant to serve.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap feature" style="align-items:start">
+  <div><span class="kicker">Why Indigenous-SME</span><h2>A respected place for your brand</h2>
+    <ul class="adv-why">
+      <li><b>The right audience.</b> Indigenous business owners, entrepreneurs, economic development leaders and the organizations that work with them.</li>
+      <li><b>Positive, trusted coverage.</b> We celebrate Indigenous success, so your brand appears in a respectful, solutions-focused setting.</li>
+      <li><b>Part of a family.</b> Extend your campaign across CanadianSME Media Group's publications, events and podcasts.</li>
+    </ul></div>
+  <div><span class="kicker">How it works</span><h2>From first call to results</h2>
+    <ol class="adv-steps">
+      <li><b>Tell us your goal</b>Awareness, leads, event registrations or recruitment.</li>
+      <li><b>Get a recommended plan</b>The mix of channels and timing that fits your budget.</li>
+      <li><b>Send your creative, or let us help</b>We can write sponsored articles and prepare podcast segments.</li>
+      <li><b>Launch and review</b>We share results after your campaign runs.</li>
+    </ol></div>
+</div></section>
+
+<section class="band band-maroon"><div class="wrap feature">
+  <div><h2>Get the media kit</h2><p>Audience details, ad sizes, deadlines and rates, all in one place.</p></div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+    <a class="btn btn-gold" href="{{ site.mediaKit }}">Download the media kit</a>
+    <a class="btn btn-white" href="/contact-us/">Contact our advertising team</a>
+    <p style="flex-basis:100%;margin:8px 0 0">Prefer email? Write to <a href="mailto:{{ site.email }}" style="color:#fff;text-decoration:underline">{{ site.email }}</a> with "Advertising" in the subject line.</p>
+  </div>
+</div></section>

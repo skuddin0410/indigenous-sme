@@ -50,13 +50,9 @@ layout: layouts/base.njk
   {% if site.magazine.cover %}<img src="{{ site.magazine.cover }}" alt="Cover of the {{ site.magazine.title }}" style="max-width:360px;aspect-ratio:auto">{% else %}<div class="mag-cover"><img src="{{ site.logoLight }}" alt=""><span>{{ site.magazine.title }}</span></div>{% endif %}
   <div><span class="kicker">The magazine</span><h2>Read the {{ site.magazine.title }}</h2><p>{{ site.magazine.text }}</p><a class="btn btn-gold" href="{{ site.magazine.url }}">Read the issue</a></div>
 </div></section>
-<section class="band"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:48px">
-  <div>{{ sechead("Podcast", "/podcast/") }}
-    {% for ep in podcasts | head(4) %}<a class="pod" href="{{ ep.url }}"><span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span><b>{{ ep.title }}</b><span class="meta">Indigenous SME Podcast</span></span></a>{% endfor %}
-  </div>
-  <div>{{ sechead("Events") }}
-    {% for ev in events %}<a class="event" href="{{ ev.url }}"><b>{{ ev.name }}</b><span class="meta">{{ ev.text }}</span></a>{% endfor %}
-  </div>
+<section class="band"><div class="wrap">
+  {{ sechead("Indigenous SME Podcast", "/podcast/") }}
+  <div class="ivgrid">{% for ep in podcasts | head(4) %}<a class="pod" href="{{ ep.url }}"><span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span><b>{{ ep.title }}</b><span class="meta">Listen to the episode</span></span></a>{% endfor %}</div>
 </div></section>
 <section class="band band-gold"><div class="wrap feature">
   <div><h2 style="color:#000">Reach Indigenous business owners and decision makers</h2><p>For marketing managers, marketing directors and CEOs who want to connect with First Nations, Métis and Inuit businesses across Canada.</p><a class="btn btn-black" href="/advertise-with-us/">Advertise with us</a></div>
