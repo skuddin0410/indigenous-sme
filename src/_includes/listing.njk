@@ -1,0 +1,9 @@
+<div class="wrap page-head"><span class="kicker">{{ g.total }} article{% if g.total != 1 %}s{% endif %}</span><h1>{{ g.name }}</h1>{% if g.description %}<p>{{ g.description }}</p>{% endif %}</div>
+<section class="band" style="padding-top:24px"><div class="wrap">
+  <div class="grid">{% for p in g.posts %}{{ card(p) }}{% endfor %}</div>
+  {% if g.pages > 1 %}<nav class="pager" aria-label="Pages">
+    <span>{% if g.pageNumber > 0 %}<a class="btn btn-maroon" href="{{ base }}{% if g.pageNumber > 1 %}page/{{ g.pageNumber }}/{% endif %}">Newer</a>{% endif %}</span>
+    <span class="meta" style="align-self:center">Page {{ g.pageNumber + 1 }} of {{ g.pages }}</span>
+    <span>{% if g.pageNumber + 1 < g.pages %}<a class="btn btn-maroon" href="{{ base }}page/{{ g.pageNumber + 2 }}/">Older</a>{% endif %}</span>
+  </nav>{% endif %}
+</div></section>

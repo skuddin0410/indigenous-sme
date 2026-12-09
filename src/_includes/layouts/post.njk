@@ -1,0 +1,29 @@
+---
+layout: layouts/base.njk
+---
+{% from "macros.njk" import card, newsletter %}
+<article>
+  <header class="article-head">
+    {% if categories and categories[0] %}<a class="kicker" href="{{ categories[0] | catUrl }}">{{ categories[0] }}</a>{% endif %}
+    <h1>{{ title }}</h1>
+    <div class="byline"><span>By <a href="{{ author | authorUrl }}">{{ author }}</a></span><time datetime="{{ page.date | date('iso') }}">{{ page.date | date }}</time></div>
+  </header>
+  {% if image %}<figure class="article-hero"><img src="{{ image }}" alt="{{ image_alt or title }}"></figure>{% endif %}
+  <div class="prose">
+{{ content | safe }}
+  </div>
+  {% if tags and tags.length %}<div class="tags" aria-label="Tags">{% for t in tags %}<a href="{{ t | tagUrl }}">{{ t }}</a>{% endfor %}</div>{% endif %}
+  <div class="share"><span>Share:</span>
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ (site.url + page.url) | urlencode }}">LinkedIn</a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u={{ (site.url + page.url) | urlencode }}">Facebook</a>
+    <a href="https://x.com/intent/post?url={{ (site.url + page.url) | urlencode }}&text={{ title | urlencode }}">X</a>
+  </div>
+</article>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":{{ title | json | safe }},"datePublished":"{{ page.date | date('iso') }}","dateModified":"{{ (updated or page.date) | date('iso') }}","author":{"@type":"Person","name":{{ author | json | safe }}},"image":[{{ (image or site.defaultImage) | absolute(site.url) | json | safe }}],"publisher":{"@type":"Organization","name":"{{ site.title }}","logo":{"@type":"ImageObject","url":"{{ site.url }}{{ site.logo }}"}},"mainEntityOfPage":"{{ site.url }}{{ page.url }}"}</script>
+{% set rel = collections.posts | related(page.url, categories) %}
+<section class="band" data-pagefind-ignore>
+  <div class="wrap">
+    {% if rel.length %}<div class="sec-head"><h2>Related stories</h2></div><div class="grid">{% for p in rel %}{{ card(p) }}{% endfor %}</div>{% endif %}
+    <div class="box" style="margin-top:48px"><h2>Get the newsletter</h2><p style="margin:6px 0 0;color:var(--muted)">New stories on Indigenous business, straight to your inbox.</p>{{ newsletter(site, "nl-post") }}</div>
+  </div>
+</section>

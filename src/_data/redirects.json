@@ -1,0 +1,138 @@
+[
+ {
+  "from": "/canadiansme-privacy-policy/",
+  "to": "/privacy-policy/"
+ },
+ {
+  "from": "/homepage/",
+  "to": "/"
+ },
+ {
+  "from": "/page-404/",
+  "to": "/"
+ },
+ {
+  "from": "/coming-soon/",
+  "to": "/"
+ },
+ {
+  "from": "/author/",
+  "to": "/contributors/"
+ },
+ {
+  "from": "/resources/",
+  "to": "/topics/"
+ },
+ {
+  "from": "/feed/",
+  "to": "/feed.xml"
+ },
+ {
+  "from": "/home/",
+  "to": "/"
+ },
+ {
+  "from": "/category/business-success/",
+  "to": "/topics/"
+ },
+ {
+  "from": "/category/covid2019/",
+  "to": "/topics/"
+ },
+ {
+  "from": "/category/economic-transformation/",
+  "to": "/topics/"
+ },
+ {
+  "from": "/category/editors-pick/",
+  "to": "/topics/"
+ },
+ {
+  "from": "/category/featured/",
+  "to": "/topics/"
+ },
+ {
+  "from": "/category/guides/",
+  "to": "/topics/"
+ },
+ {
+  "from": "/category/human-resources/",
+  "to": "/topics/"
+ },
+ {
+  "from": "/category/lifestyle/",
+  "to": "/topics/"
+ },
+ {
+  "from": "/category/media/",
+  "to": "/topics/"
+ },
+ {
+  "from": "/category/people/",
+  "to": "/topics/"
+ },
+ {
+  "from": "/category/science/",
+  "to": "/topics/"
+ },
+ {
+  "from": "/category/small-business-of-the-day/",
+  "to": "/topics/"
+ },
+ {
+  "from": "/category/something/",
+  "to": "/topics/"
+ },
+ {
+  "from": "/category/sportswear/",
+  "to": "/topics/"
+ },
+ {
+  "from": "/tag/april-may-2023/",
+  "to": "/topics/"
+ },
+ {
+  "from": "/tag/iwd-2023/",
+  "to": "/topics/"
+ },
+ {
+  "from": "/tag/january-2024/",
+  "to": "/topics/"
+ },
+ {
+  "from": "/tag/july/",
+  "to": "/topics/"
+ },
+ {
+  "from": "/tag/march-april-2025/",
+  "to": "/topics/"
+ },
+ {
+  "from": "/tag/may-2023/",
+  "to": "/topics/"
+ },
+ {
+  "from": "/tag/nove/",
+  "to": "/topics/"
+ },
+ {
+  "from": "/tag/novem/",
+  "to": "/topics/"
+ },
+ {
+  "from": "/tag/november-2023/",
+  "to": "/topics/"
+ },
+ {
+  "from": "/tag/s/",
+  "to": "/topics/"
+ },
+ {
+  "from": "/tag/septe/",
+  "to": "/topics/"
+ },
+ {
+  "from": "/tag/women-enterpreneurship/",
+  "to": "/topics/"
+ }
+]

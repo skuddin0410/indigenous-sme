@@ -1,0 +1,16 @@
+---
+layout: layouts/base.njk
+title: Subscribe Now
+permalink: /subscribe-now/
+description: Subscribe to the Indigenous-SME Business Magazine newsletter.
+---
+{% from "macros.njk" import newsletter %}
+<div class="wrap page-head"><h1>Subscribe to Indigenous-SME</h1><p>Get new stories about Indigenous entrepreneurs, business resources and magazine editions in your inbox. It's free, and you can unsubscribe at any time.</p></div>
+<section class="band" style="padding-top:16px"><div class="wrap"><div class="box" style="max-width:640px">
+<form class="nl" action="{{ site.mailchimpAction }}" method="post" target="_blank" style="flex-direction:column;align-items:stretch">
+  <label for="sub-name">Full name</label><input id="sub-name" type="text" name="MMERGE5" autocomplete="name">
+  <label for="sub-company">Company</label><input id="sub-company" type="text" name="MMERGE6" autocomplete="organization">
+  <label for="sub-email">Email address</label><input id="sub-email" type="email" name="EMAIL" required autocomplete="email">
+  <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="b_6a2e62b86aeed88461311e744_f7276aa43f" tabindex="-1" value=""></div>
+  <button class="btn btn-maroon" type="submit" style="align-self:flex-start">Subscribe</button>
+</form></div></div></section>

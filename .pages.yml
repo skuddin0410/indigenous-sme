@@ -1,0 +1,244 @@
+# Pages CMS settings: lets the team add and edit articles at https://app.pagescms.org
+media:
+  input: src/images/uploads
+  output: /images/uploads
+content:
+  - name: posts
+    label: Articles
+    type: collection
+    path: src/posts
+    filename: "{fields.title}.md"
+    view:
+      fields: [title, date, author]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Publish date, type: date, options: { time: true }, required: true }
+      - name: author
+        label: Author
+        type: select
+        options:
+          creatable: true
+          values:
+            - "ADP"
+            - "Ben Borne"
+            - "Ben Wise and Darren Chiu"
+            - "Bert Thornton and Dr. Sherry Hartnett"
+            - "Chelsey June"
+            - "Constant Contact"
+            - "Darian Kovacs"
+            - "Elizabeth Bunney"
+            - "Geoffrey Blanc"
+            - "JAMES BERGIN"
+            - "Jeff Blundell"
+            - "Keith Henry"
+            - "Kripa Anand"
+            - "Maheen Bari"
+            - "Marissa Dubé"
+            - "Melissa Lenos"
+            - "Paula Cruickshank"
+            - "SK Uddin"
+            - "Samsung"
+      - name: categories
+        label: Categories
+        type: select
+        options:
+          multiple: true
+          creatable: true
+          values:
+            - "Accounting"
+            - "Agriculture"
+            - "Artificial intelligence"
+            - "Arts & Culture"
+            - "Automation"
+            - "Black business"
+            - "Branding"
+            - "Business Consulting"
+            - "Business Growth"
+            - "Business Travel"
+            - "Business Woman Of The Month"
+            - "Cloud Computing for Small Businesses"
+            - "Coffee"
+            - "Community"
+            - "Craftsmanship"
+            - "Creative"
+            - "Cybersecurity for Small Businesses"
+            - "Design"
+            - "Development"
+            - "Digital Education"
+            - "Digital Health"
+            - "Digital Marketing"
+            - "Digital Tools"
+            - "Digital Transformation"
+            - "Diversity and Inclusion"
+            - "E-commerce"
+            - "Ecommerce"
+            - "Economy"
+            - "Education"
+            - "Email Interview"
+            - "Employee Retention"
+            - "Employee Satisfaction"
+            - "Empowering Indigenous"
+            - "Empowerment"
+            - "Entrepreneurship"
+            - "Exclusive Article"
+            - "Exclusive Interview"
+            - "Export"
+            - "FILM INDUSTRY"
+            - "Fashion"
+            - "Finance"
+            - "Finance for Small Businesses"
+            - "Global businesses"
+            - "Handcrafted Creations"
+            - "Health and Wellness"
+            - "Holiday Season"
+            - "IWD SPECIAL MESSAGES"
+            - "Ideas"
+            - "Indigenous"
+            - "Indigenous Artists"
+            - "Indigenous Businesses"
+            - "Indigenous Communities"
+            - "Indigenous Entrepreneurs"
+            - "Indigenous Entrepreneurship"
+            - "Indigenous Festivals"
+            - "Indigenous Incubators"
+            - "Indigenous Innovation"
+            - "Indigenous Peoples"
+            - "Indigenous Small Businesses"
+            - "Indigenous Women"
+            - "Indigenous Women Entrepreneurs"
+            - "Indigenous Youth"
+            - "Indigenous artisans"
+            - "Indigenous excellence"
+            - "Innovation"
+            - "International Women’s Day"
+            - "Interviews"
+            - "Latest News"
+            - "Law"
+            - "Leadership"
+            - "Manufacturing"
+            - "Marketing"
+            - "Mental Health"
+            - "Mentorship Program"
+            - "Mentorship and Education"
+            - "Motivation"
+            - "Payments"
+            - "Public Relations Agency"
+            - "Publishing Industry"
+            - "Real Estate"
+            - "Remote Work"
+            - "Resilience"
+            - "Resources"
+            - "Retail"
+            - "SUSTAINABLE Music"
+            - "Search Engine Optimization"
+            - "Self-Care"
+            - "Shopping"
+            - "Small Business"
+            - "Small Business Knowledge Series"
+            - "Small Business Leadership"
+            - "Social media"
+            - "Special Messages"
+            - "Startup"
+            - "Strategies"
+            - "Supply"
+            - "Sustainability"
+            - "Technology"
+            - "Tourism"
+            - "Travel"
+            - "Trends and Opportunities"
+            - "Uncategorized"
+            - "Virtual assistant"
+            - "Wellness"
+            - "Women Entrepreneurs"
+            - "Women Entrepreneurship"
+            - "Workplace"
+            - "Youth Entrepreneurship"
+            - "advertising"
+            - "breaking down barriers"
+            - "business strategies"
+            - "company culture"
+            - "cultural heritage and sustainability"
+            - "economic empowerment"
+            - "employee engagement"
+            - "explore new markets"
+            - "immersive workshops"
+            - "legacy of empowerment"
+            - "long-lasting companies"
+            - "modern marketing strategies"
+            - "natural medicine"
+            - "not-for-profit organization"
+            - "software"
+            - "strategic partnerships"
+            - "website"
+      - { name: tags, label: "Tags (for example the magazine issue: November-December 2026)", type: string, list: true }
+      - { name: description, label: "Short summary (shown on Google and social media, 1-2 sentences)", type: text, required: true }
+      - { name: image, label: "Main image (also used when shared on social media)", type: image, required: true }
+      - { name: image_alt, label: "Describe the main image in a few words", type: string }
+      - { name: draft, label: "Draft (tick to hide from the website)", type: boolean, default: false }
+      - { name: body, label: Article, type: rich-text }
+  - name: podcasts
+    label: Podcast episodes
+    type: file
+    path: src/_data/podcasts.json
+    format: json
+    list: true
+    fields:
+      - { name: title, label: Episode title, type: string, required: true }
+      - { name: image, label: Image, type: image }
+      - { name: summary, label: Summary, type: text }
+      - { name: url, label: Link to the episode, type: string }
+  - name: events
+    label: Events
+    type: file
+    path: src/_data/events.json
+    format: json
+    list: true
+    fields:
+      - { name: name, label: Event name, type: string, required: true }
+      - { name: text, label: One-line description, type: string }
+      - { name: url, label: Link, type: string }
+  - name: site
+    label: Site settings (ads, magazine edition, contact)
+    type: file
+    path: src/_data/site.json
+    format: json
+    fields:
+      - name: magazine
+        label: Current magazine edition
+        type: object
+        fields:
+          - { name: title, label: "Edition name (for example November-December 2026 edition)", type: string }
+          - { name: text, label: Short description, type: text }
+          - { name: url, label: Link to read the edition, type: string }
+          - { name: cover, label: Cover image, type: image }
+      - name: ad
+        label: Advertisements
+        type: object
+        fields:
+          - name: leaderboard
+            label: Wide banner on the homepage
+            type: object
+            fields:
+              - { name: image, label: Banner image (wide), type: image }
+              - { name: alt, label: What the ad says, type: string }
+              - { name: link, label: Where the ad goes, type: string }
+          - name: sidebar
+            label: Tall banner beside the interviews
+            type: object
+            fields:
+              - { name: image, label: Banner image (300 x 600), type: image }
+              - { name: alt, label: What the ad says, type: string }
+              - { name: link, label: Where the ad goes, type: string }
+  - name: pages
+    label: Pages
+    type: collection
+    path: src/pages
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: description, label: Short summary for Google, type: text }
+      - { name: body, label: Page text, type: rich-text }

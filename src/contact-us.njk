@@ -1,0 +1,18 @@
+---
+layout: layouts/base.njk
+title: Contact Us
+permalink: /contact-us/
+description: Contact Indigenous-SME Business Magazine for questions, story ideas, partnerships and advertising.
+---
+<div class="wrap page-head"><h1>Contact us</h1><p>At Indigenous-SME Business Magazine, we value the voices of our readers and partners. Whether you have questions, suggestions, or are looking for advertising opportunities, we are here to listen and help.</p></div>
+<section class="band" style="padding-top:16px"><div class="wrap split">
+  <div class="main"><iframe src="{{ site.contactForm }}" title="Contact form" style="width:100%;min-height:720px;border:0" loading="lazy"></iframe>
+    <p class="meta">If the form does not load, <a href="{{ site.contactForm }}" style="color:var(--maroon)">open it in a new page</a>.</p></div>
+  <aside><div class="box">
+    <h2>{{ site.contact.company }}</h2>
+    <p>{{ site.contact.address }}</p>
+    <p><b>Phone</b><br>{% for ph in site.contact.phones %}<a href="tel:{{ ph | replace(' ','') }}">{{ ph }}</a><br>{% endfor %}</p>
+    <p><b>Email</b><br>{% for em in site.contact.emails %}<a href="mailto:{{ em }}">{{ em }}</a><br>{% endfor %}</p>
+    <p><b>Advertising</b><br><a href="/advertise-with-us/" style="color:var(--maroon)">See advertising options</a></p>
+  </div></aside>
+</div></section>

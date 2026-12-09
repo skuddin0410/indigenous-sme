@@ -1,0 +1,7 @@
+---
+layout: layouts/base.njk
+---
+<div class="prose page-head" style="max-width:900px"><h1>{{ title }}</h1>{% if intro %}<p style="font-size:19px">{{ intro }}</p>{% endif %}</div>
+<div class="prose" style="max-width:900px;padding-bottom:64px">
+{{ content | safe }}
+</div>

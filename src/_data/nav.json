@@ -1,0 +1,134 @@
+{
+  "main": [
+    {
+      "label": "Home",
+      "url": "/"
+    },
+    {
+      "label": "About Us",
+      "url": "/about-us/"
+    },
+    {
+      "label": "Topics",
+      "url": "/topics/"
+    },
+    {
+      "label": "Provinces",
+      "url": "/provinces/"
+    },
+    {
+      "label": "Podcast",
+      "url": "/podcast/"
+    },
+    {
+      "label": "Events",
+      "url": "/events/"
+    },
+    {
+      "label": "Advertise",
+      "url": "/advertise-with-us/"
+    },
+    {
+      "label": "Contact",
+      "url": "/contact-us/"
+    }
+  ],
+  "topics": [
+    "Indigenous Businesses",
+    "Indigenous Entrepreneurs",
+    "Women Entrepreneurship",
+    "Small Business",
+    "Entrepreneurship",
+    "Interviews",
+    "Email Interview",
+    "Business Woman Of The Month",
+    "Technology",
+    "Innovation",
+    "Digital Marketing",
+    "Leadership",
+    "Economy",
+    "Tourism",
+    "Arts & Culture",
+    "Latest News"
+  ],
+  "provinces": [
+    {
+      "label": "Alberta",
+      "url": "/alberta/"
+    },
+    {
+      "label": "British Columbia",
+      "url": "/british-columbia/"
+    },
+    {
+      "label": "Manitoba",
+      "url": "/manitoba/"
+    },
+    {
+      "label": "New Brunswick",
+      "url": "/new-brunswick/"
+    },
+    {
+      "label": "Newfoundland and Labrador",
+      "url": "/newfoundland-and-labrador/"
+    },
+    {
+      "label": "Northwest Territories",
+      "url": "/northwest-territories/"
+    },
+    {
+      "label": "Nova Scotia",
+      "url": "/nova-scotia/"
+    },
+    {
+      "label": "Nunavut",
+      "url": "/nunavut/"
+    },
+    {
+      "label": "Ontario",
+      "url": "/ontario/"
+    },
+    {
+      "label": "Prince Edward Island",
+      "url": "/prince-edward-island/"
+    },
+    {
+      "label": "Quebec",
+      "url": "/quebec/"
+    },
+    {
+      "label": "Saskatchewan",
+      "url": "/saskatchewan/"
+    },
+    {
+      "label": "Yukon",
+      "url": "/yukon/"
+    }
+  ],
+  "family": [
+    {
+      "label": "CanadianSME Magazine",
+      "url": "https://www.smemagazine.ca/"
+    },
+    {
+      "label": "Small Business Summit",
+      "url": "https://www.smesummit.ca/"
+    },
+    {
+      "label": "Small Business Expo",
+      "url": "https://www.smeexpo.ca/"
+    },
+    {
+      "label": "Business Awards",
+      "url": "https://www.smeawards.ca/"
+    },
+    {
+      "label": "Canada Business Talks",
+      "url": "https://www.smemagazine.ca/business-talks/"
+    },
+    {
+      "label": "Small Business Podcast",
+      "url": "https://smbpodcast.ca/"
+    }
+  ]
+}

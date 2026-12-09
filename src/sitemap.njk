@@ -1,0 +1,10 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% for p in collections.all %}{% if not p.data.noindex and not p.data.redirect and p.url and not p.url.endsWith('.xml') and p.url != '/404.html' %}<url><loc>{{ site.url }}{{ p.url }}</loc><lastmod>{{ (p.data.updated or p.date) | date('ymd') }}</lastmod></url>
+{% endif %}{% endfor %}{% for g in collections.categoryPages %}{% if g.pageNumber == 0 %}<url><loc>{{ site.url }}/category/{{ g.slug }}/</loc></url>
+{% endif %}{% endfor %}{% for g in collections.tagPages %}{% if g.pageNumber == 0 %}<url><loc>{{ site.url }}/tag/{{ g.slug }}/</loc></url>
+{% endif %}{% endfor %}</urlset>

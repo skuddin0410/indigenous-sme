@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.categoryPages
+  size: 1
+  alias: g
+  addAllPagesToCollections: false
+permalink: "/category/{{ g.slug }}/{% if g.pageNumber > 0 %}page/{{ g.pageNumber + 1 }}/{% endif %}"
+eleventyComputed:
+  title: "{{ g.name }}{% if g.pageNumber > 0 %} (page {{ g.pageNumber + 1 }}){% endif %}"
+  description: "{{ g.description or ('Articles about ' + g.name + ' from Indigenous-SME Business Magazine.') }}"
+---
+{% from "macros.njk" import card %}
+{% set base = "/category/" + g.slug + "/" %}
+{% include "listing.njk" %}

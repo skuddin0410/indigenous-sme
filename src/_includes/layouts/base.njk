@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% set pageTitle = (title + " – " + site.title) if title and page.url != "/" else (site.title + " – " + site.tagline) %}
+{% set pageDesc = description or site.description %}
+{% set pageImage = (image or site.defaultImage) | absolute(site.url) %}
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ pageDesc }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+{% if noindex %}<meta name="robots" content="noindex">{% endif %}
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:type" content="{{ 'article' if layout == 'layouts/post.njk' else 'website' }}">
+<meta property="og:title" content="{{ title or site.title }}">
+<meta property="og:description" content="{{ pageDesc }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ pageImage }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@IndigenousSme">
+{% if layout == 'layouts/post.njk' %}<meta property="article:published_time" content="{{ page.date | date('iso') }}">{% endif %}
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+{% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="logo" href="/"><img src="{{ site.logo }}" alt="{{ site.name }}" width="230" height="38"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      {% for item in nav.main %}<a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
+    </nav>
+    <div class="hdr-tools">
+      <a class="icon-btn" href="/search/" aria-label="Search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+      <a class="btn btn-maroon hdr-sub" href="/subscribe-now/">Subscribe</a>
+      <button class="icon-btn menu-btn" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main" data-pagefind-body>
+{{ content | safe }}
+</main>
+<footer class="site-footer">
+  <div class="wrap ft">
+    <div><img src="{{ site.logoLight }}" alt="{{ site.name }}" width="220" height="37"><p>{{ site.description }}</p>
+      <div class="social"><a href="{{ site.social.linkedin }}">LinkedIn</a><a href="{{ site.social.instagram }}">Instagram</a><a href="{{ site.social.x }}">X</a><a href="{{ site.social.facebook }}">Facebook</a></div></div>
+    <div><h3>Magazine</h3><a href="/category/latest-news/">Latest news</a><a href="/topics/">Topics</a><a href="/podcast/">Podcast</a><a href="/events/">Events</a><a href="/contributors/">Contributors</a><a href="/provinces/">Provinces</a></div>
+    <div><h3>Company</h3><a href="/about-us/">About us</a><a href="/advertise-with-us/">Advertise with us</a><a href="{{ site.mediaKit }}">Media kit</a><a href="/business-partners/">Business partners</a><a href="/contact-us/">Contact us</a><a href="/privacy-policy/">Privacy policy</a></div>
+    <div><h3>CanadianSME family</h3>{% for f in nav.family %}<a href="{{ f.url }}">{{ f.label }}</a>{% endfor %}</div>
+  </div>
+  <div class="wrap ft-bottom"><span>© {{ year }} {{ site.group }}. All rights reserved.</span><a href="/feed.xml">RSS feed</a></div>
+</footer>
+<script>
+{const b=document.querySelector('.menu-btn'),n=document.getElementById('nav');b&&b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)})}
+</script>
+</body>
+</html>

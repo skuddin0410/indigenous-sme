@@ -1,0 +1,14 @@
+---
+layout: layouts/base.njk
+title: Search
+permalink: /search/
+noindex: true
+---
+<div class="wrap page-head"><h1>Search</h1></div>
+<section class="band" style="padding-top:16px"><div class="wrap" data-pagefind-ignore>
+<link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+<div id="search"></div>
+<script src="/pagefind/pagefind-ui.js"></script>
+<script>window.addEventListener('DOMContentLoaded',()=>{new PagefindUI({element:"#search",showSubResults:false,showImages:true});const q=new URLSearchParams(location.search).get('q');if(q){const i=document.querySelector('#search input');if(i){i.value=q;i.dispatchEvent(new Event('input'))}}})</script>
+<noscript>Search needs JavaScript. You can also browse <a href="/topics/">all topics</a>.</noscript>
+</div></section>

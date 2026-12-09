@@ -1,0 +1,64 @@
+---
+layout: layouts/base.njk
+---
+{% from "macros.njk" import card, rowcard, newsletter, sechead %}
+{% set all = collections.posts %}
+{% set lead = all[0] %}
+{% set recent = all | head(7) | exclude([lead.url]) %}
+{% set bwom = (all | inCategory("Business Woman Of The Month"))[0] %}
+{% set interviews = all | inCategory(["Email Interview","Interviews","Exclusive Interview"]) | exclude([lead.url, bwom.url] | concat(recent | urls)) | head(4) %}
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Cover story{% if lead.data.tags and lead.data.tags[0] %} · {{ lead.data.tags[0] }}{% endif %}</span>
+      <h1><a href="{{ lead.url }}">{{ lead.data.title }}</a></h1>
+      <p>{{ lead.data.description }}</p>
+      <a class="btn btn-gold" href="{{ lead.url }}">Read the story</a>
+    </div>
+    <a href="{{ lead.url }}" tabindex="-1" aria-hidden="true"><img src="{{ lead.data.image }}" alt="" width="900" height="600"></a>
+  </div>
+</section>
+<section class="band"><div class="wrap">
+  {{ sechead("Recent articles", "/category/latest-news/") }}
+  <div class="grid">{% for p in recent %}{{ card(p) }}{% endfor %}</div>
+</div></section>
+{% if site.ad.leaderboard.image %}
+<section style="padding:0 0 64px"><div class="wrap"><div class="ad-label">Advertisement</div><a class="ad" href="{{ site.ad.leaderboard.link }}" rel="sponsored noopener"><img src="{{ site.ad.leaderboard.image }}" alt="{{ site.ad.leaderboard.alt }}" loading="lazy"></a></div></section>
+{% endif %}
+{% if bwom %}
+<section class="band band-maroon"><div class="wrap feature">
+  <div><span class="kicker">Business Woman of the Month</span><h2><a href="{{ bwom.url }}">{{ bwom.data.title }}</a></h2><p>{{ bwom.data.description }}</p><a class="btn btn-white" href="{{ bwom.url }}">Read the interview</a></div>
+  <a href="{{ bwom.url }}" tabindex="-1" aria-hidden="true"><img src="{{ bwom.data.image }}" alt="" loading="lazy"></a>
+</div></section>
+{% endif %}
+<section class="band"><div class="wrap split">
+  <div class="main">{{ sechead("Interviews", "/category/email-interview/") }}<div class="ivgrid">{% for p in interviews %}{{ rowcard(p) }}{% endfor %}</div></div>
+  <aside>
+    <div><h2 style="font-size:22px;margin-bottom:6px">Topics</h2><div class="topic-list">{% for t in nav.topics | head(8) %}<a href="{{ t | catUrl }}">{{ t }}</a>{% endfor %}<a href="/topics/" style="color:var(--maroon)">All topics</a></div></div>
+    <div class="box"><h2>Get the newsletter</h2><p style="margin:6px 0 0;color:var(--muted);font-size:15px">New stories on Indigenous business, straight to your inbox.</p>{{ newsletter(site, "nl-home") }}</div>
+    {% if site.ad.sidebar.image %}<div><div class="ad-label">Advertisement</div><a class="ad" href="{{ site.ad.sidebar.link }}" rel="sponsored noopener"><img src="{{ site.ad.sidebar.image }}" alt="{{ site.ad.sidebar.alt }}" loading="lazy" style="max-width:300px"></a></div>{% endif %}
+  </aside>
+</div></section>
+{% for sec in [["Indigenous Businesses","band-soft"],["Technology",""],["Women Entrepreneurship","band-soft"]] %}
+{% set used = [lead.url, bwom.url] | concat(recent | urls) | concat(interviews | urls) %}
+{% set list = all | inCategory(sec[0]) | exclude(used) | head(3) %}
+{% if list.length %}
+<section class="band {{ sec[1] }}"><div class="wrap">{{ sechead(sec[0], sec[0] | catUrl) }}<div class="grid">{% for p in list %}{{ card(p) }}{% endfor %}</div></div></section>
+{% endif %}
+{% endfor %}
+<section class="band band-dark"><div class="wrap feature">
+  {% if site.magazine.cover %}<img src="{{ site.magazine.cover }}" alt="Cover of the {{ site.magazine.title }}" style="max-width:360px;aspect-ratio:auto">{% else %}<div class="mag-cover"><img src="{{ site.logoLight }}" alt=""><span>{{ site.magazine.title }}</span></div>{% endif %}
+  <div><span class="kicker">The magazine</span><h2>Read the {{ site.magazine.title }}</h2><p>{{ site.magazine.text }}</p><a class="btn btn-gold" href="{{ site.magazine.url }}">Read the issue</a></div>
+</div></section>
+<section class="band"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:48px">
+  <div>{{ sechead("Podcast", "/podcast/") }}
+    {% for ep in podcasts | head(4) %}<a class="pod" href="{{ ep.url }}"><span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span><b>{{ ep.title }}</b><span class="meta">Indigenous SME Podcast</span></span></a>{% endfor %}
+  </div>
+  <div>{{ sechead("Events", "/events/") }}
+    {% for ev in events %}<a class="event" href="{{ ev.url }}"><b>{{ ev.name }}</b><span class="meta">{{ ev.text }}</span></a>{% endfor %}
+  </div>
+</div></section>
+<section class="band band-gold"><div class="wrap feature">
+  <div><h2 style="color:#000">Reach Indigenous business owners and decision makers</h2><p>For marketing managers, marketing directors and CEOs who want to connect with First Nations, Métis and Inuit businesses across Canada.</p><a class="btn btn-black" href="/advertise-with-us/">Advertise with us</a></div>
+  <ul class="adv-list"><li>Full-page magazine ads</li><li>Web banners</li><li>eBlasts to our subscribers</li><li>Sponsored articles</li><li>Sponsored podcasts</li></ul>
+</div></section>

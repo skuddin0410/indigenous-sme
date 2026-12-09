@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.authorPages
+  size: 1
+  alias: g
+  addAllPagesToCollections: false
+permalink: "/author/{{ g.slug }}/{% if g.pageNumber > 0 %}page/{{ g.pageNumber + 1 }}/{% endif %}"
+eleventyComputed:
+  title: "{{ g.name }}{% if g.pageNumber > 0 %} (page {{ g.pageNumber + 1 }}){% endif %}"
+  description: "{{ g.description or ('Articles by ' + g.name + ' in Indigenous-SME Business Magazine.') }}"
+---
+{% from "macros.njk" import card %}
+{% set base = "/author/" + g.slug + "/" %}
+{% include "listing.njk" %}

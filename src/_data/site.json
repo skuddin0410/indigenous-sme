@@ -1,0 +1,51 @@
+{
+  "name": "Indigenous-SME",
+  "title": "Indigenous-SME Business Magazine",
+  "tagline": "Celebrating First Nations, Métis and Inuit entrepreneurs across Canada",
+  "url": "https://indigenous-sme.ca",
+  "description": "Indigenous-SME Business Magazine shares the stories, insights and resources of Indigenous entrepreneurs and small businesses across Canada. Part of CanadianSME Media Group.",
+  "logo": "/assets/logo-dark.png",
+  "logoLight": "/assets/logo-light.png",
+  "defaultImage": "/assets/share-default.jpg",
+  "group": "CanadianSME Media Group",
+  "email": "info@indigenous-sme.ca",
+  "mailchimpAction": "https://indigenous-sme.us17.list-manage.com/subscribe/post?u=6a2e62b86aeed88461311e744&id=f7276aa43f",
+  "mediaKit": "https://docsend.com/view/g8rshgzz8uvtc4h8",
+  "contactForm": "https://forms.fillout.com/t/5fNMtwjWRAus",
+  "social": {
+    "linkedin": "https://www.linkedin.com/company/indigenous-sme-business-magazine",
+    "instagram": "https://www.instagram.com/indigenousmagazine",
+    "x": "https://x.com/IndigenousSme",
+    "facebook": "https://facebook.com/IndigenousSME"
+  },
+  "magazine": {
+    "title": "September-October 2026 edition",
+    "text": "Read the latest Indigenous-SME Business Magazine, full of stories from Indigenous entrepreneurs, leaders and organizations shaping Canada's economy.",
+    "url": "https://issuu.com/canadiansme/docs/indigenous-sme_business_magazine_sep-oct_2026_edit",
+    "cover": ""
+  },
+  "ad": {
+    "leaderboard": {
+      "image": "/images/ads/ups-leaderboard.jpg",
+      "alt": "UPS: Turn challenges into opportunities. Save up to 55% on UPS small package shipping.",
+      "link": "https://www.membersonlyprogram.com/canadiansme"
+    },
+    "sidebar": {
+      "image": "/images/ads/ups-skyscraper.jpg",
+      "alt": "UPS small package shipping savings for CanadianSME members",
+      "link": "https://www.membersonlyprogram.com/canadiansme"
+    }
+  },
+  "contact": {
+    "company": "Cmarketing Inc",
+    "address": "6345 Dixie Rd, Unit 202, Mississauga, ON L5T 2E6",
+    "phones": [
+      "+1 437 778 4446",
+      "+1 416 655 0205"
+    ],
+    "emails": [
+      "info@indigenous-sme.ca",
+      "raoof@canadiansme.ca"
+    ]
+  }
+}

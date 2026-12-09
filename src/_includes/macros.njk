@@ -1,0 +1,25 @@
+{% macro card(p, cls="") %}
+<article class="card {{ cls }}">
+  <a href="{{ p.url }}" tabindex="-1" aria-hidden="true"><img src="{{ p.data.image or '/assets/share-default.jpg' }}" alt="" loading="lazy" width="600" height="400"></a>
+  {% if p.data.categories and p.data.categories[0] %}<a class="kicker" href="{{ p.data.categories[0] | catUrl }}">{{ p.data.categories[0] }}</a>{% endif %}
+  <h3><a href="{{ p.url }}">{{ p.data.title }}</a></h3>
+  <span class="meta">{{ p.data.author }} · {{ p.date | date }}</span>
+</article>
+{% endmacro %}
+{% macro rowcard(p) %}
+<article class="row-card">
+  <a href="{{ p.url }}" tabindex="-1" aria-hidden="true"><img src="{{ p.data.image or '/assets/share-default.jpg' }}" alt="" loading="lazy" width="300" height="220"></a>
+  <div><h3><a href="{{ p.url }}">{{ p.data.title }}</a></h3><span class="meta">{{ p.date | date }}</span></div>
+</article>
+{% endmacro %}
+{% macro newsletter(site, id="nl") %}
+<form class="nl" action="{{ site.mailchimpAction }}" method="post" target="_blank">
+  <label class="visually-hidden" for="{{ id }}-email">Email address</label>
+  <input id="{{ id }}-email" type="email" name="EMAIL" placeholder="Your work email" required autocomplete="email">
+  <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="b_6a2e62b86aeed88461311e744_f7276aa43f" tabindex="-1" value=""></div>
+  <button class="btn btn-maroon" type="submit">Subscribe</button>
+</form>
+{% endmacro %}
+{% macro sechead(title, url="") %}
+<div class="sec-head"><h2>{{ title }}</h2>{% if url %}<a href="{{ url }}">See all</a>{% endif %}</div>
+{% endmacro %}

@@ -1,0 +1,752 @@
+[
+ {
+  "name": "Accounting",
+  "slug": "accounting",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "advertising",
+  "slug": "advertising",
+  "description": "",
+  "count": 2
+ },
+ {
+  "name": "Agriculture",
+  "slug": "agriculture",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Artificial intelligence",
+  "slug": "artificial-intelligence",
+  "description": "",
+  "count": 3
+ },
+ {
+  "name": "Arts & Culture",
+  "slug": "arts-culture",
+  "description": "",
+  "count": 12
+ },
+ {
+  "name": "Automation",
+  "slug": "automation",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Black business",
+  "slug": "black-business",
+  "description": "",
+  "count": 2
+ },
+ {
+  "name": "Branding",
+  "slug": "branding",
+  "description": "",
+  "count": 2
+ },
+ {
+  "name": "breaking down barriers",
+  "slug": "breaking-down-barriers",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Business Consulting",
+  "slug": "business-consulting",
+  "description": "",
+  "count": 2
+ },
+ {
+  "name": "Business Growth",
+  "slug": "business-growth",
+  "description": "",
+  "count": 5
+ },
+ {
+  "name": "business strategies",
+  "slug": "business-strategies",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Business Travel",
+  "slug": "business-travel",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Business Woman Of The Month",
+  "slug": "business-woman-of-the-month",
+  "description": "",
+  "count": 19
+ },
+ {
+  "name": "Cloud Computing for Small Businesses",
+  "slug": "cloud-computing-for-small-businesses",
+  "description": "Just imagine how handy it would be for you to have access to all your business’ important files and data on the go, ensuring unmatched satisfaction. So to know about the best cloud computing services for your small business, CanadianSME has loads of resources in the form of articles, interviews with subject matter experts, and guides for you to fathom the advantages of cloud computing for your small business.",
+  "count": 1
+ },
+ {
+  "name": "Coffee",
+  "slug": "coffee",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Community",
+  "slug": "community",
+  "description": "",
+  "count": 9
+ },
+ {
+  "name": "company culture",
+  "slug": "company-culture",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Craftsmanship",
+  "slug": "craftsmanship",
+  "description": "",
+  "count": 2
+ },
+ {
+  "name": "Creative",
+  "slug": "creative",
+  "description": "",
+  "count": 3
+ },
+ {
+  "name": "cultural heritage and sustainability",
+  "slug": "cultural-heritage-and-sustainability",
+  "description": "",
+  "count": 4
+ },
+ {
+  "name": "Cybersecurity for Small Businesses",
+  "slug": "cybersecurity",
+  "description": "Since cyber crimes are increasing at a faster pace and generating adverse impacts on small businesses, it is essential to know the tips and tricks to make your network safe and protected against third-party interference. At CanadainSME, we have a lot of resources such as articles, blogs, subject matter experts to help you know about the vitality of cyber security and why investing in it can give you much-needed satisfaction.",
+  "count": 9
+ },
+ {
+  "name": "Design",
+  "slug": "design",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Development",
+  "slug": "development",
+  "description": "",
+  "count": 6
+ },
+ {
+  "name": "Digital Education",
+  "slug": "digital-education",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Digital Health",
+  "slug": "digital-health",
+  "description": "",
+  "count": 2
+ },
+ {
+  "name": "Digital Marketing",
+  "slug": "digital-marketing",
+  "description": "As a small business owner, leveraging digital marketing is your key to success. The market entry barriers are minimized when compared to traditional marketing. Find out how you reap the most benefits by using the digital space through CanadianSME’s wide range of resources in the form of articles, blogs, interviews of subject matter experts to create brand awareness, drive and impact customers.",
+  "count": 12
+ },
+ {
+  "name": "Digital Tools",
+  "slug": "digital-tools",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Digital Transformation",
+  "slug": "digital-transformation",
+  "description": "Digital transformation is necessary to stay competitive and relevant for small businesses in today’s highly saturated market. You just cannot overlook the advantages of using accurate technologies in order to streamline your business processes. At CanadianSME, we have plenty of resources up our sleeves in the form of blogs, articles, and important talks with leading industry experts on the necessity of digital transformation for small businesses in Canada. So, why wait? Grab a look to move streets ahead of your competitors.",
+  "count": 16
+ },
+ {
+  "name": "Diversity and Inclusion",
+  "slug": "diversity-and-inclusion",
+  "description": "The positive influence of diversity and inclusion isn’t debatable anymore since it brings forward tremendous benefits in the form of enhanced team performance, ensuring innovative ideas for your business. If you are a small business owner who is finding it difficult to implement, CanadianSME’s tons of resources such as blogs, articles, and talks with subject matter experts can help you promote a diverse and inclusive culture into your business.",
+  "count": 7
+ },
+ {
+  "name": "E-commerce",
+  "slug": "e-commerce",
+  "description": "",
+  "count": 4
+ },
+ {
+  "name": "Ecommerce",
+  "slug": "ecommerce",
+  "description": "",
+  "count": 3
+ },
+ {
+  "name": "economic empowerment",
+  "slug": "economic-empowerment",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Economy",
+  "slug": "economy",
+  "description": "Canada, being one of the wealthiest countries in the world, is influenced by a robust service sector since it employs three-quarters of the overall population. If you want to know more about the economic condition of Canada and how small businesses impact its economy, you can find everything at CanadianSME’s loads of resources related to the economy of Canada through expert talks, articles, and blogs.",
+  "count": 17
+ },
+ {
+  "name": "Education",
+  "slug": "education-education",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Email Interview",
+  "slug": "email-interview",
+  "description": "",
+  "count": 39
+ },
+ {
+  "name": "employee engagement",
+  "slug": "employee-engagement",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Employee Retention",
+  "slug": "employee-retention",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Employee Satisfaction",
+  "slug": "employee-satisfaction",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Empowering Indigenous",
+  "slug": "empowering-indigenous",
+  "description": "",
+  "count": 2
+ },
+ {
+  "name": "Empowerment",
+  "slug": "empowerment",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Entrepreneurship",
+  "slug": "entrepreneurship",
+  "description": "",
+  "count": 52
+ },
+ {
+  "name": "Exclusive Article",
+  "slug": "exclusive-article",
+  "description": "",
+  "count": 2
+ },
+ {
+  "name": "Exclusive Interview",
+  "slug": "exclusive-interview",
+  "description": "",
+  "count": 5
+ },
+ {
+  "name": "explore new markets",
+  "slug": "explore-new-markets",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Export",
+  "slug": "export",
+  "description": "",
+  "count": 2
+ },
+ {
+  "name": "Fashion",
+  "slug": "fashion",
+  "description": "",
+  "count": 2
+ },
+ {
+  "name": "FILM INDUSTRY",
+  "slug": "film-industry",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Finance",
+  "slug": "finance-2",
+  "description": "",
+  "count": 2
+ },
+ {
+  "name": "Finance for Small Businesses",
+  "slug": "finance",
+  "description": "",
+  "count": 9
+ },
+ {
+  "name": "Global businesses",
+  "slug": "global-businesses",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Handcrafted Creations",
+  "slug": "handcrafted-creations",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Health and Wellness",
+  "slug": "health-and-wellness",
+  "description": "",
+  "count": 3
+ },
+ {
+  "name": "Holiday Season",
+  "slug": "holiday-season",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Ideas",
+  "slug": "ideas",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "immersive workshops",
+  "slug": "immersive-workshops",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Indigenous",
+  "slug": "indigenous",
+  "description": "",
+  "count": 202
+ },
+ {
+  "name": "Indigenous artisans",
+  "slug": "indigenous-artisans",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Indigenous Artists",
+  "slug": "indigenous-artists",
+  "description": "",
+  "count": 3
+ },
+ {
+  "name": "Indigenous Businesses",
+  "slug": "indigenous-businesses",
+  "description": "",
+  "count": 20
+ },
+ {
+  "name": "Indigenous Communities",
+  "slug": "indigenous-communities",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Indigenous Entrepreneurs",
+  "slug": "indigenous-entrepreneurs",
+  "description": "",
+  "count": 14
+ },
+ {
+  "name": "Indigenous Entrepreneurship",
+  "slug": "indigenous-entrepreneurship",
+  "description": "",
+  "count": 2
+ },
+ {
+  "name": "Indigenous excellence",
+  "slug": "indigenous-excellence",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Indigenous Festivals",
+  "slug": "indigenous-festivals",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Indigenous Incubators",
+  "slug": "indigenous-incubators",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Indigenous Innovation",
+  "slug": "indigenous-innovation",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Indigenous Peoples",
+  "slug": "indigenous-peoples",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Indigenous Small Businesses",
+  "slug": "indigenous-small-businesses",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Indigenous Women",
+  "slug": "indigenous-women",
+  "description": "",
+  "count": 3
+ },
+ {
+  "name": "Indigenous Women Entrepreneurs",
+  "slug": "indigenous-women-entrepreneurs",
+  "description": "",
+  "count": 7
+ },
+ {
+  "name": "Indigenous Youth",
+  "slug": "indigenous-youth",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Innovation",
+  "slug": "innovation",
+  "description": "",
+  "count": 19
+ },
+ {
+  "name": "International Women’s Day",
+  "slug": "international-womens-day",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Interviews",
+  "slug": "interviews",
+  "description": "",
+  "count": 29
+ },
+ {
+  "name": "IWD SPECIAL MESSAGES",
+  "slug": "iwd-special-messages",
+  "description": "",
+  "count": 8
+ },
+ {
+  "name": "Latest News",
+  "slug": "latest-news",
+  "description": "Are you a small business owner who wants to get all the latest updates and information on what’s going and trending on the Canadian business scene under one roof? Look no further. At CanadianSME, you can find everything under the ambit. From the latest trends in business culture to entrepreneurs making a mark in the industrial belt of Canada, you can have everything at your fingertips without any hassle.",
+  "count": 86
+ },
+ {
+  "name": "Law",
+  "slug": "law",
+  "description": "Want to know everything about the legal industry? CanadianSME, the most reputable authoritative source for the current news on business law, puts forward legal news, and up-to-date awareness, providing in-depth analysis and legal reports of the business community across Canada. Read our specially curated articles to gain instant access to legal news and know more about the leading Canadian law experts and firms.",
+  "count": 1
+ },
+ {
+  "name": "Leadership",
+  "slug": "leadership",
+  "description": "Are you a small business owner in Canada looking for leadership tips? Look no further than the experts at CanadianSME. We have tons of resources to help you grow your business.",
+  "count": 15
+ },
+ {
+  "name": "legacy of empowerment",
+  "slug": "legacy-of-empowerment",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "long-lasting companies",
+  "slug": "long-lasting-companies",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Manufacturing",
+  "slug": "manufacturing",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Marketing",
+  "slug": "marketing",
+  "description": "It can be difficult to keep up with the latest marketing trends. But, here is where CanadianSME comes in. We aim to bring to light the latest news, insights as well as tips and tricks as well as theories from Canadian top marketers with in-depth research featuring the most influential news shaping the Canadian marketing landscape. So, get the current marketing resources and news, and stay updated on what businesses like yours are doing in the space of digital marketing.",
+  "count": 9
+ },
+ {
+  "name": "Mental Health",
+  "slug": "mental-health",
+  "description": "Managing your own business is extremely rewarding but for most small business owners, being solely responsible for the failure and success of the business can take its toll. While it is tempting to pay attention to all your time on business, it’s also important that you take care of your mental health. At CanadianSME, you’ll find the best tips in the form of articles and talks from mental health experts and industry leaders on how to de-stress yourself while remaining productive and fruitful at work.",
+  "count": 7
+ },
+ {
+  "name": "Mentorship and Education",
+  "slug": "mentorship-and-education",
+  "description": "",
+  "count": 2
+ },
+ {
+  "name": "Mentorship Program",
+  "slug": "mentorship-program",
+  "description": "",
+  "count": 2
+ },
+ {
+  "name": "modern marketing strategies",
+  "slug": "modern-marketing-strategies",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Motivation",
+  "slug": "motivation",
+  "description": "Making your small business thrive is probably one of the toughest challenges you’ll face, but also one of the most rewarding. Beginning your journey into entrepreneurship and business could be the best thing you will ever do. If you are lacking motivation, follow these specially curated articles on robust business leaders and industry experts to get motivated and emerge from the slump and efficiently position yourself to achieve each and every single goal.",
+  "count": 5
+ },
+ {
+  "name": "natural medicine",
+  "slug": "natural-medicine",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "not-for-profit organization",
+  "slug": "not-for-profit-organization",
+  "description": "",
+  "count": 3
+ },
+ {
+  "name": "Payments",
+  "slug": "payments",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Public Relations Agency",
+  "slug": "public-relations-agency",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Publishing Industry",
+  "slug": "publishing-industry",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Real Estate",
+  "slug": "real-estate",
+  "description": "Making your small business thrive is probably one of the toughest challenges you’ll face, but also one of the most rewarding. Beginning your journey into entrepreneurship and business could be the best thing you will ever do. If you are lacking motivation, follow these specially curated articles on robust business leaders and industry experts to get motivated and emerge from the slump and efficiently position yourself to achieve each and every single goal.",
+  "count": 1
+ },
+ {
+  "name": "Remote Work",
+  "slug": "remote-work",
+  "description": "",
+  "count": 2
+ },
+ {
+  "name": "Resilience",
+  "slug": "resilience",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Resources",
+  "slug": "resources",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Retail",
+  "slug": "retail",
+  "description": "",
+  "count": 2
+ },
+ {
+  "name": "Search Engine Optimization",
+  "slug": "search-engine-optimization",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Self-Care",
+  "slug": "self-care",
+  "description": "",
+  "count": 3
+ },
+ {
+  "name": "Shopping",
+  "slug": "shopping",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Small Business",
+  "slug": "small-business",
+  "description": "If you are planning to start and manage a small business, you can find everything under one roof from ideation to implementation at CanadianSME’s specially curated articles, guides, and talks with small business owners and leaders to help you find the right track needed, helping you create a robust brand and accomplish success in no time. So why wait? Follow these resources to gain insights on how to start and grow your small business.",
+  "count": 133
+ },
+ {
+  "name": "Small Business Knowledge Series",
+  "slug": "small-business-knowledge-series",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Small Business Leadership",
+  "slug": "small-business-leadership",
+  "description": "Running a successful business isn’t about just a great idea. Leadership is required. And let’s face it, not all of us are born leaders, and that’s okay. The great news is that leadership skills can be learned, and you must learn if you are planning to build a successful business. At CanadianSME, we have plenty of resources like articles, guides and interviews with subject matter experts to help you grow your small business and bring that leadership instinct of yours into the light.",
+  "count": 2
+ },
+ {
+  "name": "Social media",
+  "slug": "social-media",
+  "description": "",
+  "count": 6
+ },
+ {
+  "name": "software",
+  "slug": "software",
+  "description": "",
+  "count": 3
+ },
+ {
+  "name": "Special Messages",
+  "slug": "special-messages",
+  "description": "",
+  "count": 7
+ },
+ {
+  "name": "Startup",
+  "slug": "startup",
+  "description": "",
+  "count": 12
+ },
+ {
+  "name": "strategic partnerships",
+  "slug": "strategic-partnerships",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Strategies",
+  "slug": "strategies",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Supply",
+  "slug": "supply",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Sustainability",
+  "slug": "sustainability",
+  "description": "",
+  "count": 7
+ },
+ {
+  "name": "SUSTAINABLE Music",
+  "slug": "sustainable-music",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Technology",
+  "slug": "technology",
+  "description": "Technology has the power to positively impact small businesses in diverse ways, based on the goals a company pursues, the product it uses, and how well business owners and their staff adapt to new systems. If you want to know the art of leveraging technology to streamline your day to day business functioning and bring efficiency, CanadianSME has tons of resources in the form of articles, guides, blogs, and interviews with tech experts to help you keep your business running seamlessly.",
+  "count": 30
+ },
+ {
+  "name": "Tourism",
+  "slug": "tourism",
+  "description": "",
+  "count": 11
+ },
+ {
+  "name": "Travel",
+  "slug": "travel",
+  "description": "",
+  "count": 2
+ },
+ {
+  "name": "Trends and Opportunities",
+  "slug": "trends-and-opportunities",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Uncategorized",
+  "slug": "uncategorized",
+  "description": "",
+  "count": 2
+ },
+ {
+  "name": "Virtual assistant",
+  "slug": "virtual-assistant",
+  "description": "",
+  "count": 2
+ },
+ {
+  "name": "website",
+  "slug": "website",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Wellness",
+  "slug": "wellness",
+  "description": "",
+  "count": 2
+ },
+ {
+  "name": "Women Entrepreneurs",
+  "slug": "women-entrepreneurs",
+  "description": "",
+  "count": 5
+ },
+ {
+  "name": "Women Entrepreneurship",
+  "slug": "women-entrepreneurship",
+  "description": "Businesses were earlier considered to play naturally in the mindset of men, but not anymore. Canadian women entrepreneurs are successfully making their way into the world of business, and that too, with grace. If you are a woman planning to launch your own business, it is high time to reconnect with your feminine side. At CanadianSME, we have tons of handpicked resources in the form of articles, guides, and talks with robust Canadian women entrepreneurs that can act as an inspiration for you.",
+  "count": 57
+ },
+ {
+  "name": "Workplace",
+  "slug": "workplace",
+  "description": "",
+  "count": 11
+ },
+ {
+  "name": "Youth Entrepreneurship",
+  "slug": "youth-entrepreneurship",
+  "description": "",
+  "count": 3
+ }
+]
