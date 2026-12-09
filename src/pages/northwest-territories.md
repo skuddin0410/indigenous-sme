@@ -14,27 +14,27 @@ Now that you’re finally here welcome to the most comprehensive guide on how to
 
 ![](/images/2023/08/Northwest-Territories-791x1024-1.jpg)
 
-Northwest Territories: A Prosperous Frontier for Entrepreneurs
+### Northwest Territories: A Prosperous Frontier for Entrepreneurs
 
 The Northwest Territories are nationally recognized for its abundant resources and favourable entrepreneurial ecosystem, making it an ideal destination for startups and small businesses seeking to capitalize on the various opportunities offered across its diverse industries. The NWT also boasts entrepreneurial incubators that help entrepreneurs set up businesses or scale their projects from scratch. One such business incubator is EntrepreNorth which aims to empower Indigenous and community-based entrepreneurs.
 
-Natural Economic Landscape
+### Natural Economic Landscape
 
 The economy of the Northwest Territories is mainly reliant on natural resources such as diamonds, gold, oil, and gas. This provides a range of business opportunities in the region. The sectors of tourism, arts and crafts, film, and information and communication technologies are experiencing rapid growth as well.
 
-Unique Market Accessibility
+### Unique Market Accessibility
 
 The Northwest Territories offer exceptional opportunities to access Northern and Arctic markets. The unique geographic location of this area presents excellent opportunities for businesses looking to operate in remote regions.
 
-Diverse Skilled Workforce
+### Diverse Skilled Workforce
 
 The Northwest Territories take pride in their exceptionally talented and diverse workforce, which is known for its strong traditions of entrepreneurship and self-employment.
 
-Government Fostering Support
+### Government Fostering Support
 
 The government of the Northwest Territories is keen on creating an environment conducive to conducting business by offering tax incentives, grants, and funding programs. These initiatives are specifically designed to promote growth and innovation in the region. The territory also fosters a supportive ecosystem for technology and innovation.
 
-Quality of Life
+### Quality of Life
 
 The quality of life, the environment, and the variety of recreational opportunities in Canada’s Northwest Territories are all high, thanks to the region’s breathtaking natural beauty.
 

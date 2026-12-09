@@ -14,27 +14,27 @@ Congratulations on taking the first baby step toward building a successful busin
 
 ![](/images/2023/08/Alberta-2.jpg)
 
-Alberta: A Prosperous and Encouraging Environment for Entrepreneurs
+### Alberta: A Prosperous and Encouraging Environment for Entrepreneurs
 
 Renowned for its prosperous entrepreneurial ecosystem and friendly business environment, Alberta is one of Canada’s most commercially dynamic provinces. The energy-rich province abounds a distinct blend of resources, market penetration & access and government support, making it an ideal locale for setting up startups and small businesses.
 
-Lucrative Economic Landscape
+### Lucrative Economic Landscape
 
 Driven by strategic sectors like energy, agriculture, technology, and manufacturing, Alberta’s economy is also a hub of meat & primary goods processing, chemicals and wood items. Hence, the province is capable of providing a wealth of business and employment opportunities. These factors render Alberta one of the primary energy sources for the whole of North America.
 
-Favourable Market Accessibility
+### Favourable Market Accessibility
 
 Alberta enjoys strategic proximity to markets across the continent due to its geographical location in Western Canada and its robust transport infrastructure. This includes major highways, railways, and airports, along with a sophisticated digital network that provides ease of business connectivity.
 
-Variegated Skilled Workforce
+### Variegated Skilled Workforce
 
 With its immigration-friendly policies and strong educational underpinning, Alberta is home to some of the most skilled and educated workforce. With a significant percentage of the working population at their prime age and a master’s degree. Alberta also boasts a significant chunk of highly qualified immigrants who are eager to make a living once their education is completed.
 
-Effective Government Support
+### Effective Government Support
 
 With Alberta leading the economic front of the Canadian economy, its provincial government is committed to abetting an exclusively supportive environment for entrepreneurial activities. The government extends various tax incentives, grants, and funding opportunities to stimulate business growth and innovation that is consistent. Alberta is also a center for tech innovation, offering a dynamic startup ecosystem along with numerous accelerators and incubators.
 
-Agreeable Quality of Life
+### Agreeable Quality of Life
 
 Aside from its business-friendly aspects, Alberta offers a high quality of life, which is also quite affordable. Despite being one of Canada’s strongest economies, Alberta enjoys a fairly affordable lifestyle which is also safe and secure. This translates to lower business running costs and saving thousands of dollars, which may not be plausible in other provinces.
 

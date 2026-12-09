@@ -14,27 +14,27 @@ The CanadianSME Small Business Hub welcomes you to our all-inclusive guide for e
 
 ![](/images/2023/08/Prince-Edward-Island-791x1024-1.jpg)
 
-Prince Edward Island: A Dynamic Environment for Entrepreneurs
+### Prince Edward Island: A Dynamic Environment for Entrepreneurs
 
 Prince Edward Island is known for its dynamic entrepreneurial environment and robust resources. It offers a welcoming locale for startups and small businesses looking to tap into the opportunities presented by its vibrant sectors.
 
-Economic Landscape
+### Economic Landscape
 
 Prince Edward Island’s economy is characterized by its diversity, encompassing several key sectors such as agriculture, tourism, aerospace, bioscience, information technology, and renewable energy. The presence of variety leads to a multitude of opportunities for businesses.
 
-Market Accessibility
+### Market Accessibility
 
 Due to its advantageous location on the east coast, Prince Edward Island (PEI) businesses have convenient access to markets in North America and Europe.
 
-Skilled Workforce
+### Skilled Workforce
 
 PEI boasts a highly skilled workforce that is backed by a robust education system. This includes renowned institutions like the University of Prince Edward Island and Holland College, both of which offer industry-specific programs designed to cater to the province’s key sectors.
 
-Government Support
+### Government Support
 
 The government of Prince Edward Island (PEI) actively endeavours to cultivate a favourable business climate through the implementation of diverse incentives, grants, and funding initiatives aimed at fostering the expansion, innovation, and sustainability of businesses.
 
-Quality of Life
+### Quality of Life
 
 Prince Edward Island is renowned for its awe-inspiring natural beauty, vibrant cultural legacy, and welcoming community spirit, cumulatively forming the bedrock of an exceptional quality of life. It is an enviable destination that offers residents a desirable living experience.
 

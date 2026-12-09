@@ -1,0 +1,11 @@
+---
+layout: layouts/base.njk
+title: Contributors
+permalink: /contributors/
+description: Leaders, entrepreneurs and experts who contribute to Indigenous-SME Business Magazine.
+---
+<section class="page-band"><div class="wrap"><h1>Contributors</h1><p>Leaders, entrepreneurs and experts who share their knowledge with Indigenous-SME readers.</p></div></section>
+<section class="band"><div class="wrap contrib">
+{% for c in contributors %}<figure><img src="{{ c.image }}" alt="Contributor profile card" loading="lazy">
+<div class="links">{% if c.linkedin %}<a href="{{ c.linkedin }}">LinkedIn</a>{% endif %}{% if c.twitter %}<a href="{{ c.twitter }}">X (Twitter)</a>{% endif %}</div></figure>{% endfor %}
+</div></section>

@@ -14,27 +14,27 @@ We’re so glad that you’re finally here to learn more about how to set up or 
 
 ![](/images/2023/08/Quebec-791x1024-1.jpg)
 
-Quebec: One of Canada’s Most Stable Economic Zones
+### Quebec: One of Canada’s Most Stable Economic Zones
 
 For a province that was declared Canada’s second-largest economy in 2021, Quebec has been contributing to Canada’s economic growth by being a hub of natural resources marked by a well-developed infrastructure and high average productivity. With a myriad of opportunities spread across industries, Quebec is a dynamic place for entrepreneurs.
 
-Robust Economic Landscape
+### Robust Economic Landscape
 
 The economy of Quebec is characterized by its diversification and resilience, encompassing several key sectors such as information and communication technologies, aerospace, life sciences, clean technology, and multimedia. This presents a diverse range of business prospects.
 
-Extensive Market Accessibility
+### Extensive Market Accessibility
 
 Quebec’s advantageous position and substantial transportation network make it a particularly desirable center for international trade and commerce. As a result, it offers extensive access to a broad spectrum of markets, including those in North America and the rest of the world.
 
-Greatly Skilled Workforce
+### Greatly Skilled Workforce
 
 The province of Quebec takes great pride in its highly skilled and talented labour or workforce – a telling trait characterized by its top-rated universities and vocational institutions. The labour force in this province possesses significant expertise in the said professions, which plays a crucial role in driving the growth and competitiveness of key industries. And this contributes to the overall economic prosperity of the province.
 
-Enhanced Government Support
+### Enhanced Government Support
 
 The Quebec government actively fosters a business-friendly environment through various incentives, grants, and funding programs aimed at encouraging growth, innovation, and sustainability
 
-High Quality of Life
+### High Quality of Life
 
 Quebec provides a high quality of life due to its rich cultural heritage, bilingual population, and picturesque natural beauty. Being a robust and strong economic zone, the people living in this province particularly enjoy a great deal of benefits which includes quality education, civic amenities at par with international standards, and high-income bars with ample job opportunities. And best of all, the Quebec government offers many incentives and active assistance in establishing a successful venture to business owners from all backgrounds.
 

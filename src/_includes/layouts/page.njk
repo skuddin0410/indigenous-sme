@@ -1,7 +1,15 @@
 ---
 layout: layouts/base.njk
 ---
-<div class="prose page-head" style="max-width:900px"><h1>{{ title }}</h1>{% if intro %}<p style="font-size:19px">{{ intro }}</p>{% endif %}</div>
-<div class="prose" style="max-width:900px;padding-bottom:64px">
+{% set isProvince = false %}{% for p in nav.provinces %}{% if p.url == page.url %}{% set isProvince = true %}{% endif %}{% endfor %}
+<section class="page-band"><div class="wrap">
+  {% if isProvince %}<a class="kicker" href="/provinces/">Small business guide</a>{% endif %}
+  <h1>{{ title }}</h1>{% if intro %}<p>{{ intro }}</p>{% endif %}
+</div></section>
+<div class="prose page-body">
 {{ content | safe }}
 </div>
+{% if isProvince %}
+<section class="band band-soft"><div class="wrap"><div class="sec-head"><h2>Guides for other provinces and territories</h2></div>
+<div class="topics-grid">{% for p in nav.provinces %}{% if p.url != page.url %}<a href="{{ p.url }}">{{ p.label }}</a>{% endif %}{% endfor %}</div></div></section>
+{% endif %}

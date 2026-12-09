@@ -134,5 +134,9 @@
  {
   "from": "/tag/women-enterpreneurship/",
   "to": "/topics/"
+ },
+ {
+  "from": "/events/",
+  "to": "/"
  }
 ]

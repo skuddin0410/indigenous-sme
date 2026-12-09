@@ -14,27 +14,27 @@ This is your indispensable guide to starting, managing, and expanding a small bu
 
 ![](/images/2023/08/Nova-Scotia-791x1024-1.jpg)
 
-Nova Scotia: A Gateway to Entrepreneurial Success
+### Nova Scotia: A Gateway to Entrepreneurial Success
 
 Nova Scotia is renowned for its conducive entrepreneurial ecosystem and ample resources. The province extends an appealing prospect for startups and small or medium businesses seeking to capitalize on the opportunities afforded by its multifaceted industries.
 
-Variegated Economic Landscape
+### Variegated Economic Landscape
 
 Nova Scotia’s economy is diverse and abounds in manifold key sectors like technology, ocean industries, agriculture, fisheries, and tourism which present various business opportunities. The province is also a leader in sustainable energy, creating unique opportunities in this growing field.
 
-Better Market Accessibility
+### Better Market Accessibility
 
 As a constituent of Atlantic Canada, Nova Scotia possesses a geographically advantageous position that offers businesses a strategic edge. This helps cater to markets spanning North America, Europe, and other regions.
 
-Greatly Skilled Workforce
+### Greatly Skilled Workforce
 
 Nova Scotia prides itself on possessing an exceptionally well-educated workforce. And it is made possible through the presence of prestigious universities and community colleges that offer top-notch education and research programs.
 
-Pre-Emptive Government Support
+### Pre-Emptive Government Support
 
 The government of Nova Scotia preemptively fosters a conducive environment for business by implementing a range of incentives, grants, and funding programs. The primary objective of these initiatives is to foster and promote the advancement, creativity, and long-term viability of entrepreneurial endeavours throughout the region.
 
-Well-Rounded Quality of Life
+### Well-Rounded Quality of Life
 
 With its low cost of living and plenty of cultural attractions, warm towns, and stunning scenery, Nova Scotia is a popular choice for anyone seeking a well-rounded but inexpensive way of life. No wonder it is ranked 4th cheapest province in Canada.
 

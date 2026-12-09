@@ -14,27 +14,27 @@ Welcome to your essential business guide for New Brunswick; here, you can find t
 
 ![](/images/2023/08/New-Brunswick-791x1024-1.jpg)
 
-New Brunswick: A Fertile Ground for Entrepreneurs
+### New Brunswick: A Fertile Ground for Entrepreneurs
 
 In 2022, New Brunswick’s GDP hit a whopping $32.3 billion, an over increase of 1.3% in the past five years. This is a clear sign of the province’s robust economy and nurturing entrepreneurial environment, which offers a unique combination of resources, market access, and government support. This Atlantic province is an ideal location for startups and small businesses seeking to leverage the opportunities provided by its diverse sectors.
 
-Advanced Economic Landscape
+### Advanced Economic Landscape
 
 New Brunswick’s economy includes agriculture, forestry, fishing & hunting, retail commerce and manufacturing, healthcare, and seafood, giving many business options. Its Atlantic coast location and strong port facilities contribute to its economic success. New Brunswick is also getting attention for its sophisticated industry, which could lead to a prosperous future—advanced manufacturing, agritech, cybersecurity, digital health, energy innovation and information & communications technology.
 
-Strategic Market Accessibility
+### Strategic Market Accessibility
 
 As Canada’s only officially bilingual province, New Brunswick offers access to both the English and French markets within Canada. While its strategic position on the Atlantic coast provides an advantageous connection to European and American markets, making it a key gateway to international market exposure for Canada’s small and medium businesses.
 
-Diverse Skilled Workforce
+### Diverse Skilled Workforce
 
 New Brunswick is home to an exceptionally talented and skilled workforce which also happens to be bilingual – an attractive trait for businesses seeking diverse talent. The province’s commitment to quality education and welcoming immigration policies further enrich its labour pool.
 
-Pre-emptive Government Support
+### Pre-emptive Government Support
 
 The government of New Brunswick actively and pre-emptively fosters a business-friendly environment using a number of measures and means to encourage business activity. Through various tax incentives, grants, and funding programs aimed at businesses of all sizes, the provincial government effectively works to promise business growth and innovation. The province also supports a dynamic technology and innovation ecosystem, with various accelerators, incubators, and co-working spaces available.
 
-Secure Quality of Life
+### Secure Quality of Life
 
 Apart from its attributes conducive to business, the residents of New Brunswick enjoy a superior quality of life. This stems from a strong sense of community and, essentially, the warmth and friendly locals. In fact, New Brunswick is rated as the safest among all provinces because of its relatively lower crime rates. Besides these, the province’s natural beauty, diverse cultural heritage, and an array of recreational activities make it a pretty pleasant place to live and do business.
 

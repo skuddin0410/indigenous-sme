@@ -40,7 +40,7 @@ When we talk about “Personal Information” in this Privacy Policy, we talk ab
 
 **How do we receive information about you?**
 
-We receive your Personal Information from various sources:
+### We receive your Personal Information from various sources:
 
 - When you voluntarily provide us with your personal details in order to register on our site;
 - When you use or access our site in connection with your use of our services;
@@ -52,7 +52,7 @@ We may also disclose the information if we have good faith to believe that discl
 
 **User Rights**
 
-You may request to:
+### You may request to:
 
 - Receive confirmation as to whether or not personal information concerning you is being processed, and access your stored personal information, together with supplementary information.
 - Receive a copy of personal information you directly volunteer to us in a structured, commonly used, and machine-readable format.

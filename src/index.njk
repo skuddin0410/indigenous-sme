@@ -54,7 +54,7 @@ layout: layouts/base.njk
   <div>{{ sechead("Podcast", "/podcast/") }}
     {% for ep in podcasts | head(4) %}<a class="pod" href="{{ ep.url }}"><span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span><b>{{ ep.title }}</b><span class="meta">Indigenous SME Podcast</span></span></a>{% endfor %}
   </div>
-  <div>{{ sechead("Events", "/events/") }}
+  <div>{{ sechead("Events") }}
     {% for ev in events %}<a class="event" href="{{ ev.url }}"><b>{{ ev.name }}</b><span class="meta">{{ ev.text }}</span></a>{% endfor %}
   </div>
 </div></section>
