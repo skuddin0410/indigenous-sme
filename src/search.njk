@@ -9,6 +9,6 @@ noindex: true
 <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
 <div id="search"></div>
 <script src="/pagefind/pagefind-ui.js"></script>
-<script>window.addEventListener('DOMContentLoaded',()=>{new PagefindUI({element:"#search",showSubResults:false,showImages:true});const q=new URLSearchParams(location.search).get('q');if(q){const i=document.querySelector('#search input');if(i){i.value=q;i.dispatchEvent(new Event('input'))}}})</script>
+<script>window.addEventListener('DOMContentLoaded',()=>{new PagefindUI({element:"#search",baseUrl:"{{ "/" | url }}",showSubResults:false,showImages:true});const q=new URLSearchParams(location.search).get('q');if(q){const i=document.querySelector('#search input');if(i){i.value=q;i.dispatchEvent(new Event('input'))}}})</script>
 <noscript>Search needs JavaScript. You can also browse <a href="/topics/">all topics</a>.</noscript>
 </div></section>

@@ -1,7 +1,9 @@
 const slugify = (s) => String(s).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "")
   .replace(/&/g, " ").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
+import { HtmlBasePlugin } from "@11ty/eleventy";
 export default function (eleventyConfig) {
+  eleventyConfig.addPlugin(HtmlBasePlugin);
   eleventyConfig.addGlobalData("year", new Date().getFullYear());
   eleventyConfig.addPassthroughCopy({ "src/images": "images" });
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
@@ -66,6 +68,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addCollection("authorPages", (api) => pageGroups(api, "author", (a) => a.slug, authors));
 
   return {
+    pathPrefix: process.env.PATH_PREFIX || "/",
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },
     markdownTemplateEngine: false,
     htmlTemplateEngine: "njk",
