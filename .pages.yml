@@ -208,6 +208,7 @@ content:
     path: src/_data/site.json
     format: json
     fields:
+      - { name: googleAnalyticsId, label: "Google Analytics Measurement ID (starts with G-)", type: string }
       - name: magazine
         label: Current magazine edition
         type: object
