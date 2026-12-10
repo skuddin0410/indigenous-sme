@@ -4,13 +4,42 @@ title: Podcast
 permalink: /podcast/
 description: The Indigenous SME Podcast celebrates the ingenuity and spirit of Canadian Indigenous entrepreneurs.
 ---
-<section class="page-band"><div class="wrap"><h1>Indigenous SME Podcast</h1>
-<p>Welcome to our Indigenous SME Podcasts page, a dedicated platform celebrating the ingenuity and spirit of Canadian Indigenous Entrepreneurs. Hear from trailblazing Indigenous entrepreneurs as they navigate the complexities of business in the Canadian landscape: their stories of triumph, their struggles, their strategies, and how they contribute to the economic and social fabric of their communities.</p></div></section>
-<section class="band" style="padding-top:24px"><div class="wrap" style="display:flex;flex-direction:column;gap:40px">
-{% for ep in podcasts %}
-<article class="feature" style="gap:32px">
-  <a href="{{ ep.url }}" tabindex="-1" aria-hidden="true"><img src="{{ ep.image }}" alt="" loading="lazy"></a>
-  <div><h2 style="font-size:26px;margin:0 0 12px"><a href="{{ ep.url }}">{{ ep.title }}</a></h2><p>{{ ep.summary }}</p><a class="btn btn-maroon" href="{{ ep.url }}">Listen to the episode</a></div>
-</article>
-{% endfor %}
-</div></section>
+{% from "macros.njk" import newsletter %}
+{% set latest = podcasts[0] %}
+<section class="pv2-hero">
+  <div class="wrap pv2-hero-grid">
+    <div class="pv2-intro">
+      <span class="pv2-kicker">Indigenous SME Podcast</span>
+      <h1>Stories from Indigenous entrepreneurs, in their own voices</h1>
+      <p>Hear from trailblazing First Nations, Métis and Inuit business leaders as they share their triumphs, their struggles, their strategies, and how they strengthen the economic and social fabric of their communities.</p>
+      <div class="pv2-latest">
+        <span class="pv2-tag">Latest episode</span>
+        <h2><a href="{{ latest.url }}">{{ latest.title }}</a></h2>
+        <p>{{ latest.summary }}</p>
+        <a class="btn pv2-btn-gold" href="{{ latest.url }}"><span class="pv2-play" aria-hidden="true"></span>Listen now</a>
+      </div>
+    </div>
+    <a class="pv2-cover" href="{{ latest.url }}" tabindex="-1" aria-hidden="true"><img src="{{ latest.image }}" alt=""></a>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head pv2-head"><h2>More episodes</h2><a href="https://smbpodcast.ca/">All CanadianSME podcasts →</a></div>
+    <div class="pv2-grid">
+    {% for ep in podcasts %}{% if not loop.first %}
+      <article class="pv2-card">
+        <a class="pv2-card-img" href="{{ ep.url }}" tabindex="-1" aria-hidden="true"><img src="{{ ep.image }}" alt="" loading="lazy"><span class="pv2-play-badge" aria-hidden="true"></span></a>
+        <h3><a href="{{ ep.url }}">{{ ep.title }}</a></h3>
+        <p>{{ ep.summary }}</p>
+        <a class="pv2-listen" href="{{ ep.url }}">Listen to the episode →</a>
+      </article>
+    {% endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+<section class="band band-soft">
+  <div class="wrap pv2-cta">
+    <div><h2>Never miss an episode</h2><p>Get new podcast episodes and stories on Indigenous business in your inbox.</p></div>
+    {{ newsletter(site, "nl-podcast") }}
+  </div>
+</section>
