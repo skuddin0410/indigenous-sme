@@ -153,3 +153,14 @@ h1,h2,h3,h4,h5,h6{font-family:"Red Hat Display",Arial,sans-serif;letter-spacing:
 .adv-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:var(--gold);color:#000;font:800 18px/42px "Red Hat Display",Arial,sans-serif;text-align:center}
 .adv-steps b{display:block;font:700 19px "Red Hat Display",Arial,sans-serif}
 .band-maroon .feature h2{color:#fff}
+
+/* Podcast page: show full episode artwork, no cropping */
+.pod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:40px 32px;align-items:start}
+.pod-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;height:100%}
+.pod-img{display:block;background:#111}
+.pod-img img{display:block;width:100%;height:auto}
+.pod-body{display:flex;flex-direction:column;flex:1;padding:22px 24px 26px;text-align:left}
+.pod-body h2{font-size:21px;line-height:1.25;margin:0 0 10px}
+.pod-body p{margin:0 0 20px;color:var(--muted);font-size:15px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.pod-body .btn{margin-top:auto}
+.pod-body .btn{align-self:flex-start}
