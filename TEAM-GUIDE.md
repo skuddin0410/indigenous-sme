@@ -33,9 +33,6 @@ Tick **Draft** before you click **Save**. Untick it and save again when it's rea
 ## Fix a typo or change an image
 Open **Articles**, click the article, make the change, click **Save**.
 
-## How the homepage fills itself
-You don't need to arrange the homepage. Every time you publish an article, the homepage updates by itself: the newest stories go to the top, and each box (Indigenous businesses, Tech and innovation, Small business, Interviews, Women entrepreneurship, and so on) picks up the newest article from that category. So choose the right **Category** when you add an article, and always add a **Featured image**.
-
 ## Change the homepage ads or magazine edition
 Open **Site settings**. Upload a new banner image and paste the link it should go to, or change the magazine edition name, link and cover. Click **Save**.
 

@@ -23,37 +23,23 @@
 <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-<script>{let t=null;try{t=localStorage.getItem("isme-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}</script>
 <link rel="stylesheet" href="/assets/site.css">
-{% if page.url == "/" %}<link rel="stylesheet" href="/assets/home.css">{% endif %}
 {% if site.googleAnalyticsId %}<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.googleAnalyticsId }}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ site.googleAnalyticsId }}');</script>{% endif %}
 {% block head %}{% endblock %}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-{% set soc = [["Facebook", site.social.facebook, "M14 8h3V4h-3c-2.8 0-4 1.8-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"],["LinkedIn", site.social.linkedin, "M5 9h3v11H5zM6.5 4a1.8 1.8 0 110 3.6 1.8 1.8 0 010-3.6zM10 9h3v1.6c.5-.9 1.7-1.8 3.4-1.8 3.4 0 4 2.2 4 5V20h-3v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V20h-3z"],["Instagram", site.social.instagram, "M7 3h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4 4 0 01-4-4V7a4 4 0 014-4zm5 5a4 4 0 100 8 4 4 0 000-8zm5.5-1.5a1 1 0 100 2 1 1 0 000-2z"],["X", site.social.x, "M4 4h4.5l4 5.6L17 4h3l-6 7.3L21 20h-4.5l-4.3-6-5 6H4l6.7-8z"]] %}
-<div class="topbar"><div class="wrap topin">
-  <span class="today" id="today"></span>
-  <div class="tick"><b>Trending</b><div class="tr"><div class="trin">{% for r in [1,2] %}{% for p in collections.posts.slice(5,10) %}<a href="{{ p.url }}"{% if r == 2 %} aria-hidden="true" tabindex="-1"{% endif %}>{{ p.data.title }}</a>{% endfor %}{% endfor %}</div></div></div>
-  <div class="tsoc">{% for s in soc %}<a href="{{ s[1] }}" aria-label="{{ s[0] }}"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="{{ s[2] }}"/></svg></a>{% endfor %}</div>
-</div></div>
-<div class="wrap brandrow">
-  <a class="logo" href="/"><img class="logo-l" src="{{ site.logo }}" alt="{{ site.name }}" width="270" height="45"><img class="logo-d" src="{{ site.logoLight }}" alt="{{ site.name }}" width="270" height="45"></a>
-  <a class="hdr-ad" href="/advertise-with-us/"><small>Advertisement</small><b>Put your brand in front of Indigenous business owners</b><span>Advertise with us →</span></a>
-</div>
 <header class="site-header">
   <div class="wrap hdr">
+    <a class="logo" href="/"><img src="{{ site.logo }}" alt="{{ site.name }}" width="230" height="38"></a>
     <nav class="nav" id="nav" aria-label="Main">
       {% for item in nav.main %}<a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
     </nav>
     <div class="hdr-tools">
-      <div class="theme" role="group" aria-label="Colour mode">
-        <button type="button" data-t="light" aria-pressed="true" aria-label="Light mode" title="Light mode"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg></button>
-        <button type="button" data-t="dark" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></button>
-      </div>
-      <a class="btn hdr-sub" href="/subscribe-now/">Subscribe</a>
       <a class="icon-btn" href="/search/" aria-label="Search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+      <a class="btn btn-maroon hdr-sub" href="/subscribe-now/">Subscribe</a>
+      <button class="icon-btn menu-btn" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     </div>
   </div>
 </header>
@@ -71,10 +57,7 @@
   <div class="wrap ft-bottom"><span>© {{ year }} {{ site.group }}. All rights reserved.</span><a href="/feed.xml">RSS feed</a></div>
 </footer>
 <script>
-{const R=document.documentElement,bs=document.querySelectorAll('.theme button');
-const show=()=>bs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===R.dataset.theme)));show();
-bs.forEach(b=>b.addEventListener('click',()=>{R.dataset.theme=b.dataset.t;try{localStorage.setItem('isme-theme',b.dataset.t)}catch(e){}show()}));
-const d=document.getElementById('today');if(d)d.textContent=new Date().toLocaleDateString('en-CA',{weekday:'long',year:'numeric',month:'long',day:'numeric'});}
+{const b=document.querySelector('.menu-btn'),n=document.getElementById('nav');b&&b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)})}
 </script>
 </body>
 </html>
