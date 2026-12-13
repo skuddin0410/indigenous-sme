@@ -43,44 +43,6 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
   eleventyConfig.addFilter("striptags", (s) => String(s || "").replace(/<[^>]+>/g, ""));
 
-  eleventyConfig.addFilter("readMins", (p) => Math.max(2, Math.round(String(p.rawInput || "").split(/\s+/).length / 230)));
-  // Homepage: pick stories for each block without repeating any story.
-  eleventyConfig.addFilter("homePicks", (posts, topics) => {
-    const used = new Set();
-    const skip = ["IWD SPECIAL MESSAGES", "Special Messages"];
-    const take = (n, cats) => {
-      const out = [];
-      for (const p of posts) {
-        if (out.length === n) break;
-        const c = p.data.categories || [];
-        if (used.has(p.url) || !p.data.image) continue;
-        if (cats && !c.some((x) => cats.includes(x))) continue;
-        if (!cats && c.some((x) => skip.includes(x))) continue;
-        used.add(p.url); out.push(p);
-      }
-      return out;
-    };
-    const count = (names) => posts.filter((p) => (p.data.categories || []).some((c) => names.includes(c))).length;
-    return {
-      hero: take(5), ticker: take(5), trending: take(4), latest: take(6),
-      popular: take(5, ["Interviews", "Exclusive Interview"]),
-      bwom: take(4, ["Business Woman Of The Month"]),
-      colA: take(3, ["Indigenous Businesses", "Indigenous Entrepreneurs"]),
-      colB: take(3, ["Technology", "Innovation", "Digital Transformation"]),
-      colC: take(3, ["Small Business", "Finance for Small Businesses", "Marketing"]),
-      interviews: take(4, ["Email Interview"]),
-      women: take(4, ["Women Entrepreneurship", "Indigenous Women Entrepreneurs", "Women Entrepreneurs"]),
-      culture: take(3, ["Arts & Culture", "Tourism", "cultural heritage and sustainability", "Community"]),
-      editors: take(4, ["Leadership", "Economy", "Entrepreneurship", "Startup"]),
-      more: take(4),
-      topics: topics.map((t) => ({ name: t, count: count(t === "Interviews" ? ["Interviews", "Email Interview", "Exclusive Interview"] : [t]) })),
-    };
-  });
-  eleventyConfig.addFilter("mainCat", (p) => {
-    const c = (p.data.categories || []).filter((x) => x !== "Latest News" && x !== "Indigenous");
-    return c[0] || (p.data.categories || [])[0] || "News";
-  });
-
   eleventyConfig.addCollection("posts", (api) =>
     api.getFilteredByGlob("src/posts/*.md").filter((p) => !p.data.draft).sort((a, b) => b.date - a.date));
 
