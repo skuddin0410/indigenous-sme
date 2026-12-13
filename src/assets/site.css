@@ -1,8 +1,8 @@
-:root{--maroon:#661114;--maroon-dark:#4d0c0f;--gold:#ffab00;--ink:#141414;--muted:#555;--line:#e8e2e2;--soft:#f7f3f3;--wrap:1240px}
+:root{--maroon-t:#661114;--bg:#fff;--card:#fff;--maroon:#661114;--maroon-dark:#4d0c0f;--gold:#ffab00;--ink:#141414;--muted:#555;--line:#e8e2e2;--soft:#f7f3f3;--wrap:1240px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 Montserrat,Arial,sans-serif;overflow-x:clip}
-a{color:inherit;text-decoration:none}a:hover{color:var(--maroon)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Montserrat,Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}a:hover{color:var(--maroon-t)}
 img{max-width:100%;height:auto;display:block}
 h1,h2,h3,h4,h5,h6{font-family:"Red Hat Display",Arial,sans-serif;letter-spacing:-.01em;line-height:1.2;margin:0}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
@@ -12,17 +12,40 @@ h1,h2,h3,h4,h5,h6{font-family:"Red Hat Display",Arial,sans-serif;letter-spacing:
 .btn-gold{background:var(--gold);color:#000}.btn-gold:hover{background:#e69a00;color:#000}
 .btn-white{background:#fff;color:var(--maroon)}.btn-black{background:#000;color:#fff}.btn-black:hover{color:var(--gold)}
 /* header */
-.site-header{background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-index:20}
-.hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
-.logo img{width:230px}
-.nav{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center}
-.nav a{font:500 14px Montserrat,Arial,sans-serif;padding:10px 2px}
-.nav a[aria-current=page]{color:var(--maroon);box-shadow:inset 0 -2px var(--gold)}
-.hdr-tools{display:flex;align-items:center;gap:8px}
-.icon-btn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;color:var(--ink);cursor:pointer}
-.menu-btn{display:none}
-@media(max-width:1100px){.menu-btn{display:inline-flex}.nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:stretch;padding:8px 24px 16px;border-bottom:1px solid #eee}.nav.open{display:flex}.nav a{padding:12px 0;border-bottom:1px solid #f0f0f0}.logo img{width:190px}}
-@media(max-width:520px){.hdr-sub{display:none}}
+.topbar{background:#111;color:#ddd;font-size:13px}
+.topin{display:flex;align-items:center;gap:24px;height:42px}
+.today{flex:none}
+.tick{flex:1;display:flex;align-items:center;gap:14px;overflow:hidden}
+.tick b{background:var(--gold);color:#111;padding:2px 10px;border-radius:2px;font-size:12px;flex:none}
+.tr{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,#000 90%,transparent)}
+.trin{display:flex;gap:48px;white-space:nowrap;width:max-content;animation:tk 70s linear infinite}
+.trin:hover{animation-play-state:paused}.trin a:hover{color:var(--gold)}
+@keyframes tk{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.trin{animation:none}}
+.tsoc{display:flex;gap:6px}
+.tsoc a{display:grid;place-items:center;width:32px;height:32px;border-radius:50%}
+.tsoc a:hover{background:var(--maroon);color:#fff}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:32px;padding-top:26px;padding-bottom:26px}
+.logo img{width:270px}
+.logo .logo-d{display:none}
+.hdr-ad{width:728px;max-width:100%;min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;border:1px dashed #d8c4c4;background:var(--soft);color:var(--muted);font-size:14px;padding:10px 16px;border-radius:4px}
+.hdr-ad small{font-size:11px}.hdr-ad b{color:var(--ink);font-size:16px}.hdr-ad span{color:var(--maroon-t);font-weight:600}
+.site-header{background:var(--maroon);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 0 var(--gold)}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav{display:flex;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;padding:16px 16px;font:600 15px Montserrat,Arial,sans-serif;white-space:nowrap;color:#fff}
+.nav a:hover,.nav a[aria-current=page]{background:rgba(0,0,0,.25);color:#fff}
+.nav a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--gold)}
+.hdr-tools{display:flex;align-items:center;gap:10px;flex:none}
+.hdr-sub{background:var(--gold);color:#111;min-height:40px;padding:0 18px;font-weight:700}.hdr-sub:hover{background:#ffc23f;color:#111}
+.icon-btn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;color:#fff;cursor:pointer}.icon-btn:hover{color:var(--gold)}
+.theme{display:flex;background:rgba(0,0,0,.28);border-radius:30px;padding:3px}
+.theme button{width:38px;height:38px;border-radius:50%;border:0;background:none;color:#f1dede;cursor:pointer;display:grid;place-items:center}
+.theme button[aria-pressed=true]{background:var(--gold);color:#111}
+.theme button:focus-visible{outline:3px solid #fff;outline-offset:1px}
+@media(max-width:1100px){.hdr-ad{display:none}}
+@media(max-width:960px){.today{display:none}}
+@media(max-width:640px){.tsoc{display:none}.brandrow{justify-content:center;padding-top:18px;padding-bottom:18px}.logo img{width:220px}.hdr-sub{display:none}.nav a{padding:14px 12px;font-size:14px}.theme button{width:34px;height:34px}}
 /* sections */
 .band{padding:64px 0}.band-soft{background:var(--soft)}.band-dark{background:#111;color:#fff}.band-maroon{background:var(--maroon);color:#fff}.band-gold{background:var(--gold);color:#000}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:28px}
@@ -153,3 +176,17 @@ h1,h2,h3,h4,h5,h6{font-family:"Red Hat Display",Arial,sans-serif;letter-spacing:
 .adv-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:var(--gold);color:#000;font:800 18px/42px "Red Hat Display",Arial,sans-serif;text-align:center}
 .adv-steps b{display:block;font:700 19px "Red Hat Display",Arial,sans-serif}
 .band-maroon .feature h2{color:#fff}
+
+/* dark mode: the switch in the menu sets data-theme on <html> */
+html[data-theme=dark]{color-scheme:dark;--bg:#141012;--card:#1f181a;--ink:#f2eded;--muted:#b9b0b1;--line:#3a2e30;--soft:#1f181a;--maroon-t:#ff9a8f}
+html[data-theme=dark] .logo .logo-l{display:none}html[data-theme=dark] .logo .logo-d{display:block}
+html[data-theme=dark] .hdr-ad{border-color:#4a3a3c}
+html[data-theme=dark] .kicker,html[data-theme=dark] .sec-head a,html[data-theme=dark] .prose a,html[data-theme=dark] .contrib .links a{color:var(--maroon-t)}
+html[data-theme=dark] .stat b{color:var(--maroon-t)}
+html[data-theme=dark] .stat,html[data-theme=dark] .cards4 .c,html[data-theme=dark] .partner,html[data-theme=dark] .adv-card,html[data-theme=dark] .adv-roles div{background:var(--card)}
+html[data-theme=dark] .adv-card-dark{background:var(--maroon)}
+html[data-theme=dark] .topic-list a,html[data-theme=dark] .pod,html[data-theme=dark] .ad img,html[data-theme=dark] .topics-grid a,html[data-theme=dark] .tags a,html[data-theme=dark] .pill,html[data-theme=dark] .event{border-color:var(--line)}
+html[data-theme=dark] .nl input{background:#2a2224;color:var(--ink);border-color:#4a3a3c}
+html[data-theme=dark] .team img{border-color:var(--bg)}
+html[data-theme=dark] .btn-white{background:var(--bg);color:#fff}
+html[data-theme=dark] .band-gold h2{color:#000}

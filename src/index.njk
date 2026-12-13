@@ -1,60 +1,106 @@
 ---
 layout: layouts/base.njk
 ---
-{% from "macros.njk" import card, rowcard, newsletter, sechead %}
-{% set all = collections.posts %}
-{% set lead = all[0] %}
-{% set recent = all | head(7) | exclude([lead.url]) %}
-{% set bwom = (all | inCategory("Business Woman Of The Month"))[0] %}
-{% set interviews = all | inCategory(["Email Interview","Interviews","Exclusive Interview"]) | exclude([lead.url, bwom.url] | concat(recent | urls)) | head(4) %}
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <span class="kicker">Cover story{% if lead.data.tags and lead.data.tags[0] %} · {{ lead.data.tags[0] }}{% endif %}</span>
-      <h1><a href="{{ lead.url }}">{{ lead.data.title }}</a></h1>
-      <p>{{ lead.data.description }}</p>
-      <a class="btn btn-gold" href="{{ lead.url }}">Read the story</a>
-    </div>
-    <a href="{{ lead.url }}" tabindex="-1" aria-hidden="true"><img src="{{ lead.data.image }}" alt="" width="900" height="600"></a>
-  </div>
+{% from "macros.njk" import newsletter %}
+{% set h = collections.posts | homePicks(["Indigenous Businesses","Women Entrepreneurship","Small Business","Entrepreneurship","Interviews","Business Woman Of The Month","Technology","Innovation","Leadership","Economy","Arts & Culture","Tourism"]) %}
+{% macro tag(p) %}<a class="h-tag" href="{{ p | mainCat | catUrl }}">{{ p | mainCat }}</a>{% endmacro %}
+{% macro meta(p, author=true) %}<div class="h-meta">{% if author %}<span>{{ p.data.author }}</span>{% endif %}<span>{{ p.date | date }}</span><span>{{ p | readMins }} min read</span></div>{% endmacro %}
+{% macro title(p) %}<a href="{{ p.url }}" title="{{ p.data.title }}">{{ p.data.title }}</a>{% endmacro %}
+{% macro overlay(p, big=false) %}
+<article class="h-ov{% if big %} big{% endif %}"><img src="{{ p.data.image }}" alt="" {% if not big %}loading="lazy"{% endif %}>
+<div class="h-ovt">{{ tag(p) }}<h3>{{ title(p) }}</h3>{{ meta(p, big) }}</div></article>
+{% endmacro %}
+{% macro card(p, ex=false) %}
+<article class="h-card"><a href="{{ p.url }}" class="ph" tabindex="-1" aria-hidden="true"><img src="{{ p.data.image }}" alt="" loading="lazy"></a>{{ tag(p) }}
+<h3>{{ title(p) }}</h3>{% if ex %}<p class="ex">{{ p.data.description }}</p>{% endif %}{{ meta(p) }}</article>
+{% endmacro %}
+{% macro row(p, small=false) %}
+<article class="h-row{% if small %} sm{% endif %}"><a href="{{ p.url }}" class="ph" tabindex="-1" aria-hidden="true"><img src="{{ p.data.image }}" alt="" loading="lazy"></a>
+<div>{% if not small %}{{ tag(p) }}{% endif %}<h3>{{ title(p) }}</h3>{{ meta(p, not small) }}</div></article>
+{% endmacro %}
+{% macro head(t, url="", more="See all") %}<div class="h-sh"><h2>{{ t }}</h2>{% if url %}<a href="{{ url }}" class="more">{{ more }} →</a>{% endif %}</div>{% endmacro %}
+{% macro col(name, url, items) %}<div class="h-ccol">{{ head(name, url) }}{{ card(items[0]) }}<div class="h-list">{% for p in items | head(3) %}{% if not loop.first %}{{ row(p, true) }}{% endif %}{% endfor %}</div></div>{% endmacro %}
+
+<div class="home">
+<section class="wrap h-hero">{{ overlay(h.hero[0], true) }}<div class="h-hgrid">{% for p in h.hero %}{% if not loop.first %}{{ overlay(p) }}{% endif %}{% endfor %}</div></section>
+
+<section class="wrap"><div class="h-trend">{% for p in h.trending %}<article class="h-tc"><span class="num">0{{ loop.index }}</span><div>{{ tag(p) }}<h3>{{ title(p) }}</h3><small>{{ p.date | date }}</small></div></article>{% endfor %}</div></section>
+
+{% if site.ad.leaderboard.image %}<section class="wrap h-lb"><div class="ad-label">Advertisement</div><a class="ad" href="{{ site.ad.leaderboard.link }}" rel="sponsored noopener"><img src="{{ site.ad.leaderboard.image }}" alt="{{ site.ad.leaderboard.alt }}" loading="lazy"></a></section>{% endif %}
+
+<section class="wrap h-split">
+<div>{{ head("Latest stories", "/category/latest-news/") }}<div class="h-latest">{% for p in h.latest %}{{ row(p) }}{% endfor %}</div>
+<a href="/category/latest-news/" class="btn h-ghost">More stories</a></div>
+<aside class="h-side">
+<div>{{ head("Follow us") }}<div class="h-follow">
+<a href="{{ site.social.facebook }}" class="fb"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg>Facebook</a>
+<a href="{{ site.social.linkedin }}" class="li"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M5 9h3v11H5zM6.5 4a1.8 1.8 0 110 3.6 1.8 1.8 0 010-3.6zM10 9h3v1.6c.5-.9 1.7-1.8 3.4-1.8 3.4 0 4 2.2 4 5V20h-3v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V20h-3z"/></svg>LinkedIn</a>
+<a href="{{ site.social.instagram }}" class="ig"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4 4 0 01-4-4V7a4 4 0 014-4zm5 5a4 4 0 100 8 4 4 0 000-8zm5.5-1.5a1 1 0 100 2 1 1 0 000-2z"/></svg>Instagram</a>
+<a href="{{ site.social.x }}" class="x"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h4.5l4 5.6L17 4h3l-6 7.3L21 20h-4.5l-4.3-6-5 6H4l6.7-8z"/></svg>X</a>
+</div></div>
+<div>{{ head("Most read") }}<ol class="h-ml">{% for p in h.popular %}<li><span class="n">{{ loop.index }}</span><div>{{ title(p) }}<small>{{ p.date | date }}</small></div></li>{% endfor %}</ol></div>
+{% if site.ad.sidebar.image %}<div><div class="ad-label">Advertisement</div><a class="ad" href="{{ site.ad.sidebar.link }}" rel="sponsored noopener"><img src="{{ site.ad.sidebar.image }}" alt="{{ site.ad.sidebar.alt }}" loading="lazy"></a></div>
+{% else %}<a href="/advertise-with-us/" class="h-adslot"><small>Advertisement</small><b>Your ad here</b><span>Advertise with us →</span></a>{% endif %}
+</aside>
 </section>
-<section class="band"><div class="wrap">
-  {{ sechead("Recent articles", "/category/latest-news/") }}
-  <div class="grid">{% for p in recent %}{{ card(p) }}{% endfor %}</div>
-</div></section>
-{% if site.ad.leaderboard.image %}
-<section style="padding:0 0 64px"><div class="wrap"><div class="ad-label">Advertisement</div><a class="ad" href="{{ site.ad.leaderboard.link }}" rel="sponsored noopener"><img src="{{ site.ad.leaderboard.image }}" alt="{{ site.ad.leaderboard.alt }}" loading="lazy"></a></div></section>
-{% endif %}
-{% if bwom %}
-<section class="band band-maroon"><div class="wrap feature">
-  <div><span class="kicker">Business Woman of the Month</span><h2><a href="{{ bwom.url }}">{{ bwom.data.title }}</a></h2><p>{{ bwom.data.description }}</p><a class="btn btn-white" href="{{ bwom.url }}">Read the interview</a></div>
-  <a href="{{ bwom.url }}" tabindex="-1" aria-hidden="true"><img src="{{ bwom.data.image }}" alt="" loading="lazy"></a>
+
+{% set bw = h.bwom[0] %}
+{% if bw %}
+<section class="h-bw"><div class="wrap h-bwin">
+<a href="{{ bw.url }}" tabindex="-1" aria-hidden="true"><img src="{{ bw.data.image }}" alt="" loading="lazy"></a>
+<div><span class="h-kick">Business Woman of the Month</span><h2>{{ title(bw) }}</h2><p>{{ bw.data.description }}</p>
+<a href="{{ bw.url }}" class="btn btn-gold">Read her story</a>
+<div class="h-bwm">{% for p in h.bwom %}{% if not loop.first %}<a href="{{ p.url }}" title="{{ p.data.title }}"><img src="{{ p.data.image }}" alt="" loading="lazy"><span>{{ p.data.title }}</span></a>{% endif %}{% endfor %}</div></div>
 </div></section>
 {% endif %}
-<section class="band"><div class="wrap split">
-  <div class="main">{{ sechead("Interviews", "/category/email-interview/") }}<div class="ivgrid">{% for p in interviews %}{{ rowcard(p) }}{% endfor %}</div></div>
-  <aside>
-    <div><h2 style="font-size:22px;margin-bottom:6px">Topics</h2><div class="topic-list">{% for t in nav.topics | head(8) %}<a href="{{ t | catUrl }}">{{ t }}</a>{% endfor %}<a href="/topics/" style="color:var(--maroon)">All topics</a></div></div>
-    <div class="box"><h2>Get the newsletter</h2><p style="margin:6px 0 0;color:var(--muted);font-size:15px">New stories on Indigenous business, straight to your inbox.</p>{{ newsletter(site, "nl-home") }}</div>
-    {% if site.ad.sidebar.image %}<div><div class="ad-label">Advertisement</div><a class="ad" href="{{ site.ad.sidebar.link }}" rel="sponsored noopener"><img src="{{ site.ad.sidebar.image }}" alt="{{ site.ad.sidebar.alt }}" loading="lazy" style="max-width:300px"></a></div>{% endif %}
-  </aside>
+
+<section class="wrap h-cols3">{{ col("Indigenous businesses", "Indigenous Businesses" | catUrl, h.colA) }}{{ col("Tech and innovation", "Technology" | catUrl, h.colB) }}{{ col("Small business", "Small Business" | catUrl, h.colC) }}</section>
+
+{% set pod = podcasts[0] %}
+<section class="h-pod"><div class="wrap">
+<div class="h-sh dark"><h2><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.9V21h2v-3.1A7 7 0 0019 11z"/></svg> Indigenous SME Podcast</h2><a href="/podcast/" class="more">All episodes →</a></div>
+<div class="h-podg">
+<article class="h-pf"><img src="{{ pod.image }}" alt="" loading="lazy"><div><span class="h-kick">Latest episode</span><h3><a href="{{ pod.url }}" title="{{ pod.title }}">{{ pod.title }}</a></h3><p>{{ pod.summary | truncate(230) }}</p><a href="{{ pod.url }}" class="btn btn-gold"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>&nbsp;Listen now</a></div></article>
+<div class="h-pl">{% for p in podcasts | head(4) %}{% if not loop.first %}<a href="{{ p.url }}" class="h-pe" title="{{ p.title }}"><img src="{{ p.image }}" alt="" loading="lazy"><span class="cl">{{ p.title }}</span><i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i></a>{% endif %}{% endfor %}</div>
+</div></div></section>
+
+<section class="wrap">{{ head("Exclusive interviews", "Email Interview" | catUrl) }}<div class="h-g4">{% for p in h.interviews %}{{ card(p) }}{% endfor %}</div></section>
+
+<section class="wrap h-split">
+<div>
+{{ head("Women entrepreneurship", "Women Entrepreneurship" | catUrl) }}<div class="h-g2">{{ card(h.women[0], true) }}{{ card(h.women[1], true) }}</div><div class="h-list two">{{ row(h.women[2], true) }}{{ row(h.women[3], true) }}</div>
+{{ head("Culture, tourism and community", "Arts & Culture" | catUrl) }}<div class="h-mos">{% for p in h.culture %}{{ overlay(p) }}{% endfor %}</div>
+</div>
+<aside class="h-side">
+<div class="h-nlbox"><h3>Get the newsletter</h3><p>Indigenous business stories, interviews and opportunities, in your inbox every week.</p>{{ newsletter(site, "nl-home") }}</div>
+<div>{{ head("Editor's picks") }}<div class="h-list">{% for p in h.editors %}{{ row(p, true) }}{% endfor %}</div></div>
+<div>{{ head("Popular topics", "/topics/", "All") }}<div class="h-chips">{% for t in h.topics | head(10) %}<a href="{{ t.name | catUrl }}">{{ t.name }}</a>{% endfor %}</div></div>
+</aside>
+</section>
+
+<section class="h-adv"><div class="wrap h-advin">
+<div><span class="h-kick">Advertise with us</span><h2>Reach Canada's Indigenous business community</h2>
+<p>For marketing managers, marketing directors and CEOs who want their brand in front of Indigenous entrepreneurs, business owners and the partners who work with them.</p>
+<div class="h-btns"><a href="/advertise-with-us/" class="btn btn-gold">See advertising options</a><a href="{{ site.mediaKit }}" class="btn h-line">Get the media kit</a></div></div>
+<ul>
+<li><b>Full-page ads</b><span>Your brand on a full page of our print and digital magazine.</span></li>
+<li><b>Web banners</b><span>Banners across our homepage and article pages.</span></li>
+<li><b>eBlasts</b><span>A dedicated email to our business subscribers.</span></li>
+<li><b>Sponsored articles</b><span>Your story, written and promoted by our editorial team.</span></li>
+<li><b>Sponsored podcasts</b><span>An episode or a mention on the Indigenous SME Podcast.</span></li>
+</ul>
 </div></section>
-{% for sec in [["Indigenous Businesses","band-soft"],["Technology",""],["Women Entrepreneurship","band-soft"]] %}
-{% set used = [lead.url, bwom.url] | concat(recent | urls) | concat(interviews | urls) %}
-{% set list = all | inCategory(sec[0]) | exclude(used) | head(3) %}
-{% if list.length %}
-<section class="band {{ sec[1] }}"><div class="wrap">{{ sechead(sec[0], sec[0] | catUrl) }}<div class="grid">{% for p in list %}{{ card(p) }}{% endfor %}</div></div></section>
-{% endif %}
-{% endfor %}
-<section class="band band-dark"><div class="wrap feature">
-  {% if site.magazine.cover %}<img src="{{ site.magazine.cover }}" alt="Cover of the {{ site.magazine.title }}" style="max-width:360px;aspect-ratio:auto">{% else %}<div class="mag-cover"><img src="{{ site.logoLight }}" alt=""><span>{{ site.magazine.title }}</span></div>{% endif %}
-  <div><span class="kicker">The magazine</span><h2>Read the {{ site.magazine.title }}</h2><p>{{ site.magazine.text }}</p><a class="btn btn-gold" href="{{ site.magazine.url }}">Read the issue</a></div>
+
+<section class="wrap">{{ head("Explore by topic", "/topics/", "All topics") }}<div class="h-topics">{% for t in h.topics %}<a href="{{ t.name | catUrl }}"><b>{{ t.name }}</b><span>{{ t.count }} articles</span></a>{% endfor %}</div></section>
+
+<section class="wrap">{{ head("Stories from every province and territory", "/provinces/", "All provinces") }}<div class="h-chips big">{% for p in nav.provinces %}<a href="{{ p.url }}">{{ p.label }}</a>{% endfor %}</div></section>
+
+<section class="h-mag"><div class="wrap h-magin">
+{% if site.magazine.cover %}<img src="{{ site.magazine.cover }}" alt="Cover of the {{ site.magazine.title }}">{% else %}<div class="mag-cover"><img src="{{ site.logoLight }}" alt=""><span>{{ site.magazine.title }}</span></div>{% endif %}
+<div><span class="h-kick">The magazine</span><h2>Read the {{ site.magazine.title }}</h2><p>{{ site.magazine.text }}</p><a class="btn btn-gold" href="{{ site.magazine.url }}">Read the issue</a></div>
 </div></section>
-<section class="band"><div class="wrap">
-  {{ sechead("Indigenous SME Podcast", "/podcast/") }}
-  <div class="ivgrid">{% for ep in podcasts | head(4) %}<a class="pod" href="{{ ep.url }}"><span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span><b>{{ ep.title }}</b><span class="meta">Listen to the episode</span></span></a>{% endfor %}</div>
-</div></section>
-<section class="band band-gold"><div class="wrap feature">
-  <div><h2 style="color:#000">Reach Indigenous business owners and decision makers</h2><p>For marketing managers, marketing directors and CEOs who want to connect with First Nations, Métis and Inuit businesses across Canada.</p><a class="btn btn-black" href="/advertise-with-us/">Advertise with us</a></div>
-  <ul class="adv-list"><li>Full-page magazine ads</li><li>Web banners</li><li>eBlasts to our subscribers</li><li>Sponsored articles</li><li>Sponsored podcasts</li></ul>
-</div></section>
+
+<section class="wrap">{{ head("More from the magazine", "/category/latest-news/") }}<div class="h-g4">{% for p in h.more %}{{ card(p) }}{% endfor %}</div></section>
+
+<section class="h-nlband"><div class="wrap h-nlin"><div><h2>Never miss a story</h2><p>Join our newsletter for weekly Indigenous business news, interviews and opportunities.</p></div>{{ newsletter(site, "nl-band") }}</div></section>
+</div>
