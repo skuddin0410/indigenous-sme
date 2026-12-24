@@ -1,0 +1,1 @@
+Temporary files used to load the Indigenous SME Supabase project (24 Dec 2026): resized pictures and the public content of the CMS. No accounts or keys. This branch can be deleted once the load is finished.
