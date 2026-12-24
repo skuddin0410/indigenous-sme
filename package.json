@@ -1,13 +1,40 @@
 {
   "name": "indigenous-sme",
   "private": true,
-  "type": "module",
+  "description": "Indigenous-SME Business Magazine: website (Next.js) and CMS (Payload), backed by Supabase",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@10.20.0",
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
-    "build": "eleventy && pagefind --site _site",
-    "start": "eleventy --serve"
+    "dev": "turbo run dev",
+    "dev:cms": "pnpm --filter @indigenoussme/cms dev",
+    "dev:web": "pnpm --filter @indigenoussme/web dev",
+    "build": "turbo run build",
+    "build:cms": "pnpm --filter @indigenoussme/cms build",
+    "build:web": "pnpm --filter @indigenoussme/web build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "migrate": "pnpm --filter @indigenoussme/cms migrate",
+    "generate": "pnpm --filter @indigenoussme/cms generate:types && pnpm --filter @indigenoussme/cms generate:importmap",
+    "seed": "pnpm --filter @indigenoussme/cms seed"
   },
   "devDependencies": {
-    "@11ty/eleventy": "3.1.2",
-    "pagefind": "1.3.0"
+    "turbo": "2.5.8",
+    "typescript": "5.7.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sharp",
+      "esbuild",
+      "unrs-resolver"
+    ],
+    "overrides": {
+      "dompurify": "3.4.17",
+      "sharp": "0.35.5",
+      "postcss": "8.5.31",
+      "happy-dom": "^21.0.4"
+    }
   }
 }

@@ -1,3 +1,21 @@
 node_modules/
-_site/
+.next/
+.turbo/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env*.local
+.vercel
 .DS_Store
+*.pem
+npm-debug.log*
+# CMS local media (production uses Supabase Storage)
+apps/cms/public/media/
+apps/cms/media/
+apps/cms/.import-state/
+static-site/_site/
+static-site/node_modules/
+out/
