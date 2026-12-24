@@ -175,3 +175,18 @@
 }
 .h-hgrid .h-meta span:last-child,.h-side .h-row.sm .h-meta span:last-child{display:none}
 .h-lb .ad img{border-radius:6px}
+/* Opening banner, sized like CanadianSME.ca's: full width, 62px headline, 367px cover */
+.hx{position:relative;background:#140607;color:#fff;overflow:hidden}
+.hx-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hx::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,4,5,.55),rgba(12,4,5,.15) 50%,transparent 70%)}
+.hx-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,367px);gap:48px;align-items:center;min-height:640px;padding-top:56px;padding-bottom:56px}
+.hx-t{display:flex;flex-direction:column;align-items:flex-start}
+.hx-logo{height:46px;width:auto}
+.hx-k{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:26px 0 0;font-weight:600;font-size:15px}.hx-k i{width:1px;height:13px;background:#fff8}
+.hx h2{font-size:clamp(38px,4.4vw,62px);line-height:1.06;letter-spacing:-.02em;font-weight:800;margin:18px 0 0;max-width:9em}.hx h2 em{font-style:normal;color:#f2b33d;display:block}
+.hx-s{font-size:18px;line-height:1.6;max-width:520px;margin:22px 0 0;color:#fffd}
+.hx-b{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.hx-b a{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:4px;font-weight:700;font-size:15px}
+.hx-1{background:var(--gold);color:#241000}.hx-1:hover{background:#ffbe3a;color:#241000}.hx-2{border:1px solid #fff9;color:#fff}.hx-2:hover{background:#fff;color:#241000}
+.hx-c img{display:block;width:100%;height:auto;border:2px solid #fff;border-radius:6px;box-shadow:0 14px 28px -8px rgba(0,0,0,.45),0 40px 80px -24px rgba(0,0,0,.7);transition:transform .3s}.hx-c:hover img{transform:translateY(-4px)}
+@media(max-width:860px){.hx-in{grid-template-columns:minmax(0,1fr);min-height:0;gap:36px;padding-top:40px;padding-bottom:48px}.hx-logo{height:36px}.hx-c{width:min(270px,76%);justify-self:center}.hx::after{background:rgba(12,4,5,.35)}}
+@media(prefers-reduced-motion:reduce){.hx-c img{transition:none}}

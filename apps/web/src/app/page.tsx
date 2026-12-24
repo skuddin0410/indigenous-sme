@@ -79,6 +79,30 @@ export default async function Home() {
   return (
     <>
     <h1 className="visually-hidden">{site.title}</h1>
+    {/* The same opening as CanadianSME.ca's Indigenous slide. Cover and link: CMS › Homepage › Magazine. */}
+    <section className="hx" aria-label="Latest magazine issue">
+      <picture className="hx-bg">
+        <source media="(max-width:860px)" srcSet="/assets/hero/indigenous-960.webp" />
+        <img src="/assets/hero/indigenous.webp" alt="" width={1774} height={887} fetchPriority="high" />
+      </picture>
+      <div className="wrap hx-in">
+        <div className="hx-t">
+          <img className="hx-logo" src="/assets/logo-light.png" alt="Indigenous-SME" width={900} height={150} />
+          <p className="hx-k">People <i /> Business <i /> Opportunity</p>
+          <h2>Celebrating <em>Indigenous</em> Entrepreneurs</h2>
+          <p className="hx-s">Stories, insights, and opportunities to support Indigenous businesses across Canada.</p>
+          <div className="hx-b">
+            {m.url ? <a className="hx-1" href={m.url}>Read latest issue <span aria-hidden="true">→</span></a> : null}
+            <a className="hx-2" href="/subscribe-now/">Subscribe free</a>
+          </div>
+        </div>
+        {m.url ? (
+          <a className="hx-c" href={m.url}>
+            <img src={m.cover?.src || '/assets/hero/cover-sep-oct-2026.webp'} alt={`Magazine cover, ${m.title || 'latest issue'}`} width={633} height={822} />
+          </a>
+        ) : null}
+      </div>
+    </section>
     <div className="home">
       {h.hero.length ? (
         <section className="wrap h-hero">
