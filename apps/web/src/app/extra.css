@@ -42,8 +42,8 @@ body>.wrap,body>header,body>footer,body>nav{width:100%}
 /* Headline tiles: the whole picture on top (many carry a name or a headline), the words on black under it. */
 .h-hero .h-ov{background:#0a0506}
 .h-hero .h-ov img{height:auto;aspect-ratio:7/5;object-position:center top;transform-origin:center top}
-.h-hero .h-ovt{background:linear-gradient(transparent 28%,rgba(10,5,6,.96) 48%)}
-.h-hero .h-ov.big .h-ovt{background:linear-gradient(transparent 42%,rgba(10,5,6,.96) 62%)}
+.h-hero .h-ovt{background:linear-gradient(transparent 28%,#0a0506 48%)}
+.h-hero .h-ov.big .h-ovt{background:linear-gradient(transparent 42%,#0a0506 62%)}
 /* Dots between author, date and reading time, never at the start of a line. */
 .h-meta{gap:4px 0;margin-left:-16px;clip-path:inset(0 0 0 16px)}
 .h-meta span{position:relative;padding:0 14px 0 16px}
@@ -55,3 +55,5 @@ html[data-theme=dark] .btn-white{border:1px solid #5a4a4c}
 @media(max-width:960px){.h-hero .h-ov.big{min-height:min(620px,112vw)}}
 @media(min-width:641px) and (max-width:960px){.h-hgrid .h-ov{min-height:330px}}
 .h-pe .cl{overflow-wrap:anywhere;hyphens:auto}
+/* Articles start at the same left edge as the logo and the menu bar, on every screen width. */
+article>.article-head,article>.article-hero,article>.prose,article>.tags,article>.share{margin-left:max(0px,calc((100% - var(--wrap))/2));margin-right:auto}

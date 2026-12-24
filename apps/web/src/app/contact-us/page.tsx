@@ -15,7 +15,7 @@ export default async function Contact() {
       <Band top={48} inner="split">
         {c.formUrl ? (
           <div className="main">
-            <iframe src={c.formUrl} title="Contact form" style={{ width: '100%', minHeight: 720, border: 0 }} loading="lazy" />
+            <iframe src={c.formUrl} title="Contact form" style={{ width: '100%', minHeight: 1040, border: 0 }} loading="lazy" />
             <p className="meta">If the form does not load, <a href={c.formUrl} style={maroon}>open it in a new page</a>.</p>
           </div>
         ) : null}
