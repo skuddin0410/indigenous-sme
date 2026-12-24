@@ -3,8 +3,10 @@ import type { Metadata } from 'next'
 import { notFound, permanentRedirect, redirect } from 'next/navigation'
 
 import { getChrome, getPage, getPost, resolve } from '@/lib/cms'
+import { articleResources, guideResources } from '@/lib/resources'
 import { absolute, meta, SITE_URL } from '@/lib/seo'
-import { ArticleCard, Band, PageBand, Signup } from '@/ui/parts'
+import { Aside } from '@/ui/Aside'
+import { Band, PageBand } from '@/ui/parts'
 
 export const dynamic = 'force-dynamic'
 
@@ -36,7 +38,8 @@ export default async function SlugPage(props: Props) {
 
 async function Article({ d }: { d: PostData }) {
   const p = d.post
-  const { site } = await getChrome()
+  const { site, provinces } = await getChrome()
+  const { guide, items } = articleResources(p, provinces)
   const url = `${SITE_URL}/${encodeURIComponent(p.slug)}/`
   const ld = {
     '@context': 'https://schema.org',
@@ -53,6 +56,7 @@ async function Article({ d }: { d: PostData }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
+      <div className="wrap with-side">
       <article>
         <header className="article-head">
           {p.cat ? <a className="kicker" href={p.cat.href}>{p.cat.name}</a> : null}
@@ -81,19 +85,14 @@ async function Article({ d }: { d: PostData }) {
           <a href={`https://x.com/intent/post?url=${share}&text=${encodeURIComponent(p.title)}`}>X</a>
         </div>
       </article>
-      <Band>
-        {d.related.length ? (
-          <>
-            <div className="sec-head"><h2>Related stories</h2></div>
-            <div className="grid">{d.related.map((r) => <ArticleCard key={r.id} p={r} />)}</div>
-          </>
-        ) : null}
-        <div className="box" style={{ marginTop: 48 }}>
-          <h2>Get the newsletter</h2>
-          <p style={{ margin: '6px 0 0', color: 'var(--muted)' }}>New stories on Indigenous business, straight to your inbox.</p>
-          <Signup id="nl-post" />
-        </div>
-      </Band>
+      <Aside
+        id="nl-post"
+        related={d.related}
+        mixed={d.relatedMixed}
+        guides={[guide ? { label: `${guide.label} small business guide`, href: guide.href } : { label: 'Small business guides by province', href: '/provinces/' }]}
+        resources={items}
+      />
+      </div>
     </>
   )
 }
@@ -104,7 +103,18 @@ async function Guide({ d }: { d: PageData }) {
   return (
     <>
       <PageBand title={p.title} intro={p.intro} kicker={p.provinceGuide ? <a className="kicker" href="/provinces/">Small business guide</a> : null} />
-      <div className="prose page-body" dangerouslySetInnerHTML={{ __html: p.html }} />
+      <div className={p.provinceGuide ? 'wrap with-side guide' : 'wrap'}>
+        <div>
+          {p.provinceGuide ? (
+            <p className="guide-note">
+              This is a general CanadianSME guide for every small business owner in {p.title}. For programs made for First Nations, Inuit and Métis entrepreneurs, see{' '}
+              <a href="#resources">Indigenous business support</a>.
+            </p>
+          ) : null}
+          <div className="prose page-body" dangerouslySetInnerHTML={{ __html: p.html }} />
+        </div>
+        {p.provinceGuide ? <Aside id="nl-guide" resources={guideResources(`/${p.slug}/`)} /> : null}
+      </div>
       {p.provinceGuide ? (
         <Band className="band-soft">
           <div className="sec-head"><h2>Guides for other provinces and territories</h2></div>

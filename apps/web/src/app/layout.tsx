@@ -59,7 +59,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <div className="topbar">
+        <div className="topbar" role="region" aria-label="Trending stories and social media">
           <div className="wrap topin">
             <Today />
             <div className="tick">

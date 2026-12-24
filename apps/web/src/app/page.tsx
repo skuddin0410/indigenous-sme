@@ -33,7 +33,7 @@ const Overlay = ({ p, big = false }: { p: Card; big?: boolean }) => (
 )
 const Photo = ({ p }: { p: Card }) => (
   <a href={p.href} className="ph" tabIndex={-1} aria-hidden="true">
-    <img src={src(p)} alt="" loading="lazy" />
+    <img src={src(p)} alt="" loading="lazy" width={700} height={500} />
   </a>
 )
 const CardBox = ({ p, ex = false }: { p: Card; ex?: boolean }) => (
@@ -131,7 +131,7 @@ export default async function Home() {
       {h.leaderboard ? (
         <section className="wrap h-lb">
           <div className="ad-label">Advertisement</div>
-          <a className="ad" href={h.leaderboard.link} rel="sponsored noopener"><img src={h.leaderboard.img.src} alt={h.leaderboard.alt} loading="lazy" /></a>
+          <a className="ad" href={h.leaderboard.link} rel="sponsored noopener"><img src={h.leaderboard.img.src} alt={h.leaderboard.alt} loading="lazy" width={h.leaderboard.img.w} height={h.leaderboard.img.h} /></a>
         </section>
       ) : null}
 
@@ -164,7 +164,7 @@ export default async function Home() {
           {h.sidebar ? (
             <div>
               <div className="ad-label">Advertisement</div>
-              <a className="ad" href={h.sidebar.link} rel="sponsored noopener"><img src={h.sidebar.img.src} alt={h.sidebar.alt} loading="lazy" /></a>
+              <a className="ad" href={h.sidebar.link} rel="sponsored noopener"><img src={h.sidebar.img.src} alt={h.sidebar.alt} loading="lazy" width={h.sidebar.img.w} height={h.sidebar.img.h} /></a>
             </div>
           ) : (
             <a href="/advertise-with-us/" className="h-adslot"><small>Advertisement</small><b>Your ad here</b><span>Advertise with us →</span></a>
@@ -175,7 +175,7 @@ export default async function Home() {
       {bw ? (
         <section className="h-bw">
           <div className="wrap h-bwin">
-            <a href={bw.href} tabIndex={-1} aria-hidden="true"><img src={src(bw, true)} alt="" loading="lazy" /></a>
+            <a href={bw.href} tabIndex={-1} aria-hidden="true"><img src={src(bw, true)} alt="" loading="lazy" width={bw.big?.w} height={bw.big?.h} /></a>
             <div>
               <span className="h-kick">{b.womanOfMonth.title}</span>
               <h2><Title p={bw} /></h2>
@@ -183,7 +183,7 @@ export default async function Home() {
               <a href={bw.href} className="btn btn-gold">Read her story</a>
               <div className="h-bwm">
                 {b.womanOfMonth.posts.slice(1).map((p) => (
-                  <a key={p.id} href={p.href} title={p.title}><img src={src(p)} alt="" loading="lazy" /><span>{p.title}</span></a>
+                  <a key={p.id} href={p.href} title={p.title}><img src={src(p)} alt="" loading="lazy" width={700} height={500} /><span>{p.title}</span></a>
                 ))}
               </div>
             </div>
@@ -202,7 +202,7 @@ export default async function Home() {
             </div>
             <div className="h-podg">
               <article className="h-pf">
-                <img src={pod.img?.src || '/assets/share-default.jpg'} alt="" loading="lazy" />
+                <img src={pod.img?.src || '/assets/share-default.jpg'} alt="" loading="lazy" width={pod.img?.w} height={pod.img?.h} />
                 <div>
                   <span className="h-kick">Latest episode</span>
                   <h3><a href={pod.url} title={pod.title}>{pod.title}</a></h3>
@@ -213,7 +213,7 @@ export default async function Home() {
               <div className="h-pl">
                 {pods.map((p) => (
                   <a key={p.url} href={p.url} className="h-pe" title={p.title}>
-                    <img src={p.img?.src || '/assets/share-default.jpg'} alt="" loading="lazy" />
+                    <img src={p.img?.src || '/assets/share-default.jpg'} alt="" loading="lazy" width={100} height={76} />
                     <span className="cl">{p.title}</span>
                     <i><Icon name="play" size={14} /></i>
                   </a>

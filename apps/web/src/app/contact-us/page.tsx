@@ -1,5 +1,6 @@
 import { getSimple } from '@/lib/cms'
 import { meta } from '@/lib/seo'
+import { FormFrame } from '@/ui/FormFrame'
 import { Band, PageBand } from '@/ui/parts'
 
 export const dynamic = 'force-dynamic'
@@ -15,7 +16,7 @@ export default async function Contact() {
       <Band top={48} inner="split">
         {c.formUrl ? (
           <div className="main">
-            <iframe src={c.formUrl} title="Contact form" style={{ width: '100%', minHeight: 1040, border: 0 }} loading="lazy" />
+            <FormFrame src={c.formUrl} title="Contact form" />
             <p className="meta">If the form does not load, <a href={c.formUrl} style={maroon}>open it in a new page</a>.</p>
           </div>
         ) : null}

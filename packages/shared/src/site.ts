@@ -82,6 +82,8 @@ export type PostData = {
     imgCaption: string
   }
   related: Card[]
+  /** Some of them are simply the newest stories, because the category is small. */
+  relatedMixed?: boolean
 }
 
 export type ListKind = 'category' | 'tag' | 'author' | 'search' | 'latest'

@@ -13,7 +13,7 @@ export default async function Podcast() {
       <Band top={48} style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
         {d.episodes!.map((e) => (
           <article key={e.url} className="pod-row">
-            <a href={e.url} tabIndex={-1} aria-hidden="true"><img src={e.img?.src || '/assets/share-default.jpg'} alt="" loading="lazy" /></a>
+            <a href={e.url} tabIndex={-1} aria-hidden="true"><img src={e.img?.src || '/assets/share-default.jpg'} alt="" loading="lazy" width={e.img?.w || 1236} height={e.img?.h || 1600} /></a>
             <div>
               <h2><a href={e.url}>{e.title}</a></h2>
               <p>{e.summary}</p>
