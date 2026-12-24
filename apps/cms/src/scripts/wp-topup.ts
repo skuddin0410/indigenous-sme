@@ -142,6 +142,7 @@ const tidy = (html: string) => {
   })
   // Empty bullets left behind in WordPress show as a dot with nothing beside it.
   d.querySelectorAll('li').forEach((li) => { if (!li.textContent!.trim() && !li.querySelector('img,iframe')) li.remove() })
+  d.querySelectorAll('p').forEach((e) => { if (e.querySelector('br') && !e.textContent!.trim() && !e.querySelector('img,iframe')) e.remove() })
   d.querySelectorAll('ul,ol').forEach((l) => { if (!l.querySelector('li')) l.remove() })
   d.querySelectorAll('a[href]').forEach((a) => { if (/^https:\/\/indigenous-sme\.ca\/homep\/?$/.test(a.getAttribute('href')!)) a.setAttribute('href', '/') })
   for (let w; (w = d.querySelector('div,section,figure,article,center')); ) {
