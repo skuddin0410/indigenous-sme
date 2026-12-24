@@ -3,7 +3,7 @@
 import { type MouseEvent, type ReactNode, useRef, useState } from 'react'
 
 /** A link to a magazine issue that opens the issue on top of this page. Without JavaScript it is a plain link. */
-export function ReadIssue({ href, title, className, label, children }: { href: string; title: string; className?: string; label?: string; children: ReactNode }) {
+export function ReadIssue({ href, embed, title, className, label, children }: { href: string; embed: string; title: string; className?: string; label?: string; children: ReactNode }) {
   const box = useRef<HTMLDialogElement>(null)
   const [open, set] = useState(false)
   const show = (e: MouseEvent) => {
@@ -27,7 +27,7 @@ export function ReadIssue({ href, title, className, label, children }: { href: s
           <b>{title}</b>
           <button type="button" onClick={() => box.current?.close()}>Close ✕</button>
         </div>
-        {open ? <iframe src={`${href}&embed=1`} title={title} allow="fullscreen; clipboard-write" allowFullScreen /> : null}
+        {open ? <iframe src={embed} title={title} allow="fullscreen; clipboard-write" allowFullScreen /> : null}
       </dialog>
     </>
   )
