@@ -2,8 +2,10 @@ import type { Card, HomeBox } from '@indigenoussme/shared'
 
 import { getChrome, getHome } from '@/lib/cms'
 import { meta } from '@/lib/seo'
+import { latestIssue } from '@/lib/reader'
 import { Icon } from '@/ui/icons'
 import { Signup } from '@/ui/parts'
+import { ReadIssue } from '@/ui/Reader'
 
 export const dynamic = 'force-dynamic'
 export const generateMetadata = async () => meta((await getHome()).seo, { plainTitle: true })
@@ -75,11 +77,12 @@ export default async function Home() {
   const bw = b.womanOfMonth.posts[0]
   const [pod, ...pods] = h.podcasts
   const m = h.magazine
+  const issue = await latestIssue(m.url)
   const follow = ([['fb', 'Facebook', site.social.facebook], ['li', 'LinkedIn', site.social.linkedin], ['ig', 'Instagram', site.social.instagram], ['x', 'X', site.social.x]] as const).filter((f) => f[2])
   return (
     <>
     <h1 className="visually-hidden">{site.title}</h1>
-    {/* The same opening as CanadianSME.ca's Indigenous slide. Cover and link: CMS › Homepage › Magazine. */}
+    {/* The same opening as CanadianSME.ca's Indigenous slide. The newest issue comes from read.canadiansme.ca by itself. */}
     <section className="hx" aria-label="Latest magazine issue">
       <picture className="hx-bg">
         <source media="(max-width:860px)" srcSet="/assets/hero/indigenous-960.webp" />
@@ -92,15 +95,13 @@ export default async function Home() {
           <h2>Celebrating <em>Indigenous</em> Entrepreneurs</h2>
           <p className="hx-s">Stories, insights, and opportunities to support Indigenous businesses across Canada.</p>
           <div className="hx-b">
-            {m.url ? <a className="hx-1" href={m.url}>Read latest issue <span aria-hidden="true">→</span></a> : null}
+            <ReadIssue className="hx-1" href={issue.href} title={issue.title}>Read latest issue <span aria-hidden="true">→</span></ReadIssue>
             <a className="hx-2" href="/subscribe-now/">Subscribe free</a>
           </div>
         </div>
-        {m.url ? (
-          <a className="hx-c" href={m.url}>
-            <img src={m.cover?.src || '/assets/hero/cover-sep-oct-2026.webp'} alt={`Magazine cover, ${m.title || 'latest issue'}`} width={633} height={822} />
-          </a>
-        ) : null}
+        <ReadIssue className="hx-c" href={issue.href} title={issue.title} label={`Read ${issue.title}`}>
+          <img src={issue.cover} alt="" width={800} height={1035} fetchPriority="high" />
+        </ReadIssue>
       </div>
     </section>
     <div className="home">
@@ -274,23 +275,17 @@ export default async function Home() {
         <div className="h-chips big">{provinces.map((p) => <a key={p.href} href={p.href}>{p.label}</a>)}</div>
       </section>
 
-      {m.title ? (
-        <section className="h-mag">
-          <div className="wrap h-magin">
-            {m.cover ? (
-              <img src={m.cover.src} alt={`Cover of the ${m.title}`} />
-            ) : (
-              <div className="mag-cover"><img src={site.logoLight || '/assets/logo-light.png'} alt="" /><span>{m.title}</span></div>
-            )}
-            <div>
-              <span className="h-kick">The magazine</span>
-              <h2>Read the {m.title}</h2>
-              <p>{m.text}</p>
-              {m.url ? <a className="btn btn-gold" href={m.url}>Read the issue</a> : null}
-            </div>
+      <section className="h-mag">
+        <div className="wrap h-magin">
+          <img src={issue.cover} alt={`Cover of ${issue.title}`} loading="lazy" />
+          <div>
+            <span className="h-kick">The magazine</span>
+            <h2>Read the latest issue</h2>
+            <p>{m.text}</p>
+            <ReadIssue className="btn btn-gold" href={issue.href} title={issue.title}>Read the issue</ReadIssue>
           </div>
-        </section>
-      ) : null}
+        </div>
+      </section>
 
       <section className="wrap">
         <Head t={b.more.title} url={b.more.href} />

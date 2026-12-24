@@ -103,10 +103,11 @@ export const Homepage: GlobalConfig = {
               name: 'magazine',
               type: 'group',
               label: 'Current edition',
+              admin: { description: 'The newest issue on read.canadiansme.ca shows by itself: nothing to fill in. To show another issue, paste its read.canadiansme.ca link below.' },
               fields: [
                 { name: 'title', type: 'text', label: 'Edition name', admin: { description: 'e.g. "November-December 2026 edition"' } },
                 { name: 'text', type: 'textarea' },
-                urlField('url', 'Link to read the edition.'),
+                urlField('url', 'Only to show another issue: https://read.canadiansme.ca/read?issue=...'),
                 { name: 'cover', type: 'upload', relationTo: 'media', admin: { description: 'Empty: a plain maroon cover with the edition name.' } },
               ],
             },
@@ -120,6 +121,8 @@ export const Homepage: GlobalConfig = {
             {
               name: 'headerAd',
               type: 'group',
+              // The logo and the menu share one line now; there is no space beside the logo any more.
+              admin: { hidden: true },
               label: 'Space beside the logo (every page)',
               fields: [
                 { name: 'image', type: 'upload', relationTo: 'media', admin: { description: '728 x 90. Empty: the text below is shown.' } },

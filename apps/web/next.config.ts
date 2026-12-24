@@ -40,8 +40,8 @@ const securityHeaders = [
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()' },
 ]
 
-/** CDN cache: pages 30 s (+30 s stale) so a CMS edit shows within about a minute. */
-const PAGE_CACHE = 'public, max-age=0, s-maxage=30, stale-while-revalidate=30'
+/** CDN cache: pages 30 s, then the kept copy is shown while a new one is fetched, and for a day if the CMS is down. */
+const PAGE_CACHE = 'public, max-age=0, s-maxage=30, stale-while-revalidate=300, stale-if-error=86400'
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
