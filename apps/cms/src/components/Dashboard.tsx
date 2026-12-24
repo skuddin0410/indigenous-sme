@@ -155,7 +155,7 @@ export const Dashboard = async (props: Props) => {
             </h1>
           </div>
           <p className="csme-today__figures">
-            {fmt(weekCount as number)} articles published in the last 7 days · {fmt(published as number)} live in total
+            {fmt(weekCount as number)} {weekCount === 1 ? 'article' : 'articles'} published in the last 7 days · {fmt(published as number)} live in total
           </p>
         </header>
 

@@ -316,7 +316,7 @@ const panel: Endpoint = {
   },
 }
 
-const PANEL = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quick Read · CanadianSME CMS</title>
+const PANEL = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quick Read · Indigenous-SME CMS</title>
 <style>body{font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;color:#14181d;background:#f4f6f8;margin:0}main{max-width:760px;margin:40px auto;padding:0 20px}
 h1{font-size:24px;margin:0 0 4px;color:#002364}p.s{color:#5a6470;margin:0 0 24px}.card{background:#fff;border:1px solid #e4e7ec;border-radius:12px;padding:20px;margin-bottom:16px}
 .n{display:flex;gap:24px;flex-wrap:wrap}.n b{display:block;font-size:26px;color:#002364}button{font:600 14px system-ui;padding:10px 16px;border-radius:8px;border:0;background:#d71920;color:#fff;cursor:pointer}

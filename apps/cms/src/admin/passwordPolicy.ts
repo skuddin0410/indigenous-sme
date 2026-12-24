@@ -3,7 +3,7 @@
  * Show / Suggest helper on the user form (components/PasswordTools.tsx). Pure functions only.
  */
 
-const COMMON = /(password|canadiansme|qwerty|123456|letmein|admin)/i
+const COMMON = /(password|canadiansme|indigenous|qwerty|123456|letmein|admin)/i
 
 /** Each rule with whether the password meets it (for the live checklist). */
 export const passwordChecks = (pw: string) => [
@@ -11,7 +11,7 @@ export const passwordChecks = (pw: string) => [
   { label: 'Upper-case and lower-case letters', ok: /[a-z]/.test(pw) && /[A-Z]/.test(pw) },
   { label: 'A number', ok: /[0-9]/.test(pw) },
   { label: 'A symbol', ok: /[^A-Za-z0-9]/.test(pw) },
-  { label: 'No common words (password, admin, canadiansme…)', ok: pw.length > 0 && !COMMON.test(pw) },
+  { label: 'No common words (password, admin, indigenous…)', ok: pw.length > 0 && !COMMON.test(pw) },
 ]
 
 /** Password rules: 12+ characters with upper case, lower case, a number and a symbol. */
