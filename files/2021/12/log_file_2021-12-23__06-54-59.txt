@@ -1,0 +1,27 @@
+
+---Downloaded files---
+The import files for: Demo Content were successfully downloaded!
+Initial max execution time = 300
+Files info:
+Site URL = https://indigenous-sme.ca/wp
+Data file = /home/canadian/indigenous-sme.ca/wp/wp-content/uploads/2021/12/demo-content-import-file_2021-12-23__06-54-59.xml
+Widget file = /home/canadian/indigenous-sme.ca/wp/wp-content/uploads/2021/12/demo-widgets-import-file_2021-12-23__06-54-59.json
+Customizer file = not defined!
+Redux files:
+not defined!
+
+------
+New AJAX call!
+
+
+---Importing widgets---
+Default Sidebar : 
+
+Featured Posts - Featured Posts - Imported
+Featured Posts - Recent Posts - Imported
+Categories - Categories - Imported
+
+
+
+---ocdi/after_import---
+
