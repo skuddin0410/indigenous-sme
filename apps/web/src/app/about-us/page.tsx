@@ -17,7 +17,7 @@ export default async function About() {
             {hero.text.map((t) => <p key={t}>{t}</p>)}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}><a className="btn btn-gold" href="/subscribe-now/">Subscribe free</a><a className="btn btn-white" href="/contact-us/">Contact us</a></div>
           </div>
-          {hero.img ? <img src={hero.img.src} alt={hero.img.alt || 'Cover of Indigenous-SME Business Magazine'} style={{ maxWidth: 380, aspectRatio: 'auto', justifySelf: 'center', boxShadow: '0 20px 40px rgba(0,0,0,.35)' }} /> : null}
+          {hero.img ? <img src={hero.img.src} alt={hero.img.alt || 'Cover of Indigenous-SME Business Magazine'} width={hero.img.w} height={hero.img.h} style={{ maxWidth: 380, aspectRatio: 'auto', justifySelf: 'center', boxShadow: '0 20px 40px rgba(0,0,0,.35)' }} /> : null}
         </div>
       </section>
       <section className="band">
@@ -38,7 +38,7 @@ export default async function About() {
         <div className="wrap">
           <div className="sec-head"><h2>{team.title}</h2></div>
           <div className="team">
-            {team.people.map((p) => <figure key={p.name}>{p.img ? <img src={p.img.src} alt={p.name} /> : null}<b>{p.name}</b><span>{p.role}</span></figure>)}
+            {team.people.map((p) => <figure key={p.name}>{p.img ? <img src={p.img.src} alt={p.name} width={180} height={180} loading="lazy" /> : null}<b>{p.name}</b><span>{p.role}</span></figure>)}
           </div>
           <p style={{ textAlign: 'center', margin: '32px 0 0' }}><a className="btn btn-maroon" href="/contributors/">Meet our contributors</a></p>
         </div>

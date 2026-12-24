@@ -235,6 +235,9 @@ export const siteEndpoints: Endpoint[] = [
     const cats = idsOf(d.categories)
     const picked = idsOf(d.relatedPosts)
     const related = await postsPage(p, picked.length ? { id: { in: picked } } : and({ id: { not_equals: d.id } }, { categories: { in: cats.length ? cats : [0] } }), 3)
+    // Small categories: make up three with the newest stories.
+    const found = related.docs as Doc[]
+    const fill = found.length < 3 ? ((await postsPage(p, { id: { not_in: [d.id, ...found.map((x) => x.id)] } }, 3 - found.length)).docs as Doc[]) : []
     const media = obj(d.featuredImage)
     const author = rows<Doc>(d.authors).map(obj).find(Boolean) ?? null
     const data: PostData = {
@@ -252,7 +255,8 @@ export const siteEndpoints: Endpoint[] = [
         imgCaption: str(media?.credit || media?.caption),
         cat: catLink(categoryOf(d)),
       },
-      related: (related.docs as Doc[]).map((x) => card(x, base)),
+      related: [...found, ...fill].map((x) => card(x, base)),
+      ...(fill.length ? { relatedMixed: true } : {}),
     }
     return json(data, 200, POST_CACHE)
   }),

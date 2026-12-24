@@ -63,6 +63,7 @@ export function Listing({ g }: { g: ListData }) {
         {g.description ? <p>{g.description}</p> : null}
       </div>
       <Band top={24}>
+        <h2 className="visually-hidden">Articles</h2>
         <div className="grid">
           {g.posts.map((p) => (
             <ArticleCard key={p.id} p={p} />
