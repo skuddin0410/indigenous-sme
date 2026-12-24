@@ -135,10 +135,16 @@ export default buildConfig({
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({
     pool: {
-      // Supabase: use the Supavisor pooler string (Project > Connect). See README.
-      connectionString: process.env.DATABASE_URL || '',
+      // Supabase's session pooler (port 5432) allows 15 connections in all. Amplify's sleeping servers keep theirs open,
+      // so a few visitors used them up and the whole site stopped (25 Dec 2026). The transaction pooler (6543: same host,
+      // user and password) shares them. DATABASE_SESSION_MODE=true keeps the port as written.
+      connectionString:
+        process.env.DATABASE_SESSION_MODE === 'true'
+          ? process.env.DATABASE_URL || ''
+          : (process.env.DATABASE_URL || '').replace(/(\.pooler\.supabase\.com):5432(?=[/?]|$)/, '$1:6543'),
+      connectionTimeoutMillis: 8_000,
       // Serverless functions each open their own pool; keep it small so the pooler isn't exhausted.
-      max: Number(process.env.DATABASE_POOL_MAX || 5),
+      max: Number(process.env.DATABASE_POOL_MAX || 4),
       ...(databaseSSL ? { ssl: databaseSSL } : {}),
     },
     // Schema changes only ever happen through reviewed migration files (pnpm migrate),

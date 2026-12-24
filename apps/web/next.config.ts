@@ -23,7 +23,7 @@ const csp = [
   "font-src 'self' data:",
   `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ''} https://www.googletagmanager.com`,
   "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com",
-  'frame-src https://forms.fillout.com https://*.fillout.com https://forms.canadiansme.ca https://read.canadiansme.ca https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://open.spotify.com https://www.podbean.com https://podbean.com https://w.soundcloud.com https://embed.podcasts.apple.com https://player.simplecast.com https://www.buzzsprout.com https://anchor.fm https://podcasters.spotify.com https://www.google.com https://maps.google.com https://docs.google.com https://www.linkedin.com https://platform.twitter.com https://www.instagram.com https://www.facebook.com',
+  'frame-src https://forms.fillout.com https://*.fillout.com https://forms.canadiansme.ca https://read.canadiansme.ca https://e.issuu.com https://issuu.com https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://open.spotify.com https://www.podbean.com https://podbean.com https://w.soundcloud.com https://embed.podcasts.apple.com https://player.simplecast.com https://www.buzzsprout.com https://anchor.fm https://podcasters.spotify.com https://www.google.com https://maps.google.com https://docs.google.com https://www.linkedin.com https://platform.twitter.com https://www.instagram.com https://www.facebook.com',
   "frame-ancestors 'self'",
   "form-action 'self' https://*.list-manage.com",
   "base-uri 'self'",
@@ -40,8 +40,8 @@ const securityHeaders = [
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()' },
 ]
 
-/** CDN cache: pages 30 s (+30 s stale) so a CMS edit shows within about a minute. */
-const PAGE_CACHE = 'public, max-age=0, s-maxage=30, stale-while-revalidate=30'
+/** CDN cache: pages 30 s, then the kept copy is shown while a new one is fetched, and for a day if the CMS is down. */
+const PAGE_CACHE = 'public, max-age=0, s-maxage=30, stale-while-revalidate=300, stale-if-error=86400'
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
