@@ -15,7 +15,15 @@ export class CmsNotFound extends Error {}
 async function site<T>(path: string, params: Record<string, string | number | undefined> = {}): Promise<T> {
   const url = new URL(`${cmsUrl()}/api/site/${path}`)
   for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== '') url.searchParams.set(k, String(v))
-  const res = await fetch(url, { headers: { accept: 'application/json' }, cache: 'no-store', signal: AbortSignal.timeout(process.env.NODE_ENV === 'production' ? 15_000 : 120_000) })
+  const ask = () => fetch(url, { headers: { accept: 'application/json' }, cache: 'no-store', signal: AbortSignal.timeout(process.env.NODE_ENV === 'production' ? 8_000 : 120_000) })
+  // A busy or just-started CMS can fail for a moment: ask again (twice at most) before showing a visitor an error.
+  let res = await ask().catch(() => null)
+  for (const wait of [300, 1200]) {
+    if (res && res.status < 500) break
+    await new Promise((r) => setTimeout(r, wait))
+    res = await ask().catch(() => null)
+  }
+  if (!res) throw new Error(`CMS did not answer for ${url.pathname}`)
   if (res.status === 404) throw new CmsNotFound(url.pathname)
   if (!res.ok) throw new Error(`CMS ${res.status} for ${url.pathname}`)
   return (await res.json()) as T

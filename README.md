@@ -23,7 +23,8 @@ One-off pages: Homepage (boxes, ads, magazine edition), Menus, About us, Adverti
 The database and the pictures are already loaded. Still needed:
 
 1. **Supabase** (dashboard › Indigenous SME)
-   - Connect › Session pooler: the connection string, with the database password → `DATABASE_URL`
+   - Connect › **Transaction pooler** (port **6543**): the connection string, with the database password → `DATABASE_URL`.
+     Not the Session pooler (5432): it allows only 15 connections, and Amplify's servers run past that when the site is busy, which shows visitors an error page.
    - Storage › S3 Connection › New access key → `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`
 2. **AWS Amplify**: two apps from this repo, `apps/cms` first, then `apps/web`.
    - CMS: `DATABASE_URL`, `PAYLOAD_SECRET` (random, 32+ characters), `NEXT_PUBLIC_SERVER_URL` (the CMS address),
