@@ -1,0 +1,25 @@
+name: Read-only copy from WordPress
+on:
+  push:
+    branches: [wp-sync]
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node .github/scripts/wp-sync.mjs 2>&1 | tee sync.log
+      - name: Publish the copy to the wp-export branch
+        run: |
+          mkdir /tmp/x && cd /tmp/x && git init -q -b wp-export
+          git config user.name ci-bot && git config user.email ci-bot@users.noreply.github.com
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          cp -r $GITHUB_WORKSPACE/out/. . && cp $GITHUB_WORKSPACE/sync.log .
+          git add *.json sync.log && git commit -qm "WordPress copy: lists" && git push -qf origin wp-export
+          [ -n "$(ls files)" ] || exit 0
+          for y in files/*; do git add "$y" && git commit -qm "WordPress copy: $y" && git push -q origin wp-export; done
