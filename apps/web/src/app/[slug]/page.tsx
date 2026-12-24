@@ -63,7 +63,7 @@ async function Article({ d }: { d: PostData }) {
           </div>
         </header>
         {p.big ? (
-          <figure className="article-hero">
+          <figure className={(p.big.w || 0) < 1000 ? 'article-hero fit' : 'article-hero'}>
             <img src={p.big.src} alt={p.big.alt || p.title} width={p.big.w} height={p.big.h} fetchPriority="high" />
             {p.imgCaption ? <figcaption>{p.imgCaption}</figcaption> : null}
           </figure>

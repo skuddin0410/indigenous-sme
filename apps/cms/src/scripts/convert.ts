@@ -55,7 +55,7 @@ export const converter = (payload: Payload, pic: (p: string) => Id | null) => {
     (editors[collection] ||= editorConfigFactory.fromField({ field: (payload.collections[collection].config.flattenedFields as any[]).find((f) => f.name === 'content') }))
 
   const para = (children: any[]) => ({ type: 'paragraph', version: 1, direction: null, format: '', indent: 0, textFormat: 0, textStyle: '', children })
-  const uploadNode = (value: Id, alt: string) => ({ type: 'upload', version: 3, format: '', id: hexId(), fields: { ...(alt ? { alt } : {}), align: 'center' }, relationTo: 'media', value })
+  const uploadNode = (value: Id, alt: string, more: Doc = { align: 'center' }) => ({ type: 'upload', version: 3, format: '', id: hexId(), fields: { ...(alt ? { alt } : {}), ...more }, relationTo: 'media', value })
   const htmlNode = (html: string) => ({ type: 'block', version: 2, format: '', fields: { id: hexId(), blockName: '', blockType: 'html', html } })
   let seq = 0
   const hexId = () => (0x65a000000000 + ++seq).toString(16).padStart(24, '0')
@@ -72,7 +72,7 @@ export const converter = (payload: Payload, pic: (p: string) => Id | null) => {
       return [n.children ? { ...n, children: cleanLinks(n.children) } : n]
     })
 
-  const words = (html: string) => htmlToText(html.replace(/<img\b[^>]*>/g, ' ')).replace(/[\s\u00a0]+/g, '').toLowerCase()
+  const words = (html: string) => htmlToText(html.replace(/<img\b[^>]*?data-credit="([^"]*)"[^>]*>/g, ' $1 ').replace(/<img\b[^>]*>/g, ' ')).replace(/[\s\u00a0]+/g, '').toLowerCase()
   const count = (html: string, re: RegExp) => (html.match(re) || []).length
   const stats = { editor: 0, original: 0, pictures: 0 }
 
@@ -98,10 +98,13 @@ export const converter = (payload: Payload, pic: (p: string) => Id | null) => {
       const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
       const id = OWN.test(src) ? pic(src) : null
       if (OWN.test(src) && !id) return
-      if (id && !link) nodes!.push(uploadNode(id, alt))
+      const credit = img.getAttribute('data-credit') || ''
+      const width = Number(img.getAttribute('data-width')) || 0
+      const align = img.getAttribute('data-align') || 'center'
+      if (id && !link) nodes!.push(uploadNode(id, alt, { ...(credit ? { credit } : {}), ...(width && width < 100 ? { width } : {}), align }))
       else {
         const tag = `<img src="${esc(id ? `media:${id}` : src)}" alt="${esc(alt)}" />`
-        nodes!.push(htmlNode(`<figure class="wp-block-image">${link ? `<a href="${esc(link)}">${tag}</a>` : tag}</figure>`))
+        nodes!.push(htmlNode(`<figure class="wp-block-image">${link ? `<a href="${esc(link)}">${tag}</a>` : tag}${credit ? `<figcaption>${esc(credit)}</figcaption>` : ''}</figure>`))
       }
       stats.pictures++
     }

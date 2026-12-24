@@ -12,7 +12,7 @@ export default async function Contact() {
   return (
     <>
       <PageBand title={d.title} intro={d.intro} />
-      <Band top={16} inner="split">
+      <Band top={48} inner="split">
         {c.formUrl ? (
           <div className="main">
             <iframe src={c.formUrl} title="Contact form" style={{ width: '100%', minHeight: 720, border: 0 }} loading="lazy" />

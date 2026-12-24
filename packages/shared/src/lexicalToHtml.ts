@@ -95,7 +95,16 @@ export function lexicalToHtml(value: any): string {
         return `<blockquote>${kids(n)}</blockquote>`
       case 'list': {
         const tag = n.listType === 'number' ? 'ol' : 'ul'
-        return `<${tag}>${kids(n)}</${tag}>`
+        const start = tag === 'ol' && Number(n.start) > 1 ? ` start="${Number(n.start)}"` : ''
+        // The editor keeps an indented list in an item of its own, after its parent: put it inside the parent,
+        // or it would show an extra, empty bullet.
+        const items: string[] = []
+        for (const li of n.children || []) {
+          const only = li.children?.length === 1 && li.children[0].type === 'list'
+          if (only && items.length) items[items.length - 1] += node(li.children[0])
+          else items.push(kids(li))
+        }
+        return `<${tag}${start}>${items.map((i) => `<li>${i}</li>`).join('')}</${tag}>`
       }
       case 'listitem':
         return `<li>${kids(n)}</li>`

@@ -1,5 +1,7 @@
 /**
  * Adds what is new or changed on the WordPress site to the CMS. Never writes to WordPress.
+ * --refresh-text also rebuilds the text of every article already in the CMS from WordPress. Only for before the team
+ * starts editing in the CMS: it replaces their text changes.
  * Reads a folder with a copy of WordPress: posts.json, media.json, categories.json, tags.json (the REST API's
  * answers), files/ (library files, by their /wp-content/uploads/ path) and optionally users.json and private.json
  * (drafts and private articles, same shape as posts.json plus `status`).
@@ -21,6 +23,7 @@ import { converter, fileNamer, MIME, norm, SITE, toronto, type Doc, type Id } fr
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const FROM = process.argv.find((a) => a.startsWith('--from='))?.slice(7)
 if (!FROM || !existsSync(path.join(FROM, 'posts.json'))) throw new Error('Use --from=<folder with posts.json>')
+const REFRESH = process.argv.includes('--refresh-text')
 const read = (f: string): any[] => (existsSync(path.join(FROM, f)) ? JSON.parse(readFileSync(path.join(FROM, f), 'utf8')) : [])
 const payload = await getPayload({ config })
 const opts = () => ({ overrideAccess: true, depth: 0, context: { disableRevalidate: true, preserveSlug: true, fromImport: true } }) as const
@@ -112,6 +115,35 @@ const { toContent, realUrls, stats, notes } = converter(payload, (src) => pic(sr
 const tidy = (html: string) => {
   const d = new JSDOM(`<body>${html}</body>`).window.document
   d.querySelectorAll('script,style,noscript').forEach((e) => e.remove())
+  // Captions, galleries (side by side) and narrower pictures travel with the picture (see picture() in convert.ts).
+  d.querySelectorAll('.wp-block-gallery').forEach((g) => {
+    const pics = [...g.querySelectorAll('img')]
+    const width = pics.length > 2 ? 33 : 50
+    if (pics.length > 1) pics.forEach((i, k) => i.setAttribute('data-width', String(pics.length % 3 === 1 && pics.length > 3 && k >= pics.length - 4 ? 50 : width)))
+  })
+  d.querySelectorAll('img').forEach((i) => {
+    const px = Number(/(?:^|;)\s*width:\s*(\d+)px/.exec(i.getAttribute('style') || '')?.[1])
+    if (px && px < 700 && !i.hasAttribute('data-width')) i.setAttribute('data-width', String(Math.max(15, Math.round((px / 712) * 100))))
+    if (i.closest('.alignleft')) i.setAttribute('data-align', 'left')
+    if (i.closest('.alignright')) i.setAttribute('data-align', 'right')
+  })
+  d.querySelectorAll('figure').forEach((f) => {
+    const cap = f.querySelector(':scope > figcaption')
+    const pics = f.querySelectorAll('img')
+    if (!cap || pics.length !== 1 || cap.querySelector('a')) return
+    if (cap.textContent!.trim()) pics[0].setAttribute('data-credit', cap.textContent!.replace(/\s+/g, ' ').trim())
+    cap.remove()
+  })
+  // Addresses typed without mailto:, and links to nowhere.
+  d.querySelectorAll('a[href]').forEach((a) => {
+    const h = a.getAttribute('href')!.trim()
+    if (/^[^\s/:@]+@[^\s/:@]+\.[a-z]{2,}$/i.test(h)) a.setAttribute('href', `mailto:${h}`)
+    else if (/^https?:\/\/[^./]*\/?$/i.test(h)) a.replaceWith(...a.childNodes)
+  })
+  // Empty bullets left behind in WordPress show as a dot with nothing beside it.
+  d.querySelectorAll('li').forEach((li) => { if (!li.textContent!.trim() && !li.querySelector('img,iframe')) li.remove() })
+  d.querySelectorAll('ul,ol').forEach((l) => { if (!l.querySelector('li')) l.remove() })
+  d.querySelectorAll('a[href]').forEach((a) => { if (/^https:\/\/indigenous-sme\.ca\/homep\/?$/.test(a.getAttribute('href')!)) a.setAttribute('href', '/') })
   for (let w; (w = d.querySelector('div,section,figure,article,center')); ) {
     const cap = w.tagName === 'FIGURE' ? w.querySelector('figcaption') : null
     if (cap) { const p = d.createElement('p'); p.innerHTML = cap.innerHTML; cap.replaceWith(p) }
@@ -136,7 +168,19 @@ const tidy = (html: string) => {
 for (const p of posts.sort((a, b) => a.date.localeCompare(b.date))) {
   const old = oursById.get(p.id)
   const modified = toronto(p.modified)!
-  if (old && new Date(old.contentUpdatedAt || old.publishedAt).getTime() >= new Date(modified).getTime()) continue
+  if (old && new Date(old.contentUpdatedAt || old.publishedAt).getTime() >= new Date(modified).getTime()) {
+    if (!REFRESH) continue
+    try {
+      const body = await realUrls({ legacyHtml: null, ...toContent(tidy(p.content.rendered), 'posts', p.slug) } as any)
+      const same = (a: unknown, b: unknown) => JSON.stringify(a ?? null).replace(/"id":"[0-9a-f]{24}"/g, '') === JSON.stringify(b ?? null).replace(/"id":"[0-9a-f]{24}"/g, '')
+      if (same(body.content, old.content) && same(body.legacyHtml, old.legacyHtml)) { bump('texts already the same'); continue }
+      await payload.update({ collection: 'posts', id: old.id, data: { ...body, contentUpdatedAt: old.contentUpdatedAt, _status: old._status } as any, ...opts() })
+      bump('texts rebuilt')
+    } catch (e) {
+      problems.push(`text of ${p.id}: ${(e as Error).message} ${JSON.stringify((e as any).data?.errors || '').slice(0, 300)}`)
+    }
+    continue
+  }
   const live = p.status === 'publish'
   const title = plain(p.title?.rendered ?? p.title) || '(no title)'
   const categories = (p.categories || []).map((c: number) => cats.get(c)).filter(Boolean)

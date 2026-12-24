@@ -10,7 +10,7 @@ export default async function Topics() {
   return (
     <>
       <PageBand title={d.title} intro={d.intro} />
-      <Band top={24} inner="topics-grid">
+      <Band top={48} inner="topics-grid">
         {d.topics!.map((t) => <a key={t.href} href={t.href}>{t.name} <span>{t.count}</span></a>)}
       </Band>
     </>

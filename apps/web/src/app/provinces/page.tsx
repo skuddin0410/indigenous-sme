@@ -10,7 +10,7 @@ export default async function Provinces() {
   return (
     <>
       <PageBand title={d.title} intro={d.intro} />
-      <Band top={24} inner="topics-grid">{provinces.map((p) => <a key={p.href} href={p.href}>{p.label}</a>)}</Band>
+      <Band top={48} inner="topics-grid">{provinces.map((p) => <a key={p.href} href={p.href}>{p.label}</a>)}</Band>
     </>
   )
 }

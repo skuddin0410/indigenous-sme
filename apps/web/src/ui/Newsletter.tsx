@@ -57,7 +57,7 @@ export function Newsletter({ id, action, direct, full }: { id: string; action: s
   const props = { className: 'nl', action: direct ? action : undefined, method: 'post', target: direct ? '_blank' : undefined, onSubmit: submit }
   if (full)
     return (
-      <form {...props} style={{ flexDirection: 'column', alignItems: 'stretch' }}>
+      <form {...props} className="nl nl-full" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
         <label htmlFor="sub-name">Full name</label>
         <input id="sub-name" type="text" name="MMERGE5" autoComplete="name" />
         <label htmlFor="sub-company">Company</label>
