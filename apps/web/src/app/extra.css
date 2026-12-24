@@ -55,3 +55,5 @@ html[data-theme=dark] .btn-white{border:1px solid #5a4a4c}
 @media(max-width:960px){.h-hero .h-ov.big{min-height:min(620px,112vw)}}
 @media(min-width:641px) and (max-width:960px){.h-hgrid .h-ov{min-height:330px}}
 .h-pe .cl{overflow-wrap:anywhere;hyphens:auto}
+/* Articles start at the same left edge as the logo and the menu bar, on every screen width. */
+article>.article-head,article>.article-hero,article>.prose,article>.tags,article>.share{margin-left:max(0px,calc((100% - var(--wrap))/2));margin-right:auto}
