@@ -22,7 +22,8 @@
     "typecheck": "tsc --noEmit",
     "audit": "pnpm audit --prod",
     "test": "pnpm test:security && pnpm test:site",
-    "test:site": "tsx --tsconfig tsconfig.test.json --test src/site/__tests__/*.test.ts"
+    "test:site": "tsx --tsconfig tsconfig.test.json --test src/site/__tests__/*.test.ts",
+    "topup:wp": "cross-env NODE_OPTIONS=--no-deprecation tsx --env-file-if-exists=.env src/scripts/wp-topup.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "3.1157.0",

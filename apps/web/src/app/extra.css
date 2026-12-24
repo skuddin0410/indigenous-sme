@@ -18,3 +18,40 @@
 .s-hit img{width:180px;aspect-ratio:3/2;object-fit:cover;border-radius:4px;flex:none}
 .s-hit h2{font-size:20px;line-height:1.3;margin:0 0 6px}.s-hit p{margin:0 0 6px;color:var(--muted)}
 @media(max-width:560px){.s-hit img{width:104px}.s-hit p{display:none}}
+/* Design check, December 2026 */
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+main{flex:1 0 auto;width:100%;min-width:0}
+.wrap.page-head{padding:48px 24px 8px}
+.ft-bottom.wrap{padding-left:0;padding-right:0;width:calc(100% - 48px);max-width:calc(var(--wrap) - 48px)}
+/* One left edge for an article: headline, text, tags. 700px of text is also the width of the magazine's pictures. */
+.article-head,.prose,.tags,.share{max-width:748px}
+.prose,.article-head h1,.card h3{overflow-wrap:break-word}
+
+.nl-full input{flex:none;width:100%}
+.s-hit>a{flex:none}.s-hit img{display:block}.s-hit>div{min-width:0;flex:1}
+.h-sh h2{min-width:0}.h-sh .more{flex:none}
+.h-ovt{background:linear-gradient(rgba(10,5,6,.1),rgba(10,5,6,.96) 52%)}
+.h-ov.big .h-ovt{background:linear-gradient(rgba(10,5,6,.05) 8%,rgba(10,5,6,.96) 58%)}
+.ad-label{color:var(--muted)}
+.team{display:flex;flex-wrap:wrap;justify-content:center;gap:32px 72px}
+.pod-row{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;align-items:center}
+.pod-row img{width:100%;height:auto;border-radius:4px}
+.pod-row h2{font-size:26px;line-height:1.2;margin:0 0 12px}.pod-row p{margin:0 0 22px}
+@media(max-width:640px){.pod-row{grid-template-columns:minmax(0,1fr);gap:20px}.pod-row img{max-width:340px}}
+body>.wrap,body>header,body>footer,body>nav{width:100%}
+/* Headline tiles: the whole picture on top (many carry a name or a headline), the words on black under it. */
+.h-hero .h-ov{background:#0a0506}
+.h-hero .h-ov img{height:auto;aspect-ratio:7/5;object-position:center top;transform-origin:center top}
+.h-hero .h-ovt{background:linear-gradient(transparent 28%,rgba(10,5,6,.96) 48%)}
+.h-hero .h-ov.big .h-ovt{background:linear-gradient(transparent 42%,rgba(10,5,6,.96) 62%)}
+/* Dots between author, date and reading time, never at the start of a line. */
+.h-meta{gap:4px 0;margin-left:-16px;clip-path:inset(0 0 0 16px)}
+.h-meta span{position:relative;padding:0 14px 0 16px}
+.h-meta span::before,.h-meta span+span::before{content:"";position:absolute;left:0;top:.75em;width:4px;height:4px;border-radius:50%;background:var(--gold);margin:0}
+@media(max-width:640px){.h-row.sm .h-meta span:first-child{display:inline}}
+/* A main picture that is too small for the wide column keeps to the width of the text, where it is sharp. */
+.article-hero.fit{max-width:748px}
+html[data-theme=dark] .btn-white{border:1px solid #5a4a4c}
+@media(max-width:960px){.h-hero .h-ov.big{min-height:min(620px,112vw)}}
+@media(min-width:641px) and (max-width:960px){.h-hgrid .h-ov{min-height:330px}}
+.h-pe .cl{overflow-wrap:anywhere;hyphens:auto}

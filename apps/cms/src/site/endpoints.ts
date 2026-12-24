@@ -12,6 +12,7 @@ import type { AboutData, Ad, AdvertiseData, Card, ChromeData, Episode, HomeData,
 import { lexicalToHtml } from '@indigenoussme/shared'
 import { getServerURL, getSiteURL } from '../utilities/revalidate'
 import { sanitizeHtml } from '../utilities/sanitizeHtml'
+import { htmlToText } from '../utilities/text'
 import { authorName, card, catLink, categoryOf, img, obj, postHref, rows, seoFor, str, type Doc } from './common'
 import { homePicks, type BoxKey } from './homePicks'
 import { optimizeArticleImages } from './postImages'
@@ -77,6 +78,12 @@ const handler =
 const ep = (name: string, fn: (req: PayloadRequest) => Promise<Response>): Endpoint => ({ path: `/site/${name}`, method: 'get', handler: handler(fn) })
 
 const linkOf = (l: Doc): Link => ({ label: str(l.label), href: str(l.href) })
+
+/** The first real paragraph, cut at a word: the Google description of a page nobody wrote one for. */
+const firstWords = (html: string) => {
+  const text = [...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)].map((m) => htmlToText(m[1])).find((t) => t.length > 60) || ''
+  return text.length > 158 ? `${text.slice(0, 157).replace(/\s+\S*$/, '').replace(/[,;:.\s]+$/, '')}…` : text
+}
 
 /** Body text as HTML: the editor content, or the original HTML of an imported article that is shown as it was. */
 async function bodyHtml(payload: Payload, d: Doc, base: string) {
@@ -300,9 +307,10 @@ export const siteEndpoints: Endpoint[] = [
     const d = slug ? await findOne(req.payload, 'pages', and(published, { slug: { equals: slug } }), 2) : null
     if (!d) return notFound('Page')
     const { base, site } = ctx()
+    const html = await bodyHtml(req.payload, d, base)
     const data: PageData = {
-      seo: seoFor({ title: str(d.title), description: str(d.intro), path: `/${slug}/`, site, meta: obj(d.meta), image: img(d.featuredImage, base, 'og')?.src }),
-      page: { slug, title: str(d.title), intro: str(d.intro), html: await bodyHtml(req.payload, d, base), provinceGuide: Boolean(d.provinceGuide) },
+      seo: seoFor({ title: str(d.title), description: str(d.intro) || firstWords(html), path: `/${slug}/`, site, meta: obj(d.meta), image: img(d.featuredImage, base, 'og')?.src }),
+      page: { slug, title: str(d.title), intro: str(d.intro), html, provinceGuide: Boolean(d.provinceGuide) },
     }
     return json(data)
   }),

@@ -14,7 +14,7 @@ Pictures are in its public Storage bucket `media`. How to publish: [TEAM-GUIDE.m
 
 ## What is in the CMS
 
-Articles (703), Media library (1,546), Podcast episodes, Pages (13 province guides, Privacy policy), Contributors, Business partners,
+Articles (706), Media library (2,434), Podcast episodes, Pages (13 province guides, Privacy policy), Contributors, Business partners,
 Categories, Tags, Authors, Redirects, Subscribers, Form messages, Users (Admin, Editor, Publisher, Author, Automation), Activity log.
 One-off pages: Homepage (boxes, ads, magazine edition), Menus, About us, Advertise, Other page headings, Site settings.
 
@@ -40,6 +40,13 @@ The database and the pictures are already loaded. Still needed:
 
 Newsletter: until the Mailchimp API key is set, the sign-up boxes post to Mailchimp's own form (as before) and a copy is kept in the CMS.
 With the key set, visitors stay on the site and the CMS passes the sign-up on.
+
+## Top up from WordPress
+
+Until the domain is switched, new articles may still be published on WordPress. To bring them over: push `main` to the branch
+`wp-sync` (a read-only job copies WordPress to the branch `wp-export`), then run
+`pnpm --filter @indigenoussme/cms topup:wp --from=<that copy>` with the CMS settings of the target. It adds new articles and files,
+updates articles that are newer on WordPress, and never deletes or duplicates. Last top-up: 24 December 2026.
 
 ## Run it on a computer
 

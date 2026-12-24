@@ -83,7 +83,7 @@ A “cookie” is a small piece of information that a website assigns to your de
 
 **a. ‘Session Cookies’** which are stored only temporarily during a browsing session in order to allow normal use of the system and are deleted from your device when the browser is closed;
 
-**b. ‘Persistent Cookies****‘** which are read-only by the Site, saved on your computer for a fixed period and are not deleted when the browser is closed. Such cookies are used where we need to know who you are for repeat visits, for example, to allow us to store your preferences for the next sign-in;
+**b. ‘Persistent Cookies**‘ which are read-only by the Site, saved on your computer for a fixed period and are not deleted when the browser is closed. Such cookies are used where we need to know who you are for repeat visits, for example, to allow us to store your preferences for the next sign-in;
 
 **c. ‘Third Party Cookies’** are set by other online services that run content on the page you are viewing, for example by third-party analytics companies who monitor and analyze our web access.
 

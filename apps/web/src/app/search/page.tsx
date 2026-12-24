@@ -16,7 +16,7 @@ export default async function Search({ searchParams }: { searchParams: Promise<{
   return (
     <>
       <PageBand title="Search" />
-      <Band top={24}>
+      <Band top={48}>
         <form className="s-form" action="/search/" role="search">
           <label className="visually-hidden" htmlFor="q">Search the magazine</label>
           <input id="q" type="search" name="q" defaultValue={q} placeholder="Search articles" autoFocus={!q} />

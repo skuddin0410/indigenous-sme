@@ -40,7 +40,7 @@ const KINDS: Record<FormKind, { title: string; env: string; fallback: string; la
   advertise: {
     title: 'Advertising request',
     env: 'FORMS_NOTIFY_ADVERTISE_TO',
-    fallback: 'info@canadiansme.ca',
+    fallback: 'info@indigenous-sme.ca',
     labels: () => ADVERTISE_LABELS,
     headline: (v) => oneLine(`${v.company || v.name || 'Someone'}${v.interest ? ' — ' + v.interest : ''}`),
   },

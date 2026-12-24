@@ -10,7 +10,7 @@ export default async function Subscribe() {
   return (
     <>
       <PageBand title={d.title} intro={d.intro} />
-      <Band top={16}>
+      <Band top={48}>
         <div className="box" style={{ maxWidth: 640 }}><Signup id="sub" full /></div>
       </Band>
     </>
