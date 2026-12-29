@@ -103,11 +103,11 @@ export const Homepage: GlobalConfig = {
               name: 'magazine',
               type: 'group',
               label: 'Current edition',
-              admin: { description: 'For a new issue, paste its Issuu or read.canadiansme.ca link below: the homepage shows its cover and opens it on the page. No link: the newest issue on read.canadiansme.ca.' },
+              admin: { description: 'The newest issue and the past issues come from read.canadiansme.ca by themselves. Only the text beside the cover is set here.' },
               fields: [
                 { name: 'title', type: 'text', label: 'Edition name', admin: { description: 'e.g. "November-December 2026 edition"' } },
                 { name: 'text', type: 'textarea' },
-                urlField('url', 'Link of the current issue, e.g. https://issuu.com/canadiansme/docs/...'),
+                { name: 'url', type: 'text', admin: { hidden: true } },
                 { name: 'cover', type: 'upload', relationTo: 'media', admin: { description: 'Optional: another cover than the one of the issue.' } },
               ],
             },

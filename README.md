@@ -39,7 +39,7 @@ The database and the pictures are already loaded. Still needed:
 4. **Domain**, once checked: point `indigenous-sme.ca` and `www` at the website app, set `SITE_URL=https://indigenous-sme.ca` and
    `SITE_NOINDEX=false`, redeploy, and submit `https://indigenous-sme.ca/sitemap.xml` in Search Console.
 
-Newsletter: until the Mailchimp API key is set, the sign-up boxes post to Mailchimp's own form (as before) and a copy is kept in the CMS.
+Newsletter: see "Newsletter and magazine" below.
 With the key set, visitors stay on the site and the CMS passes the sign-up on.
 
 ## Top up from WordPress
@@ -62,3 +62,11 @@ pnpm dev                                  # CMS :3000/admin · website :3001
 
 Checks: `pnpm typecheck`, `pnpm test`, and `node apps/cms/tests/smoke.mjs` against a CMS with an empty database.
 After changing a content type: `pnpm --filter @indigenoussme/cms migrate:create <name>`; the CMS deploy applies it.
+
+## Newsletter and magazine
+
+- Sign-ups are saved in the CMS (Audience › Subscribers) and passed on to Mailchimp. On the CMS app set `MAILCHIMP_API_KEY` (an API key of the
+  Mailchimp account) and `MAILCHIMP_AUDIENCE_ID=10be8ca269` (the existing audience "Indigenous-SME"), then redeploy. Until then sign-ups wait in the CMS;
+  the ones collected before are sent along with the next new sign-ups.
+- Magazine issues (homepage, `/magazine/`) come from read.canadiansme.ca by themselves. Articles show under an issue when they carry its tag,
+  for example "November-December 2026".

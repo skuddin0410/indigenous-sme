@@ -2,10 +2,11 @@ import type { ListKind } from '@indigenoussme/shared'
 import type { Metadata } from 'next'
 import { notFound, permanentRedirect, redirect } from 'next/navigation'
 
-import { getList, resolve } from '@/lib/cms'
+import { getList, getSimple, resolve } from '@/lib/cms'
 import { meta } from '@/lib/seo'
 
 import { Listing } from './parts'
+import { TopicPage } from './Topics'
 
 type Props = { params: Promise<{ path: string[] }> }
 
@@ -26,6 +27,10 @@ export function listPage(kind: Extract<ListKind, 'category' | 'tag' | 'author'>,
       const { slug, page, ok, first, full } = await read(props)
       if (first) permanentRedirect(`/${kind}/${slug}/`)
       const g = ok ? await getList(kind, slug, page) : null
+      if (g && kind === 'category') {
+        const { topics = [], total = 0 } = await getSimple('topics')
+        return <TopicPage g={g} topics={topics} total={total} title={g.title} intro={g.description} />
+      }
       if (g) return <Listing g={g} />
       const r = await resolve(full)
       if (r.type === 'redirect') (r.permanent ? permanentRedirect : redirect)(r.to)

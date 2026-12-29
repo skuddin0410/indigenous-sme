@@ -1,11 +1,10 @@
 import type { Card, HomeBox } from '@indigenoussme/shared'
 
-import { getChrome, getHome } from '@/lib/cms'
+import { getChrome, getHome, getIssueTags, getList } from '@/lib/cms'
 import { meta } from '@/lib/seo'
-import { currentIssue } from '@/lib/reader'
+import { allIssues, firstSentences } from '@/lib/reader'
 import { Icon } from '@/ui/icons'
 import { Signup } from '@/ui/parts'
-import { ReadIssue } from '@/ui/Reader'
 
 export const dynamic = 'force-dynamic'
 export const generateMetadata = async () => meta((await getHome()).seo, { plainTitle: true })
@@ -27,6 +26,18 @@ const Overlay = ({ p, big = false }: { p: Card; big?: boolean }) => (
     <div className="h-ovt">
       <Tag p={p} />
       <h3><Title p={p} /></h3>
+      <Meta p={p} author={big} />
+    </div>
+  </article>
+)
+/** Top stories: the whole picture, then the words under it. */
+const Top = ({ p, big = false }: { p: Card; big?: boolean }) => (
+  <article className={`h-tp${big ? ' big' : ''}`}>
+    <img src={src(p, big)} alt="" {...(big ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })} width={700} height={500} />
+    <div>
+      <Tag p={p} />
+      <h3><Title p={p} /></h3>
+      {big && p.excerpt ? <p>{p.excerpt}</p> : null}
       <Meta p={p} author={big} />
     </div>
   </article>
@@ -72,12 +83,14 @@ const Column = ({ b }: { b: HomeBox }) =>
 
 /** The homepage: the first version's src/index.njk, box for box. */
 export default async function Home() {
-  const [h, { site, provinces }] = await Promise.all([getHome(), getChrome()])
+  const [h, { site, provinces }, issues, tags] = await Promise.all([getHome(), getChrome(), allIssues(), getIssueTags().catch(() => ({}) as Record<string, number>)])
   const b = h.boxes
   const bw = b.womanOfMonth.posts[0]
   const [pod, ...pods] = h.podcasts
   const m = h.magazine
-  const issue = await currentIssue(m.url)
+  const [issue, ...past] = issues
+  const tag = issue.tags.find((t) => tags[t]) || ''
+  const printed = tag ? ((await getList('tag', tag, 1).catch(() => null))?.posts || []).filter((p) => p.img) : []
   const cover = m.cover?.src || issue.cover
   const follow = ([['fb', 'Facebook', site.social.facebook], ['li', 'LinkedIn', site.social.linkedin], ['ig', 'Instagram', site.social.instagram], ['x', 'X', site.social.x]] as const).filter((f) => f[2])
   return (
@@ -96,20 +109,23 @@ export default async function Home() {
           <h2>Celebrating <em>Indigenous</em> Entrepreneurs</h2>
           <p className="hx-s">Stories, insights, and opportunities to support Indigenous businesses across Canada.</p>
           <div className="hx-b">
-            <ReadIssue className="hx-1" href={issue.href} embed={issue.embed} title={issue.title}>Read latest issue <span aria-hidden="true">→</span></ReadIssue>
+            <a className="hx-1" href={issue.href}>Read latest issue <span aria-hidden="true">→</span></a>
             <a className="hx-2" href="/subscribe-now/">Subscribe free</a>
           </div>
         </div>
-        <ReadIssue className="hx-c" href={issue.href} embed={issue.embed} title={issue.title} label={`Read ${issue.title}`}>
+        <a className="hx-c" href={issue.href} aria-label={`Read the ${issue.name} issue`}>
           <img src={cover} alt="" width={800} height={1035} fetchPriority="high" />
-        </ReadIssue>
+        </a>
       </div>
     </section>
     <div className="home">
       {h.hero.length ? (
-        <section className="wrap h-hero">
-          <Overlay p={h.hero[0]} big />
-          <div className="h-hgrid">{h.hero.slice(1).map((p) => <Overlay key={p.id} p={p} />)}</div>
+        <section className="wrap">
+          <Head t="Top stories" url="/topics/" more="All stories" />
+          <div className="h-top">
+            <Top p={h.hero[0]} big />
+            {h.hero.slice(1, 5).map((p) => <Top key={p.id} p={p} />)}
+          </div>
         </section>
       ) : null}
 
@@ -170,6 +186,34 @@ export default async function Home() {
             <a href="/advertise-with-us/" className="h-adslot"><small>Advertisement</small><b>Your ad here</b><span>Advertise with us →</span></a>
           )}
         </aside>
+      </section>
+
+      <section className="h-mz" aria-labelledby="mz">
+        <div className="wrap">
+          <div className="h-sh dark"><h2 id="mz">The magazine</h2><a href="/magazine/" className="more">All {issues.length > 1 ? `${issues.length} issues` : 'issues'} →</a></div>
+          <div className="h-mz1">
+            <a href={issue.href} tabIndex={-1} aria-hidden="true"><img src={cover} alt="" loading="lazy" width={800} height={1035} /></a>
+            <div>
+              <span className="h-kick">Current issue</span>
+              <h3>{issue.name}</h3>
+              <p>{firstSentences(issue.text, 300) || m.text}</p>
+              <a className="btn btn-gold" href={issue.href}>Read the issue</a>
+            </div>
+            {printed.length ? (
+              <div className="h-mzs">
+                <h3>Stories from this issue</h3>
+                {printed.slice(0, 4).map((p) => <a key={p.id} href={p.href}><img src={src(p)} alt="" loading="lazy" width={700} height={500} /><span>{p.title}</span></a>)}
+                <a className="more" href={`/tag/${tag}/`}>All {tags[tag]} stories →</a>
+              </div>
+            ) : null}
+          </div>
+          {past.length ? (
+            <>
+              <h3 className="h-mzp">Past issues</h3>
+              <ul className="mg-grid">{past.slice(0, 7).map((i) => <li key={i.href}><a href={i.href}><img src={i.cover} alt="" loading="lazy" width={800} height={1035} /><b>{i.name}</b></a></li>)}</ul>
+            </>
+          ) : null}
+        </div>
       </section>
 
       {bw ? (
@@ -274,18 +318,6 @@ export default async function Home() {
       <section className="wrap">
         <Head t="Stories from every province and territory" url="/provinces/" more="All provinces" />
         <div className="h-chips big">{provinces.map((p) => <a key={p.href} href={p.href}>{p.label}</a>)}</div>
-      </section>
-
-      <section className="h-mag">
-        <div className="wrap h-magin">
-          <img src={cover} alt={`Cover of ${issue.title}`} loading="lazy" />
-          <div>
-            <span className="h-kick">The magazine</span>
-            <h2>Read the latest issue</h2>
-            <p>{m.text}</p>
-            <ReadIssue className="btn btn-gold" href={issue.href} embed={issue.embed} title={issue.title}>Read the issue</ReadIssue>
-          </div>
-        </div>
       </section>
 
       <section className="wrap">

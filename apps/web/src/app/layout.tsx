@@ -83,6 +83,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 </a>
               ))}
             </div>
+            <ThemeSwitch />
           </div>
         </div>
         <header className="site-header">
@@ -92,7 +93,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             </a>
             <Nav items={c.menu} />
             <div className="hdr-tools">
-              <ThemeSwitch />
+              <a className="btn hdr-adv" href="/advertise-with-us/">
+                Advertise
+              </a>
               <a className="btn hdr-sub" href="/subscribe-now/">
                 Subscribe
               </a>
@@ -117,6 +120,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             </div>
             <div>
               <h3>Magazine</h3>
+              <a href="/magazine/">All issues</a>
               <a href="/category/latest-news/">Latest news</a>
               <a href="/topics/">Topics</a>
               <a href="/podcast/">Podcast</a>

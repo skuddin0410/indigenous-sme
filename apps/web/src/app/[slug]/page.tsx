@@ -2,11 +2,13 @@ import type { PageData, PostData } from '@indigenoussme/shared'
 import type { Metadata } from 'next'
 import { notFound, permanentRedirect, redirect } from 'next/navigation'
 
-import { getChrome, getPage, getPost, resolve } from '@/lib/cms'
+import { getChrome, getList, getPage, getPost, resolve } from '@/lib/cms'
+import { guideParts } from '@/lib/guide'
 import { articleResources, guideResources } from '@/lib/resources'
 import { absolute, meta, SITE_URL } from '@/lib/seo'
 import { Aside } from '@/ui/Aside'
 import { Band, PageBand } from '@/ui/parts'
+import { Province } from '@/ui/Province'
 
 export const dynamic = 'force-dynamic'
 
@@ -100,6 +102,11 @@ async function Article({ d }: { d: PostData }) {
 async function Guide({ d }: { d: PageData }) {
   const { provinces } = await getChrome()
   const p = d.page
+  const g = p.provinceGuide ? guideParts(p.html) : null
+  if (g) {
+    const found = await getList('search', '', 1, p.title).catch(() => null)
+    return <Province page={p} g={g} provinces={provinces} support={guideResources(`/${p.slug}/`)} stories={found?.posts || []} />
+  }
   return (
     <>
       <PageBand title={p.title} intro={p.intro} kicker={p.provinceGuide ? <a className="kicker" href="/provinces/">Small business guide</a> : null} />

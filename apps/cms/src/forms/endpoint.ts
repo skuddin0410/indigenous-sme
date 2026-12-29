@@ -11,7 +11,7 @@
  *    recorded on the submission. An email failure never loses the submission either.
  */
 import { createHash, timingSafeEqual } from 'crypto'
-import type { Endpoint, PayloadRequest } from 'payload'
+import type { Endpoint, Payload, PayloadRequest } from 'payload'
 
 import { FORM_TYPES, type FormType } from '@indigenoussme/shared'
 import { clientIp } from '../collections/AuditLogs'
@@ -31,6 +31,23 @@ const safeEqual = (a: string, b: string) => {
 }
 const hashIp = (ip: string) => createHash('sha256').update(`${process.env.PAYLOAD_SECRET || ''}|${ip}`).digest('hex').slice(0, 32)
 const reply = (body: unknown, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
+
+/** Sign-ups from before Mailchimp was connected: pass a few of them on with each new one, until none are left. */
+async function sendWaiting(payload: Payload) {
+  const r = await payload.find({
+    collection: 'submissions',
+    where: { and: [{ type: { equals: 'newsletter' } }, { status: { equals: 'new' } }, { mailchimp: { equals: 'skipped (not configured)' } }, { 'consent.given': { equals: true } }] },
+    sort: 'createdAt',
+    limit: 5,
+    depth: 0,
+    overrideAccess: true,
+  }).catch(() => null)
+  for (const d of (r?.docs || []) as any[]) {
+    if (!d.email) continue
+    const mailchimp = await mailchimpUpsert(d.email, String(d.data?.first || ''), String(d.data?.last || ''), ['newsletter'])
+    await payload.update({ collection: 'submissions', id: d.id, data: { mailchimp } as any, overrideAccess: true, context: { disableRevalidate: true } }).catch(() => undefined)
+  }
+}
 
 export const formsEndpoint: Endpoint = {
   path: '/forms/:type',
@@ -128,6 +145,7 @@ export const formsEndpoint: Endpoint = {
       await payload
         .update({ collection: 'submissions', id: doc.id, data: { mailchimp: status } as any, overrideAccess: true, context: { disableRevalidate: true } })
         .catch(() => undefined)
+      if (status.startsWith('ok')) await sendWaiting(payload)
       // Newsletter sign-ups are also filed in the CMS (Audience › Subscribers).
       if (v.tags.includes('newsletter')) {
         await upsertSubscriber(payload, {

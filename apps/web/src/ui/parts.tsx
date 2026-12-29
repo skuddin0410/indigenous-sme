@@ -29,7 +29,7 @@ export const ArticleCard = ({ p }: { p: Card }) => (
 /** The newsletter form with the settings from the CMS. */
 export async function Signup({ id, full }: { id: string; full?: boolean }) {
   const { newsletter } = await getChrome()
-  return <Newsletter id={id} full={full} {...newsletter} />
+  return <Newsletter id={id} full={full} confirm={newsletter.confirm} />
 }
 
 /** Grey band with the page's heading. */
@@ -50,26 +50,9 @@ export const Band = ({ children, className = '', top, style, inner = '' }: { chi
   </section>
 )
 
-/** Category, tag and author pages. */
-export function Listing({ g }: { g: ListData }) {
+export function Pager({ g }: { g: ListData }) {
   const page = (n: number) => `${g.basePath}${n > 1 ? `page/${n}/` : ''}`
-  return (
-    <>
-      <div className="wrap page-head">
-        <span className="kicker">
-          {g.total} article{g.total === 1 ? '' : 's'}
-        </span>
-        <h1>{g.title}</h1>
-        {g.description ? <p>{g.description}</p> : null}
-      </div>
-      <Band top={24}>
-        <h2 className="visually-hidden">Articles</h2>
-        <div className="grid">
-          {g.posts.map((p) => (
-            <ArticleCard key={p.id} p={p} />
-          ))}
-        </div>
-        {g.totalPages > 1 ? (
+  return g.totalPages > 1 ? (
           <nav className="pager" aria-label="Pages">
             <span>
               {g.page > 1 ? (
@@ -89,7 +72,28 @@ export function Listing({ g }: { g: ListData }) {
               ) : null}
             </span>
           </nav>
-        ) : null}
+  ) : null
+}
+
+/** Tag and author pages. */
+export function Listing({ g }: { g: ListData }) {
+  return (
+    <>
+      <div className="wrap page-head">
+        <span className="kicker">
+          {g.total} article{g.total === 1 ? '' : 's'}
+        </span>
+        <h1>{g.title}</h1>
+        {g.description ? <p>{g.description}</p> : null}
+      </div>
+      <Band top={24}>
+        <h2 className="visually-hidden">Articles</h2>
+        <div className="grid">
+          {g.posts.map((p) => (
+            <ArticleCard key={p.id} p={p} />
+          ))}
+        </div>
+        <Pager g={g} />
       </Band>
     </>
   )

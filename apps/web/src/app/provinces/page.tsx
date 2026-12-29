@@ -1,4 +1,5 @@
 import { getChrome, getSimple } from '@/lib/cms'
+import { byRegion } from '@/lib/guide'
 import { meta } from '@/lib/seo'
 import { Band, PageBand } from '@/ui/parts'
 
@@ -10,7 +11,16 @@ export default async function Provinces() {
   return (
     <>
       <PageBand title={d.title} intro={d.intro} />
-      <Band top={48} inner="topics-grid">{provinces.map((p) => <a key={p.href} href={p.href}>{p.label}</a>)}</Band>
+      <Band top={40}>
+        <div className="pv-regions">
+          {byRegion(provinces).map((g) => (
+            <section key={g.name}>
+              <h2>{g.name}</h2>
+              <div>{g.items.map((p) => <a key={p.href} href={p.href}><b aria-hidden="true">{p.code}</b>{p.label}<span aria-hidden="true">→</span></a>)}</div>
+            </section>
+          ))}
+        </div>
+      </Band>
     </>
   )
 }
