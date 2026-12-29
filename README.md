@@ -62,3 +62,11 @@ pnpm dev                                  # CMS :3000/admin · website :3001
 
 Checks: `pnpm typecheck`, `pnpm test`, and `node apps/cms/tests/smoke.mjs` against a CMS with an empty database.
 After changing a content type: `pnpm --filter @indigenoussme/cms migrate:create <name>`; the CMS deploy applies it.
+
+## Newsletter and magazine
+
+- Sign-ups are saved in the CMS (Audience › Subscribers) and passed on to Mailchimp. On the CMS app set `MAILCHIMP_API_KEY` (an API key of the
+  Mailchimp account) and `MAILCHIMP_AUDIENCE_ID=10be8ca269` (the existing audience "Indigenous-SME"), then redeploy. Until then sign-ups wait in the CMS;
+  the ones collected before are sent along with the next new sign-ups.
+- Magazine issues (homepage, `/magazine/`) come from read.canadiansme.ca by themselves. Articles show under an issue when they carry its tag,
+  for example "November-December 2026".

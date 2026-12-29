@@ -17,7 +17,7 @@ export function Nav({ items }: { items: { label: string; href: string }[] }) {
   return (
     <nav className="nav" id="nav" aria-label="Main">
       {items.map((i) => (
-        <a key={i.href} href={i.href} aria-current={path === i.href ? 'page' : undefined}>
+        <a key={i.href} href={i.href} className={i.href === '/advertise-with-us/' ? 'nav-adv' : undefined} aria-current={path === i.href ? 'page' : undefined}>
           {i.label}
         </a>
       ))}

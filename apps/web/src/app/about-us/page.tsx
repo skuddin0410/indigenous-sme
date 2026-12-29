@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic'
 export const generateMetadata = async () => meta((await getAbout()).seo)
 
 export default async function About() {
-  const { hero, mission, team, goal, why, cta } = await getAbout()
+  const { hero, mission, team, goal, why, cta, contacts } = await getAbout()
   const gap = { margin: '10px 0 18px' }
   return (
     <>
@@ -55,6 +55,21 @@ export default async function About() {
           <div className="cards4">{why.items.map((i) => <div key={i.title} className="c"><h3>{i.title}</h3><p>{i.text}</p></div>)}</div>
         </div>
       </section>
+      {contacts.length ? (
+        <section className="band" id="email">
+          <div className="wrap">
+            <div className="sec-head"><h2>Email us</h2><a href="/contact-us/">Contact form →</a></div>
+            <ul className="mails">
+              {contacts.map((c) => (
+                <li key={c.email}>
+                  <b>{c.label || 'Contact'}</b>
+                  <a href={`mailto:${c.email}`}>{c.email}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
       <section className="band band-gold">
         <div className="wrap feature">
           <div><h2 style={{ color: '#000' }}>{cta.title}</h2><p>{cta.text}</p></div>

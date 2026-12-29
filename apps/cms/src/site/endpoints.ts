@@ -8,7 +8,7 @@
 import { sql } from '@payloadcms/db-postgres'
 import type { Endpoint, Payload, PayloadRequest, Where } from 'payload'
 
-import type { AboutData, Ad, AdvertiseData, Card, ChromeData, Episode, HomeData, Link, ListData, ListKind, PageData, PostData, Resolved, SimpleData, SimpleKey, SitemapEntry, Topic } from '@indigenoussme/shared'
+import type { AboutData, Ad, AdvertiseData, Card, ChromeData, Contact, Episode, HomeData, Link, ListData, ListKind, PageData, PostData, Resolved, SimpleData, SimpleKey, SitemapEntry, Topic } from '@indigenoussme/shared'
 import { lexicalToHtml } from '@indigenoussme/shared'
 import { getServerURL, getSiteURL } from '../utilities/revalidate'
 import { sanitizeHtml } from '../utilities/sanitizeHtml'
@@ -143,6 +143,14 @@ async function search(payload: Payload, q: string): Promise<number[]> {
   return r.rows.map((x) => Number(x.id))
 }
 
+/** "Advertising: ads@example.ca", or just the address, one per line. */
+const contacts = (v: unknown): Contact[] =>
+  str(v)
+    .split('\n')
+    .map((l) => /^(?:(.+?)\s*:\s*)?([^\s:]+@[^\s:]+)$/.exec(l.trim()))
+    .filter((m): m is RegExpExecArray => Boolean(m))
+    .map((m) => ({ label: m[1] || '', email: m[2] }))
+
 const BOXES: BoxKey[] = ['latest', 'popular', 'womanOfMonth', 'colA', 'colB', 'colC', 'interviews', 'women', 'culture', 'editors', 'more']
 
 export const siteEndpoints: Endpoint[] = [
@@ -178,7 +186,7 @@ export const siteEndpoints: Endpoint[] = [
       provinces: prov,
       trending: (recent.docs as Doc[]).slice(5, 10).map((d) => ({ label: str(d.title), href: postHref(d) })),
       headerAd: { ad: adOf(ha, base), title: str(ha.title), button: str(ha.button), link: str(ha.link) || '/advertise-with-us/' },
-      newsletter: { action: str(s.mailchimpAction), direct: Boolean(str(s.mailchimpAction)) && !(process.env.MAILCHIMP_API_KEY && process.env.MAILCHIMP_AUDIENCE_ID) },
+      newsletter: { confirm: Boolean(process.env.MAILCHIMP_API_KEY && process.env.MAILCHIMP_AUDIENCE_ID) },
     }
     return json(data)
   }),
@@ -300,7 +308,8 @@ export const siteEndpoints: Endpoint[] = [
       if (!a) return notFound('Author')
       where = { authors: { in: [a.id] } }
       head = { title: str(a.name), basePath: `/author/${slug}/`, description: str(a.bio) }
-    } else if (kind !== 'latest') return notFound('List')
+    } else if (kind === 'all') head = { title: 'Topics', basePath: '/topics/', description: '' }
+    else if (kind !== 'latest') return notFound('List')
     const r = await postsPage(p, where, kind === 'latest' ? 20 : PER_PAGE, page)
     if (!r.docs.length && kind !== 'latest') return notFound('Page')
     return json(out(head, r.docs as Doc[], r.totalDocs || 0, r.totalPages || 1, meta))
@@ -321,7 +330,7 @@ export const siteEndpoints: Endpoint[] = [
 
   ep('about', async (req) => {
     const { base, site } = ctx()
-    const g = await global(req.payload, 'about-page', 1)
+    const [g, settings] = await Promise.all([global(req.payload, 'about-page', 1), global(req.payload, 'site-settings', 0)])
     const [hero, mission, team, goal, why, cta] = ['hero', 'mission', 'team', 'goal', 'why', 'cta'].map((k) => obj(g[k]) || {})
     const data: AboutData = {
       seo: seoFor({ title: 'About Us', description: str(g.description), path: '/about-us/', site }),
@@ -331,6 +340,7 @@ export const siteEndpoints: Endpoint[] = [
       goal: { kicker: str(goal.kicker), title: str(goal.title), text: paras(goal.text), quote: str(goal.quote) },
       why: { title: str(why.title), items: items(why.items) },
       cta: { title: str(cta.title), text: str(cta.text) },
+      contacts: contacts(settings.emails),
     }
     return json(data)
   }),
@@ -368,12 +378,26 @@ export const siteEndpoints: Endpoint[] = [
       data.partners = (await all(p, 'partners', 'order')).map((c) => ({ name: str(c.name), kicker: str(c.kicker), text: str(c.text), logo: img(c.logo, base, 'card'), logoUrl: str(c.logoUrl), url: str(c.url) }))
       data.box = { title: str(t.boxTitle), text: str(t.boxText), button: str(t.boxButton) }
     }
-    if (key === 'topics') data.topics = await topicList(p)
+    if (key === 'topics') {
+      const [topics, n] = await Promise.all([topicList(p), p.count({ collection: 'posts', where: published, ...PUBLIC })])
+      data.topics = topics
+      data.total = n.totalDocs
+    }
     if (key === 'contact') {
       const s = await global(p, 'site-settings', 0)
-      data.contact = { formUrl: str(s.contactFormUrl), company: str(s.company), address: str(s.address), phones: lines(s.phones), emails: lines(s.emails) }
+      data.contact = { formUrl: str(s.contactFormUrl), company: str(s.company), address: str(s.address), phones: lines(s.phones), emails: contacts(s.emails) }
     }
     return json(data)
+  }),
+
+  /** Tags named after a magazine issue ("November-December 2026"), with their number of articles. */
+  ep('issue-tags', async (req) => {
+    const db = (req.payload.db as unknown as { drizzle: { execute: (q: unknown) => Promise<{ rows: Record<string, unknown>[] }> } }).drizzle
+    const r = await db.execute(sql`
+      select t.slug, count(distinct p.id)::int as n
+      from tags t join posts_rels r on r.tags_id = t.id and r.path = 'tags' join posts p on p.id = r.parent_id
+      where p._status = 'published' and t.slug ~ '^[a-z-]+-20[0-9][0-9]$' group by t.slug`)
+    return json(Object.fromEntries(r.rows.map((x) => [String(x.slug), Number(x.n)])))
   }),
 
   /** What lives at an address: an article or page (?slug=), else a redirect (?path=). */
@@ -414,7 +438,7 @@ export const siteEndpoints: Endpoint[] = [
   ep('sitemap', async (req) => {
     const p = req.payload
     const { site } = ctx()
-    const out: SitemapEntry[] = ['/', '/about-us/', '/advertise-with-us/', '/business-partners/', '/contact-us/', '/contributors/', '/podcast/', '/provinces/', '/subscribe-now/', '/topics/'].map((x) => ({ loc: `${site}${x}` }))
+    const out: SitemapEntry[] = ['/', '/about-us/', '/advertise-with-us/', '/business-partners/', '/contact-us/', '/contributors/', '/magazine/', '/podcast/', '/provinces/', '/subscribe-now/', '/topics/'].map((x) => ({ loc: `${site}${x}` }))
     const [posts, pages, tags, topics] = await Promise.all([
       p.find({ collection: 'posts', where: published, limit: 20000, depth: 0, pagination: false, select: { slug: true, contentUpdatedAt: true, publishedAt: true, meta: true, tags: true }, sort: '-publishedAt', ...PUBLIC }),
       p.find({ collection: 'pages', where: published, limit: 500, depth: 0, pagination: false, select: { slug: true, updatedAt: true, meta: true }, sort: 'slug', ...PUBLIC }),

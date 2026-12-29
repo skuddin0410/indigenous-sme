@@ -21,7 +21,7 @@ const BC: Resource = { title: 'Indigenous business resources in B.C.', by: 'Gove
 const LOCAL: Record<string, Resource> = { '/alberta/': PRAIRIES, '/saskatchewan/': PRAIRIES, '/manitoba/': PRAIRIES, '/british-columbia/': BC }
 
 /** For a province guide: the local page if there is one, then support open across Canada. */
-export const guideResources = (href: string): Resource[] => [...(LOCAL[href] ? [LOCAL[href]] : []), FINANCE, AEP, TOOLS, DIRECTORY]
+export const guideResources = (href: string): Resource[] => [...(LOCAL[href] ? [LOCAL[href]] : [BDC]), FINANCE, AEP, TOOLS, GRANTS, DIRECTORY]
 
 /** For an article: chosen by its subject, and the guide of a province named in its headline or most often in its text. */
 export function articleResources(a: { title: string; html: string; cats: Cat[]; tags: Cat[] }, provinces: Link[]): { guide: Link | null; items: Resource[] } {

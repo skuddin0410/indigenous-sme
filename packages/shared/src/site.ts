@@ -48,8 +48,8 @@ export type ChromeData = {
   provinces: Link[]
   /** Stories 6-10, scrolling in the top bar. */ trending: Link[]
   headerAd: { ad: Ad | null; title: string; button: string; link: string }
-  /** Mailchimp sign-up form address; direct = the browser posts there itself (no API key on the CMS yet). */
-  newsletter: { action: string; direct: boolean }
+  /** confirm: the CMS passes sign-ups on to Mailchimp, which emails new people to confirm. */
+  newsletter: { confirm: boolean }
 }
 
 export type HomeBox = { title: string; href: string; posts: Card[] }
@@ -86,7 +86,7 @@ export type PostData = {
   relatedMixed?: boolean
 }
 
-export type ListKind = 'category' | 'tag' | 'author' | 'search' | 'latest'
+export type ListKind = 'category' | 'tag' | 'author' | 'search' | 'latest' | 'all'
 export type ListData = {
   seo: Seo
   kind: ListKind
@@ -110,7 +110,10 @@ export type AboutData = {
   goal: { kicker: string; title: string; text: string[]; quote: string }
   why: { title: string; items: Item[] }
   cta: { title: string; text: string }
+  contacts: Contact[]
 }
+/** An address from Site settings; label is what is written before it ("Advertising: name@…"). */
+export type Contact = { label: string; email: string }
 export type AdvertiseData = {
   seo: Seo
   hero: { kicker: string; title: string; text: string[] }
@@ -132,7 +135,8 @@ export type SimpleData = {
   partners?: { name: string; kicker: string; text: string; logo: Img | null; logoUrl: string; url: string }[]
   box?: { title: string; text: string; button: string }
   topics?: Topic[]
-  contact?: { formUrl: string; company: string; address: string; phones: string[]; emails: string[] }
+  /** Topics: all published articles. */ total?: number
+  contact?: { formUrl: string; company: string; address: string; phones: string[]; emails: Contact[] }
 }
 
 export type SitemapEntry = { loc: string; lastmod?: string }

@@ -53,5 +53,7 @@ export const getAbout = cache(() => site<AboutData>('about'))
 export const getAdvertise = cache(() => site<AdvertiseData>('advertise'))
 export const getSimple = cache((key: SimpleKey) => site<SimpleData>('simple', { key }))
 export const resolve = cache((path: string) => site<Resolved>('resolve', { slug: path.replace(/^\/|\/$/g, '').includes('/') ? '' : path.replace(/\//g, ''), path }))
+/** Article tags with the name of a magazine issue (november-december-2026) and how many articles carry them. */
+export const getIssueTags = cache(() => site<Record<string, number>>('issue-tags'))
 export const getFile = (path: string) => maybe(site<{ url: string }>('file', { path }))
 export const getSitemap = () => site<{ entries: SitemapEntry[] }>('sitemap')

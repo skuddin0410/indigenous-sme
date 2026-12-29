@@ -40,7 +40,7 @@ export const SiteSettings: GlobalConfig = {
             { name: 'company', type: 'text' },
             { name: 'address', type: 'textarea' },
             { name: 'phones', type: 'textarea', admin: { description: 'One per line.' } },
-            { name: 'emails', type: 'textarea', admin: { description: 'One per line.' } },
+            { name: 'emails', type: 'textarea', admin: { description: 'One per line, with what it is for in front: "Advertising: name@indigenous-sme.ca". Shown on Contact and About Us.' } },
             urlField('contactFormUrl', 'The form shown on the Contact page (Fillout or CSME Forms link).'),
             urlField('mediaKitUrl', 'The "Get the media kit" buttons.'),
           ],
@@ -48,7 +48,7 @@ export const SiteSettings: GlobalConfig = {
         {
           label: 'Newsletter & tracking',
           fields: [
-            urlField('mailchimpAction', 'Mailchimp sign-up address (from Mailchimp › Embedded form). Used until the Mailchimp API key is set on the server.'),
+            { name: 'mailchimpAction', type: 'text', admin: { hidden: true } } /* not used any more: sign-ups go through the Mailchimp API */,
             { name: 'googleAnalyticsId', type: 'text', admin: { description: 'Starts with G-. Empty: no tracking.' }, validate: (v: unknown) => (!v || (typeof v === 'string' && /^(G|GT|AW)-[A-Z0-9]+$/i.test(v)) ? true : 'Looks like G-XXXXXXXXXX') },
           ],
         },
