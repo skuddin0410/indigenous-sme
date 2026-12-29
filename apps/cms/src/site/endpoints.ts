@@ -186,7 +186,8 @@ export const siteEndpoints: Endpoint[] = [
       provinces: prov,
       trending: (recent.docs as Doc[]).slice(5, 10).map((d) => ({ label: str(d.title), href: postHref(d) })),
       headerAd: { ad: adOf(ha, base), title: str(ha.title), button: str(ha.button), link: str(ha.link) || '/advertise-with-us/' },
-      newsletter: { confirm: Boolean(process.env.MAILCHIMP_API_KEY && process.env.MAILCHIMP_AUDIENCE_ID) },
+      // action and direct: only for a website build from before 30 Dec 2026.
+      newsletter: { confirm: Boolean(process.env.MAILCHIMP_API_KEY && process.env.MAILCHIMP_AUDIENCE_ID), action: '', direct: false },
     }
     return json(data)
   }),
@@ -385,7 +386,7 @@ export const siteEndpoints: Endpoint[] = [
     }
     if (key === 'contact') {
       const s = await global(p, 'site-settings', 0)
-      data.contact = { formUrl: str(s.contactFormUrl), company: str(s.company), address: str(s.address), phones: lines(s.phones), emails: contacts(s.emails) }
+      data.contact = { formUrl: str(s.contactFormUrl), company: str(s.company), address: str(s.address), phones: lines(s.phones), emails: contacts(s.emails).map((c) => c.email), contacts: contacts(s.emails) }
     }
     return json(data)
   }),

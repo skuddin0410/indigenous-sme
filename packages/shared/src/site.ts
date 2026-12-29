@@ -49,7 +49,7 @@ export type ChromeData = {
   /** Stories 6-10, scrolling in the top bar. */ trending: Link[]
   headerAd: { ad: Ad | null; title: string; button: string; link: string }
   /** confirm: the CMS passes sign-ups on to Mailchimp, which emails new people to confirm. */
-  newsletter: { confirm: boolean }
+  newsletter: { confirm: boolean; action?: string; direct?: boolean }
 }
 
 export type HomeBox = { title: string; href: string; posts: Card[] }
@@ -136,7 +136,7 @@ export type SimpleData = {
   box?: { title: string; text: string; button: string }
   topics?: Topic[]
   /** Topics: all published articles. */ total?: number
-  contact?: { formUrl: string; company: string; address: string; phones: string[]; emails: Contact[] }
+  contact?: { formUrl: string; company: string; address: string; phones: string[]; emails: string[]; contacts: Contact[] }
 }
 
 export type SitemapEntry = { loc: string; lastmod?: string }

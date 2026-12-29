@@ -25,7 +25,7 @@ export default async function Contact() {
             <h2>{c.company}</h2>
             <p>{c.address}</p>
             <p><b>Phone</b><br />{c.phones.map((x) => <span key={x}><a href={`tel:${x.replace(/ /g, '')}`}>{x}</a><br /></span>)}</p>
-            <p><b>Email</b><br />{c.emails.map((x) => <span key={x.email}>{x.label ? <>{x.label}<br /></> : null}<a href={`mailto:${x.email}`}>{x.email}</a><br /></span>)}</p>
+            <p><b>Email</b><br />{(c.contacts || c.emails.map((email) => ({ label: '', email }))).map((x) => <span key={x.email}>{x.label ? <>{x.label}<br /></> : null}<a href={`mailto:${x.email}`}>{x.email}</a><br /></span>)}</p>
             <p><b>Advertising</b><br /><a href="/advertise-with-us/" style={maroon}>See advertising options</a></p>
           </div>
         </aside>

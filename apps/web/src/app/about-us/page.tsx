@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic'
 export const generateMetadata = async () => meta((await getAbout()).seo)
 
 export default async function About() {
-  const { hero, mission, team, goal, why, cta, contacts } = await getAbout()
+  const { hero, mission, team, goal, why, cta, contacts = [] } = await getAbout()
   const gap = { margin: '10px 0 18px' }
   return (
     <>

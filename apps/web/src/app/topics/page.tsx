@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic'
 export const generateMetadata = async () => meta((await getSimple('topics')).seo)
 
 export default async function Topics() {
-  const [d, g] = await Promise.all([getSimple('topics'), getList('all', '', 1)])
+  const [d, g] = await Promise.all([getSimple('topics'), getList('all', '', 1).then((g) => g || getList('latest', '', 1))])
   if (!g) notFound()
   return <TopicPage g={g} topics={d.topics || []} total={g.total} title={d.title} intro={d.intro} />
 }

@@ -39,7 +39,7 @@ The database and the pictures are already loaded. Still needed:
 4. **Domain**, once checked: point `indigenous-sme.ca` and `www` at the website app, set `SITE_URL=https://indigenous-sme.ca` and
    `SITE_NOINDEX=false`, redeploy, and submit `https://indigenous-sme.ca/sitemap.xml` in Search Console.
 
-Newsletter: until the Mailchimp API key is set, the sign-up boxes post to Mailchimp's own form (as before) and a copy is kept in the CMS.
+Newsletter: see "Newsletter and magazine" below.
 With the key set, visitors stay on the site and the CMS passes the sign-up on.
 
 ## Top up from WordPress
