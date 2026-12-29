@@ -1,7 +1,7 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { Icon } from './icons'
 
@@ -12,15 +12,55 @@ export function Today() {
   return <span className="today">{d}</span>
 }
 
-export function Nav({ items }: { items: { label: string; href: string }[] }) {
+type Item = { label: string; href: string }
+/** Sub-menu, as on CanadianSME.ca: Provinces from the CMS menu moves in here, beside Magazine. */
+const RESOURCES: Item[] = [{ label: 'Magazine', href: '/magazine/' }, { label: 'Provinces and territories', href: '/provinces/' }]
+
+export function Nav({ items }: { items: Item[] }) {
   const path = usePathname()
+  const [open, set] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const out = (e: Event) => !box.current?.contains(e.target as Node) && set(false)
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      set(false)
+      box.current?.querySelector('button')?.focus()
+    }
+    document.addEventListener('pointerdown', out)
+    document.addEventListener('focusin', out)
+    document.addEventListener('keydown', esc)
+    return () => {
+      document.removeEventListener('pointerdown', out)
+      document.removeEventListener('focusin', out)
+      document.removeEventListener('keydown', esc)
+    }
+  }, [open])
+  const at = Math.max(0, items.findIndex((i) => i.href === '/provinces/'))
+  const rest = items.filter((i) => !RESOURCES.some((r) => r.href === i.href))
+  const link = (i: Item) => (
+    <a key={i.href} href={i.href} className={i.href === '/advertise-with-us/' ? 'nav-adv' : undefined} aria-current={path === i.href ? 'page' : undefined}>
+      {i.label}
+    </a>
+  )
   return (
     <nav className="nav" id="nav" aria-label="Main">
-      {items.map((i) => (
-        <a key={i.href} href={i.href} className={i.href === '/advertise-with-us/' ? 'nav-adv' : undefined} aria-current={path === i.href ? 'page' : undefined}>
-          {i.label}
-        </a>
-      ))}
+      {rest.slice(0, at).map(link)}
+      <div
+        className="nav-sub"
+        ref={box}
+        onPointerEnter={(e) => e.pointerType === 'mouse' && set(true)}
+        onPointerLeave={(e) => e.pointerType === 'mouse' && set(false)}
+      >
+        <button type="button" aria-expanded={open} aria-controls="nav-res" className={RESOURCES.some((r) => r.href === path) ? 'on' : undefined} onClick={(e) => set(e.detail === 0 ? !open : true)}>
+          Resources <span aria-hidden="true">▾</span>
+        </button>
+        <div id="nav-res" className={open ? 'nav-dd open' : 'nav-dd'}>
+          {RESOURCES.map(link)}
+        </div>
+      </div>
+      {rest.slice(at).map(link)}
     </nav>
   )
 }
