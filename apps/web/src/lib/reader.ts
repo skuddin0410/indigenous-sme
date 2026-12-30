@@ -23,10 +23,14 @@ function nameOf(title: string, date: string) {
 }
 
 type Row = { slug: string; title: string; issue_date: string | null; cover_url: string | null; page_count: number | null; description: string | null }
+/** Corrected covers. Nov–Dec 2026 went out with the words of the issue before it; its cover story is Tobi Mitchell's (page 7). */
+const COVERS: Record<string, string> = {
+  'indigenous-sme-indigenous-sme-business-magazine-nov-dec-2026-289a': '/assets/hero/cover-nov-dec-2026.webp',
+}
 const issueOf = (r: Row): Issue => ({
   ...nameOf(r.title, r.issue_date || ''),
   date: r.issue_date || '',
-  cover: r.cover_url || '/assets/share-default.jpg',
+  cover: COVERS[r.slug] || r.cover_url || '/assets/share-default.jpg',
   href: `https://read.canadiansme.ca/read?issue=${encodeURIComponent(r.slug)}`,
   pages: r.page_count || 0,
   text: (r.description || '').replace(/\s+/g, ' ').trim(),

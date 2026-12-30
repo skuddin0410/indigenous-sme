@@ -12,6 +12,7 @@ import '@fontsource/red-hat-display/latin-800.css'
 import './site.css'
 import './home.css'
 import './extra.css'
+import './hero.css'
 
 import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
