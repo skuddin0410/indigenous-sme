@@ -5,6 +5,8 @@ import { meta } from '@/lib/seo'
 import { allIssues, firstSentences } from '@/lib/reader'
 import { Icon } from '@/ui/icons'
 import { Signup } from '@/ui/parts'
+import { heroSlides } from '@/lib/heroSlides'
+import { Hero } from '@/ui/Hero'
 
 export const dynamic = 'force-dynamic'
 export const generateMetadata = async () => meta((await getHome()).seo, { plainTitle: true })
@@ -96,28 +98,7 @@ export default async function Home() {
   return (
     <>
     <h1 className="visually-hidden">{site.title}</h1>
-    {/* The same opening as CanadianSME.ca's Indigenous slide. The issue: CMS › Homepage › Magazine edition. */}
-    <section className="hx" aria-label="Latest magazine issue">
-      <picture className="hx-bg">
-        <source media="(max-width:860px)" srcSet="/assets/hero/indigenous-960.webp" />
-        <img src="/assets/hero/indigenous.webp" alt="" width={1774} height={887} fetchPriority="high" />
-      </picture>
-      <div className="wrap hx-in">
-        <div className="hx-t">
-          <img className="hx-logo" src="/assets/logo-light.png" alt="Indigenous-SME" width={900} height={150} />
-          <p className="hx-k">People <i /> Business <i /> Opportunity</p>
-          <h2>Celebrating <em>Indigenous</em> Entrepreneurs</h2>
-          <p className="hx-s">Stories, insights, and opportunities to support Indigenous businesses across Canada.</p>
-          <div className="hx-b">
-            <a className="hx-1" href={issue.href}>Read latest issue <span aria-hidden="true">→</span></a>
-            <a className="hx-2" href="/subscribe-now/">Subscribe free</a>
-          </div>
-        </div>
-        <a className="hx-c" href={issue.href} aria-label={`Read the ${issue.name} issue`}>
-          <img src={cover} alt="" width={800} height={1035} fetchPriority="high" />
-        </a>
-      </div>
-    </section>
+    <Hero slides={heroSlides(issue, cover)} />
     <div className="home">
       {h.hero.length ? (
         <section className="wrap">
