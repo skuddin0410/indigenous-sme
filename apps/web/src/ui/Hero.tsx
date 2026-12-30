@@ -76,7 +76,6 @@ export function Hero({ slides }: { slides: Slide[] }) {
               ) : null}
               <div className="wrap hs-in">
                 <div className="hs-t">
-                  {s.look === 'ups' ? <img className="hs-logo" src="/assets/hero/canadiansme-logo.webp" alt="CanadianSME Small Business Magazine" width={780} height={136} loading="lazy" /> : null}
                   {s.over ? (
                     <p className="hs-k">
                       {s.over.map((o) => (
