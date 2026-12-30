@@ -25,7 +25,7 @@ function nameOf(title: string, date: string) {
 type Row = { slug: string; title: string; issue_date: string | null; cover_url: string | null; page_count: number | null; description: string | null }
 /** Corrected covers. Nov–Dec 2026 went out with the words of the issue before it; its cover story is Tobi Mitchell's (page 7). */
 const COVERS: Record<string, string> = {
-  'indigenous-sme-indigenous-sme-business-magazine-nov-dec-2026-289a': '/assets/hero/cover-nov-dec-2026.webp',
+  'indigenous-sme-indigenous-sme-business-magazine-nov-dec-2026-289a': '/assets/hero/cover-nov-dec-2026-tobi-mitchell.webp',
 }
 const issueOf = (r: Row): Issue => ({
   ...nameOf(r.title, r.issue_date || ''),
@@ -37,7 +37,7 @@ const issueOf = (r: Row): Issue => ({
 })
 /** Shown when the reading site does not answer. */
 const KNOWN: Issue[] = [
-  issueOf({ slug: 'indigenous-sme-indigenous-sme-business-magazine-nov-dec-2026-289a', title: 'Nov - Dec 2026', issue_date: '2026-11-27', cover_url: '/assets/hero/cover-nov-dec-2026.webp', page_count: 79, description: '' }),
+  issueOf({ slug: 'indigenous-sme-indigenous-sme-business-magazine-nov-dec-2026-289a', title: 'Nov - Dec 2026', issue_date: '2026-11-27', cover_url: '/assets/hero/cover-nov-dec-2026-tobi-mitchell.webp', page_count: 79, description: '' }),
 ]
 
 let kept: { at: number; issues: Issue[] } | null = null
