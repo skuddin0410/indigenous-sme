@@ -22,19 +22,9 @@ const Meta = ({ p, author = true }: { p: Card; author?: boolean }) => (
 const Title = ({ p }: { p: Card }) => <a href={p.href} title={p.title}>{p.title}</a>
 const src = (p: Card, big = false) => (big ? p.big?.src : p.img?.src) || '/assets/share-default.jpg'
 
-const Overlay = ({ p, big = false }: { p: Card; big?: boolean }) => (
-  <article className={`h-ov${big ? ' big' : ''}`}>
-    <img src={src(p, big)} alt="" {...(big ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })} />
-    <div className="h-ovt">
-      <Tag p={p} />
-      <h3><Title p={p} /></h3>
-      <Meta p={p} author={big} />
-    </div>
-  </article>
-)
 /** Top stories: the whole picture, then the words under it. */
 const Top = ({ p, big = false }: { p: Card; big?: boolean }) => (
-  <article className={`h-tp${big ? ' big' : ''}`}>
+  <article className={`h-tp${big ? ' big' : ''}${news(p)}`}>
     <img src={src(p, big)} alt="" {...(big ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })} width={700} height={500} />
     <div>
       <Tag p={p} />
@@ -44,8 +34,10 @@ const Top = ({ p, big = false }: { p: Card; big?: boolean }) => (
     </div>
   </article>
 )
+/** News releases have a drawn title card that is wider than our frame: shown whole, on the colours of its own edges. */
+const news = (p: Card) => (p.mainCat?.name === 'Latest News' ? ' nw' : '')
 const Photo = ({ p }: { p: Card }) => (
-  <a href={p.href} className="ph" tabIndex={-1} aria-hidden="true">
+  <a href={p.href} className={`ph${news(p)}`} tabIndex={-1} aria-hidden="true">
     <img src={src(p)} alt="" loading="lazy" width={700} height={500} />
   </a>
 )
@@ -90,6 +82,8 @@ export default async function Home() {
   const bw = b.womanOfMonth.posts[0]
   const [pod, ...pods] = h.podcasts
   const m = h.magazine
+  // The large story: the newest with a real photo. News releases come with a drawn title card, so they stay small.
+  const lead = h.hero.find((p) => p.mainCat?.name !== 'Latest News') || h.hero[0]
   const [issue, ...past] = issues
   const tag = issue.tags.find((t) => tags[t]) || ''
   const printed = tag ? ((await getList('tag', tag, 1).catch(() => null))?.posts || []).filter((p) => p.img) : []
@@ -104,8 +98,8 @@ export default async function Home() {
         <section className="wrap">
           <Head t="Top stories" url="/topics/" more="All stories" />
           <div className="h-top">
-            <Top p={h.hero[0]} big />
-            {h.hero.slice(1, 5).map((p) => <Top key={p.id} p={p} />)}
+            <Top p={lead} big />
+            {h.hero.filter((p) => p !== lead).slice(0, 4).map((p) => <Top key={p.id} p={p} />)}
           </div>
         </section>
       ) : null}
@@ -260,7 +254,7 @@ export default async function Home() {
           <div className="h-g2">{b.women.posts.slice(0, 2).map((p) => <CardBox key={p.id} p={p} ex />)}</div>
           <div className="h-list two">{b.women.posts.slice(2).map((p) => <Row key={p.id} p={p} small />)}</div>
           <Head t={b.culture.title} url={b.culture.href} />
-          <div className="h-mos">{b.culture.posts.map((p) => <Overlay key={p.id} p={p} />)}</div>
+          <div className="h-g3">{b.culture.posts.map((p) => <CardBox key={p.id} p={p} />)}</div>
         </div>
         <aside className="h-side">
           <div className="h-nlbox">
@@ -271,10 +265,6 @@ export default async function Home() {
           <div>
             <Head t={b.editors.title} />
             <div className="h-list">{b.editors.posts.map((p) => <Row key={p.id} p={p} small />)}</div>
-          </div>
-          <div>
-            <Head t="Popular topics" url="/topics/" more="All" />
-            <div className="h-chips">{h.topics.slice(0, 10).map((t) => <a key={t.href} href={t.href}>{t.name}</a>)}</div>
           </div>
         </aside>
       </section>

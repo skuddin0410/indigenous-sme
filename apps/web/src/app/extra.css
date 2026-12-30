@@ -29,8 +29,6 @@ main{flex:1 0 auto;width:100%;min-width:0}
 .nl-full input{flex:none;width:100%}
 .s-hit>a{flex:none}.s-hit img{display:block}.s-hit>div{min-width:0;flex:1}
 .h-sh h2{min-width:0}.h-sh .more{flex:none}
-.h-ovt{background:linear-gradient(rgba(10,5,6,.1),rgba(10,5,6,.96) 52%)}
-.h-ov.big .h-ovt{background:linear-gradient(rgba(10,5,6,.05) 8%,rgba(10,5,6,.96) 58%)}
 .ad-label{color:var(--muted)}
 .team{display:flex;flex-wrap:wrap;justify-content:center;gap:32px 72px}
 .pod-row{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;align-items:center}
@@ -39,10 +37,6 @@ main{flex:1 0 auto;width:100%;min-width:0}
 @media(max-width:640px){.pod-row{grid-template-columns:minmax(0,1fr);gap:20px}.pod-row img{max-width:340px}}
 body>.wrap,body>header,body>footer,body>nav{width:100%}
 /* Headline tiles: the whole picture on top (many carry a name or a headline), the words on black under it. */
-.h-hero .h-ov{background:#0a0506}
-.h-hero .h-ov img{height:auto;aspect-ratio:7/5;object-position:center top;transform-origin:center top}
-.h-hero .h-ovt{background:linear-gradient(transparent 28%,#0a0506 48%)}
-.h-hero .h-ov.big .h-ovt{background:linear-gradient(transparent 42%,#0a0506 62%)}
 /* Dots between author, date and reading time, never at the start of a line. */
 .h-meta{gap:4px 0;margin-left:-16px;clip-path:inset(0 0 0 16px)}
 .h-meta span{position:relative;padding:0 14px 0 16px}
@@ -51,8 +45,6 @@ body>.wrap,body>header,body>footer,body>nav{width:100%}
 /* A main picture that is too small for the wide column keeps to the width of the text, where it is sharp. */
 .article-hero.fit{max-width:748px}
 html[data-theme=dark] .btn-white{border:1px solid #5a4a4c}
-@media(max-width:960px){.h-hero .h-ov.big{min-height:min(620px,112vw)}}
-@media(min-width:641px) and (max-width:960px){.h-hgrid .h-ov{min-height:330px}}
 .h-pe .cl{overflow-wrap:anywhere;hyphens:auto}
 /* Articles start at the same left edge as the logo and the menu bar, on every screen width. */
 article>.article-head,article>.article-hero,article>.prose,article>.tags,article>.share{margin-left:max(0px,calc((100% - var(--wrap))/2));margin-right:auto}
@@ -100,8 +92,7 @@ article>.article-head,article>.article-hero,article>.prose,article>.tags,article
 .pod-row img{aspect-ratio:auto}
 .tsoc{position:relative;z-index:1}
 .card .kicker{padding:4px 0;margin:-4px 0}
-.h-tag{padding-top:6px;padding-bottom:6px}.h-tc .h-tag{padding:5px 0;margin:-5px 0 1px}.h-hgrid .h-tag{font-size:12px}
-.h-ov .h-tag{line-height:14px}
+.h-tag{padding-top:6px;padding-bottom:6px}.h-tc .h-tag{padding:5px 0;margin:-5px 0 1px}
 .social a,.contrib .links a{display:inline-block;min-width:24px;min-height:24px}.ft-bottom a{padding:2px 0;min-height:24px}
 .site-header .logo{padding:6px 0}
 .meta a,.page-head p a{text-decoration:underline;text-underline-offset:2px}
@@ -227,3 +218,56 @@ article>.article-head,article>.article-hero,article>.prose,article>.tags,article
 @media(min-width:861px){.nav{overflow:visible}.nav-sub{position:relative}.nav-dd{display:none;position:absolute;left:0;top:100%;min-width:260px;padding:8px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:0 0 6px 6px;box-shadow:0 18px 40px rgba(0,0,0,.28);z-index:30}.nav-dd.open{display:block}
 .nav .nav-dd a{padding:12px 14px;color:var(--ink);border-radius:4px}.nav .nav-dd a:hover{background:var(--soft);color:var(--maroon-t)}.nav .nav-dd a[aria-current=page]{background:var(--maroon);color:#fff;box-shadow:none}}
 @media(max-width:860px){.nav-sub,.nav-dd{display:contents}.nav-sub button{display:none}}
+
+/* Homepage cards, 30 December 2026 */
+/* Pictures of stories are shown whole: they often have a name or a title in them */
+.h-tp img,.h-card .ph img,.h-row:not(.sm) .ph img{aspect-ratio:7/5}
+.home h3 a{text-wrap:pretty}
+.home .h-g4 h3 a,.home .h-g3 h3 a,.home .h-tc h3 a,.home .h-ccol .h-card h3 a{-webkit-line-clamp:3;line-clamp:3}
+.nw img{object-fit:contain!important;background:linear-gradient(90deg,#4f343d,#963447)!important}
+/* numbers row: labels on one line, so the four titles start level */
+.h-tc>div{min-width:0}.h-tc .h-tag{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+/* three columns: the small stories start on one line */
+.h-ccol .h-card{display:flex;flex-direction:column;align-items:flex-start}.h-ccol .h-card .ph{width:100%}
+@media(min-width:961px){.h-ccol .h-card h3{min-height:2.6em}.h-ccol .h-card .h-meta{flex-wrap:nowrap;white-space:nowrap;gap:12px}.h-ccol .h-card .h-meta span+span::before{margin-right:9px}.h-ccol .h-card .h-meta span:last-child{display:none}}
+.h-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.h-g3 h3{font-size:17px}.h-g3 .h-meta span:first-child{display:none}.h-g3 .h-meta span:nth-child(2)::before{display:none}
+@media(max-width:640px){.h-g3{grid-template-columns:minmax(0,1fr);gap:36px}}
+/* podcast: the three episodes fill the height of the big one */
+.h-pl{display:grid;grid-auto-rows:minmax(0,1fr)}.h-pe{grid-template-columns:124px minmax(0,1fr) 44px;padding:14px 16px 14px 14px;transition:background .2s}.h-pe:hover{background:#292929}
+.h-pe img{width:124px;height:100%;min-height:92px;max-height:128px;object-position:50% 22%}.h-pe i{width:44px;height:44px}.home .h-pe .cl{-webkit-line-clamp:3;line-clamp:3;font-size:16px}
+@media(max-width:640px){.h-pe{grid-template-columns:92px minmax(0,1fr) 40px;gap:12px;padding:12px}.h-pe img{width:92px;min-height:80px}.h-pe i{width:40px;height:40px}.home .h-pe .cl{font-size:15px}}
+/* the podcast poster is shown whole */
+@media(min-width:1101px){.h-pf{grid-template-columns:400px minmax(0,1fr)}.h-pf img{height:auto;aspect-ratio:4/5}.h-pf>div{align-self:center;padding:28px 28px 28px 0}.h-podg{align-items:start}.h-pl{height:100%}}
+.h-bwm a{overflow:hidden}.h-bwm img{clip-path:inset(4px 5px round 4px);transform:scale(1.05)}
+/* no white strip between the magazine and the Business Woman of the Month */
+.home>.h-mz+.h-bw{margin-top:0}
+/* topics: one calm set of equal tiles */
+.h-topics{grid-auto-rows:1fr}.h-topics a{border:1px solid var(--line);border-bottom:3px solid var(--gold);transition:background .2s,color .2s,transform .2s}
+.h-topics a:hover{background:var(--maroon);border-color:var(--maroon);border-bottom-color:var(--gold);color:#fff;transform:translateY(-2px)}.h-topics a:hover span{color:#f1dede}
+/* side column */
+.h-side .ad{display:block}.h-side .ad img{display:block;margin:0 auto}
+.h-nlbox .nl{flex-direction:column;align-items:stretch}.h-nlbox .nl input{flex:none;width:100%}.h-nlbox .btn{width:100%}
+/* contact form: its own frame is enough */
+.ff{border:0}
+/* subscribe page: what people get, beside the form */
+.sb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}.sb .box{margin:0}
+.sb-m{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:center}.sb-m img{width:100%;border-radius:4px;box-shadow:0 18px 36px -12px rgba(0,0,0,.5)}
+.sb-m h2{font-size:24px;line-height:1.2}.sb-m ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:12px}.sb-m li{position:relative;padding-left:28px}
+.sb-m li::before{content:"";position:absolute;left:2px;top:.42em;width:13px;height:7px;border:solid var(--gold);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.sb-m p{margin:18px 0 0}.sb-m p a{font-weight:700;color:var(--maroon-t);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:960px){.sb{grid-template-columns:minmax(0,1fr);gap:44px}}
+@media(max-width:480px){.sb-m{grid-template-columns:minmax(0,1fr)}.sb-m img{max-width:200px}}
+@media(prefers-reduced-motion:reduce){.h-topics a,.h-pe{transition:none}.h-topics a:hover{transform:none}}
+.nl-full{margin-top:0}.nl-full label:not(:first-child){margin-top:8px}.nl-full .btn{margin-top:14px}.sb .box{padding:32px}
+@media(max-width:480px){.sb .box{padding:22px}}
+/* long labels stay on one line */
+.h-tag{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@media(max-width:640px){
+/* one line under each small story: the date is enough beside a small picture */
+.h-tp:not(.big) .h-meta span:last-child,.h-row .h-meta span:last-child,.h-ccol .h-card .h-meta span:last-child{display:none}
+.h-bwm span{-webkit-line-clamp:4!important;line-clamp:4!important}
+.h-bwin>a img{box-shadow:8px 8px 0 var(--gold)}
+.h-pf img{aspect-ratio:4/5}
+}
+@media(max-width:640px){.h-mz .mg-grid li:nth-child(7){display:none}}
+@media(max-width:359px){.h-topics a{padding-left:12px;padding-right:12px}.h-topics b,.h-topics a{overflow-wrap:anywhere}}
