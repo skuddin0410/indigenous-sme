@@ -1,12 +1,13 @@
 import type { Card, HomeBox } from '@indigenoussme/shared'
 
-import { getChrome, getHome, getIssueTags, getList } from '@/lib/cms'
+import { getChrome, getHome } from '@/lib/cms'
 import { meta } from '@/lib/seo'
-import { allIssues, firstSentences } from '@/lib/reader'
+import { allIssues } from '@/lib/reader'
 import { Icon } from '@/ui/icons'
 import { Signup } from '@/ui/parts'
 import { heroSlides } from '@/lib/heroSlides'
 import { Hero } from '@/ui/Hero'
+import { Magazine, SubscribeCard } from '@/ui/Magazine'
 
 export const dynamic = 'force-dynamic'
 export const generateMetadata = async () => meta((await getHome()).seo, { plainTitle: true })
@@ -75,57 +76,24 @@ const Column = ({ b }: { b: HomeBox }) =>
     </div>
   ) : null
 
-/** The homepage: the first version's src/index.njk, box for box. */
+/** The homepage. Order set by the owner on 30 December 2026: newest stories first, Top stories as the fourth section. */
 export default async function Home() {
-  const [h, { site, provinces }, issues, tags] = await Promise.all([getHome(), getChrome(), allIssues(), getIssueTags().catch(() => ({}) as Record<string, number>)])
+  const [h, { site, provinces }, issues] = await Promise.all([getHome(), getChrome(), allIssues()])
   const b = h.boxes
   const bw = b.womanOfMonth.posts[0]
   const [pod, ...pods] = h.podcasts
   const m = h.magazine
   // The large story: the newest with a real photo. News releases come with a drawn title card, so they stay small.
   const lead = h.hero.find((p) => p.mainCat?.name !== 'Latest News') || h.hero[0]
-  const [issue, ...past] = issues
-  const tag = issue.tags.find((t) => tags[t]) || ''
-  const printed = tag ? ((await getList('tag', tag, 1).catch(() => null))?.posts || []).filter((p) => p.img) : []
+  const [issue] = issues
   const cover = m.cover?.src || issue.cover
+  const shelf = [{ ...issue, cover }, ...issues.slice(1)]
   const follow = ([['fb', 'Facebook', site.social.facebook], ['li', 'LinkedIn', site.social.linkedin], ['ig', 'Instagram', site.social.instagram], ['x', 'X', site.social.x]] as const).filter((f) => f[2])
   return (
     <>
     <h1 className="visually-hidden">{site.title}</h1>
     <Hero slides={heroSlides(issue, cover)} />
     <div className="home">
-      {h.hero.length ? (
-        <section className="wrap">
-          <Head t="Top stories" url="/topics/" more="All stories" />
-          <div className="h-top">
-            <Top p={lead} big />
-            {h.hero.filter((p) => p !== lead).slice(0, 4).map((p) => <Top key={p.id} p={p} />)}
-          </div>
-        </section>
-      ) : null}
-
-      <section className="wrap">
-        <div className="h-trend">
-          {h.trending.map((p, i) => (
-            <article key={p.id} className="h-tc">
-              <span className="num">0{i + 1}</span>
-              <div>
-                <Tag p={p} />
-                <h3><Title p={p} /></h3>
-                <small>{p.date}</small>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {h.leaderboard ? (
-        <section className="wrap h-lb">
-          <div className="ad-label">Advertisement</div>
-          <a className="ad" href={h.leaderboard.link} rel="sponsored noopener"><img src={h.leaderboard.img.src} alt={h.leaderboard.alt} loading="lazy" width={h.leaderboard.img.w} height={h.leaderboard.img.h} /></a>
-        </section>
-      ) : null}
-
       <section className="wrap h-split">
         <div>
           <Head t={b.latest.title} url={b.latest.href} />
@@ -163,33 +131,41 @@ export default async function Home() {
         </aside>
       </section>
 
-      <section className="h-mz" aria-labelledby="mz">
-        <div className="wrap">
-          <div className="h-sh dark"><h2 id="mz">The magazine</h2><a href="/magazine/" className="more">All {issues.length > 1 ? `${issues.length} issues` : 'issues'} →</a></div>
-          <div className="h-mz1">
-            <a href={issue.href} tabIndex={-1} aria-hidden="true"><img src={cover} alt="" loading="lazy" width={800} height={1035} /></a>
-            <div>
-              <span className="h-kick">Current issue</span>
-              <h3>{issue.name}</h3>
-              <p>{firstSentences(issue.text, 300) || m.text}</p>
-              <a className="btn btn-gold" href={issue.href}>Read the issue</a>
-            </div>
-            {printed.length ? (
-              <div className="h-mzs">
-                <h3>Stories from this issue</h3>
-                {printed.slice(0, 4).map((p) => <a key={p.id} href={p.href}><img src={src(p)} alt="" loading="lazy" width={700} height={500} /><span>{p.title}</span></a>)}
-                <a className="more" href={`/tag/${tag}/`}>All {tags[tag]} stories →</a>
+      <section className="wrap">
+        <div className="h-trend">
+          {h.trending.map((p, i) => (
+            <article key={p.id} className="h-tc">
+              <span className="num">0{i + 1}</span>
+              <div>
+                <Tag p={p} />
+                <h3><Title p={p} /></h3>
+                <small>{p.date}</small>
               </div>
-            ) : null}
-          </div>
-          {past.length ? (
-            <>
-              <h3 className="h-mzp">Past issues</h3>
-              <ul className="mg-grid">{past.slice(0, 7).map((i) => <li key={i.href}><a href={i.href}><img src={i.cover} alt="" loading="lazy" width={800} height={1035} /><b>{i.name}</b></a></li>)}</ul>
-            </>
-          ) : null}
+            </article>
+          ))}
         </div>
       </section>
+
+      <SubscribeCard issues={shelf} logo={site.logoLight || '/assets/logo-light.png'} />
+
+      {h.hero.length ? (
+        <section className="wrap">
+          <Head t="Top stories" url="/topics/" more="All stories" />
+          <div className="h-top">
+            <Top p={lead} big />
+            {h.hero.filter((p) => p !== lead).slice(0, 4).map((p) => <Top key={p.id} p={p} />)}
+          </div>
+        </section>
+      ) : null}
+
+      {h.leaderboard ? (
+        <section className="wrap h-lb">
+          <div className="ad-label">Advertisement</div>
+          <a className="ad" href={h.leaderboard.link} rel="sponsored noopener"><img src={h.leaderboard.img.src} alt={h.leaderboard.alt} loading="lazy" width={h.leaderboard.img.w} height={h.leaderboard.img.h} /></a>
+        </section>
+      ) : null}
+
+      <Magazine issues={shelf} />
 
       {bw ? (
         <section className="h-bw">

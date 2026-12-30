@@ -13,6 +13,8 @@ import './site.css'
 import './home.css'
 import './extra.css'
 import './hero.css'
+import './magazine.css'
+import './gradients.css'
 
 import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
