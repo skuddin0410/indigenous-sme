@@ -62,7 +62,7 @@ export const Homepage: GlobalConfig = {
               hasMany: true,
               maxRows: 5,
               label: 'Top stories (optional)',
-              admin: { description: 'Up to 5 articles for the big boxes at the top; the first is the largest. Any left empty are filled with the newest articles.' },
+              admin: { description: 'Up to 5 articles for the Top stories section; the first is the largest. Any left empty are filled with the newest articles after the ones in Latest stories.' },
             },
             {
               name: 'skipCategories',

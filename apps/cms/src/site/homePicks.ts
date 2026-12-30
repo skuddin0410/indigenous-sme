@@ -24,11 +24,12 @@ export function homePicks(posts: Light[], pinned: Id[], cats: Partial<Record<Box
   }
   const lead = pinned.map((id) => byId.get(String(id))).filter((p): p is Light => Boolean(p)).slice(0, 5)
   lead.forEach((p) => used.add(p.id))
+  const latest = take(6) // the first section under the banner: always the newest
   const hero = [...lead.map((p) => p.id), ...take(5 - lead.length)]
   take(5) // these scroll in the top bar, so they are not repeated below
   const trending = take(4)
   const boxes: Record<BoxKey, Id[]> = {
-    latest: take(6),
+    latest,
     popular: take(5, cats.popular || []),
     womanOfMonth: take(4, cats.womanOfMonth || []),
     colA: take(3, cats.colA || []),

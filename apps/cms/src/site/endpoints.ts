@@ -162,7 +162,7 @@ export const siteEndpoints: Endpoint[] = [
       global(p, 'site-settings', 1),
       global(p, 'homepage', 1),
       provinces(p),
-      p.find({ collection: 'posts', where: published, sort: ['-publishedAt', 'id'], limit: 10, depth: 0, select: { title: true, slug: true }, ...PUBLIC }),
+      p.find({ collection: 'posts', where: published, sort: ['-publishedAt', 'id'], limit: 16, depth: 0, select: { title: true, slug: true }, ...PUBLIC }),
     ])
     const social = obj(s.social) || {}
     const ha = obj(h.headerAd) || {}
@@ -184,7 +184,8 @@ export const siteEndpoints: Endpoint[] = [
       menu: rows<Doc>(nav.items).map(linkOf),
       family: rows<Doc>(nav.family).map(linkOf),
       provinces: prov,
-      trending: (recent.docs as Doc[]).slice(5, 10).map((d) => ({ label: str(d.title), href: postHref(d) })),
+      // The newest eleven are on the homepage already (Latest stories, Top stories).
+      trending: (recent.docs as Doc[]).slice(11, 16).map((d) => ({ label: str(d.title), href: postHref(d) })),
       headerAd: { ad: adOf(ha, base), title: str(ha.title), button: str(ha.button), link: str(ha.link) || '/advertise-with-us/' },
       // action and direct: only for a website build from before 30 Dec 2026.
       newsletter: { confirm: Boolean(process.env.MAILCHIMP_API_KEY && process.env.MAILCHIMP_AUDIENCE_ID), action: '', direct: false },

@@ -4,7 +4,7 @@ import 'server-only'
  * Magazine issues, from the reading site read.canadiansme.ca (its "Indigenous SME" shelf). A new issue published
  * there shows here by itself within five minutes. Readers always go to the reading site.
  */
-export type Issue = { name: string; date: string; cover: string; href: string; pages: number; text: string; /** Tags on articles printed in this issue. */ tags: string[] }
+export type Issue = { name: string; /** The number printed on the cover; empty when not known. */ no: string; date: string; cover: string; href: string; pages: number; text: string; /** Tags on articles printed in this issue. */ tags: string[] }
 
 export const SHELF = 'https://read.canadiansme.ca/?mag=indigenous-sme'
 const DB = 'https://sjxxehyzetahrlocnwet.supabase.co'
@@ -27,8 +27,16 @@ type Row = { slug: string; title: string; issue_date: string | null; cover_url: 
 const COVERS: Record<string, string> = {
   'indigenous-sme-indigenous-sme-business-magazine-nov-dec-2026-289a': '/assets/hero/cover-nov-dec-2026-tobi-mitchell.webp',
 }
+/** Issue numbers as printed on the covers. A newer issue shows its number when its title or text says "Issue No. 25"; else add it here. */
+const NUMBERS: Record<string, string> = {
+  'november-december-2026': '24', 'september-october-2026': '23', 'july-august-2026': '22', 'may-june-2026': '21', 'november-december-2025': '18',
+  'july-august-2025': '16', 'april-may-2025': '15', 'november-december-2024': '13', 'september-october-2024': '12', 'march-april-2024': '9',
+  'november-december-2023': '7', 'november-2022': '3', 'august-september-2022': '2',
+}
+const numberOf = (r: Row, tag: string) => NUMBERS[tag] || /\bissue\s*(?:no\.?|number|#)\s*(\d{1,3})\b/i.exec(`${r.title} ${r.description || ''}`)?.[1] || ''
 const issueOf = (r: Row): Issue => ({
   ...nameOf(r.title, r.issue_date || ''),
+  no: numberOf(r, nameOf(r.title, r.issue_date || '').tags[0]),
   date: r.issue_date || '',
   cover: COVERS[r.slug] || r.cover_url || '/assets/share-default.jpg',
   href: `https://read.canadiansme.ca/read?issue=${encodeURIComponent(r.slug)}`,

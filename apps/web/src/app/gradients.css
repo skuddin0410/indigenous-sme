@@ -1,0 +1,35 @@
+/* Colour gradients for the whole site (30 December 2026): the brand's maroon, gold and black, never one flat colour. Loaded last. */
+:root{
+--g-maroon:linear-gradient(118deg,#470a0e,#661114 46%,#94291f);
+--g-gold:linear-gradient(105deg,#ffc64f,#ffab00 52%,#f79312);
+--g-gold-h:linear-gradient(105deg,#ffd57d,#ffbc33 52%,#ffa62f);
+--g-soft:linear-gradient(128deg,#fdf6ea,#f8f0f0 52%,#f6e6e3);
+--g-dark:radial-gradient(900px 520px at 100% 0,rgba(140,40,22,.5),transparent 72%),radial-gradient(760px 520px at 0 100%,rgba(102,17,20,.55),transparent 72%),linear-gradient(140deg,#171011,#120b0c);
+--g-warm:radial-gradient(820px 520px at 100% 0,rgba(255,150,20,.3),transparent 70%),radial-gradient(700px 520px at 0 100%,rgba(30,2,6,.6),transparent 72%),var(--g-maroon)}
+html[data-theme=dark]{--g-soft:linear-gradient(128deg,#2a1d17,#1f181a 52%,#2b1619)}
+/* bars */
+.topbar{background:linear-gradient(90deg,#120b0c,#2a0f11 60%,#3d1212)}
+.site-header{background:linear-gradient(100deg,#4d0c0f,#661114 45%,#8a221c)}
+.site-footer{background:var(--g-dark)}
+.tick b{background:var(--g-gold)}
+/* wide bands */
+.band-soft,.page-band{background:var(--g-soft)}
+.band-dark,.hero,.adv-hero,.h-pod,.h-adv{background:var(--g-dark)}
+.band-maroon,.mg-now,.h-bw,.pv-hero{background:var(--g-warm)}
+.band-gold,.h-nlband{background:linear-gradient(105deg,#ffcb5e,#ffab00 50%,#f5861c)}
+/* boxes */
+.h-nlbox,.side-nl,.pv-nl,.adv-card-dark{background:var(--g-warm)}
+.box,.h-tp.big,.h-adslot,.tp-nav,.pv-nav,.mails li,.guide-note,.prose .callout,.h-topics a,.share a{background:var(--g-soft)}
+.h-trend{background:var(--g-soft)}
+.h-pf,.h-pe,.adv-chips li{background:linear-gradient(125deg,#2c1c1c,#1e1718 60%,#2e1614)}.h-pe:hover{background:linear-gradient(125deg,#432422,#2a1c1d 60%,#421d19)}
+.h-adv li{background:linear-gradient(100deg,rgba(255,171,0,.13),rgba(255,255,255,.05) 60%)}
+.h-topics a:hover{background:var(--g-maroon)}
+/* small things */
+.btn-maroon,.prose .btn,.h-tag,.h-ml .n,.pod .play,.adv-icon,.pv-regions a b,.nav .nav-dd a[aria-current=page],.tp-nav a[aria-current],.tp-pick a[aria-current],.pv-nav a[aria-current],.pv-pick a[aria-current],.h-chips a:hover{background:var(--g-maroon)}
+.btn-maroon:hover,.prose .btn:hover,.h-tag:hover{background:linear-gradient(118deg,#661114,#8a1f1e 46%,#a93a24)}
+.btn-gold,.hdr-sub,.hs-1,.h-pe i,.adv-steps li::before,.theme button[aria-pressed=true],.h-nlbox .btn-maroon,.side-nl .btn-maroon,.pv-nl .btn-maroon{background:var(--g-gold)}
+.btn-gold:hover,.hdr-sub:hover,.hs-1:hover,.h-nlbox .btn-maroon:hover,.side-nl .btn-maroon:hover,.pv-nl .btn-maroon:hover{background:var(--g-gold-h)}
+.h-nlband .btn-maroon{background:linear-gradient(118deg,#120b0c,#3d1212)}.h-nlband .btn-maroon:hover{background:linear-gradient(118deg,#2a1012,#5a1716)}
+.h-sh::after{background:linear-gradient(90deg,#ffab00,#d9531e)}
+.h-follow .fb{background:linear-gradient(118deg,#153f80,#2a65bf)}.h-follow .li{background:linear-gradient(118deg,#08509b,#0a66c2)}.h-follow .ig{background:linear-gradient(118deg,#7a2d9c,#b1306b 55%,#c4402f)}.h-follow .x{background:linear-gradient(118deg,#111,#3a3032)}
+@media print{.site-header,.site-footer,.page-band,.band-soft{background:none}}
